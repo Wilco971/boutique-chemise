@@ -185,7 +185,7 @@ Rendus Cycles (48 échantillons, débruitage) depuis les mêmes scènes héros q
 
 | Fichier | Format | Usage |
 |---|---|---|
-| `gumboum-boum-anime.mp4` | 1080×1350, 24 i/s, 3,5 s, H.264 | Pot qui frémit, bouchon projeté, 60 gummies qui jaillissent ; dernière image = visuel signature. Lecture unique (pas de boucle), section « Ça fait BOUM » de l'accueil et de la page produit |
+| `gumboum-boum-anime.mp4` | 1080×1350, 24 i/s, 4,2 s (100 images), H.264 | Plan serré sur le pot qui tremble, BOUM à l'image 26 (flash, secousse de caméra, bouchon projeté), 60 gummies qui jaillissent et quelques-uns qui foncent vers l'objectif, recul de la caméra ; dernière image = visuel signature. Lecture unique (pas de boucle), section « Ça fait BOUM » de l'accueil et de la page produit |
 | `gumboum-boum-anime.webm` | idem, VP9 | Même animation, plus légère, lue en priorité par les navigateurs |
 
 Affiche (dernière image) pour le site : `assets/web/boum-anime-fin.webp`. Script : `boum_anime.py` (commandes de rendu et d'encodage en tête du fichier).

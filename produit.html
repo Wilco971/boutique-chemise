@@ -260,13 +260,21 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 <style>
 .boum{background:radial-gradient(ellipse at 50% 40%,#1aa8a6,#052f35 75%);color:#fff;padding:60px 0 64px;overflow:hidden}
 .boum .w{display:grid;gap:26px;align-items:center}
-@media(min-width:900px){.boum .w{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.boum .w{grid-template-columns:.85fr 1.15fr}}
 .boum h2{font:700 clamp(52px,13vw,96px)/.95 var(--r);text-transform:uppercase;letter-spacing:.01em}
 .boum p{font-size:17px;max-width:38ch;margin:12px 0 0}
-.boum img,.boum video{border-radius:24px;border:3px solid rgba(255,255,255,.85);width:min(100%,460px);justify-self:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.92) rotate(-2deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.boum img,.boum video{border-radius:24px;border:3px solid rgba(255,255,255,.85);width:min(100%,600px);justify-self:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.92) rotate(-2deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
 .boum.in img,.boum.in video{transform:rotate(-2deg);opacity:1}
 .boum video{display:block;aspect-ratio:4/5;height:auto;background:#0d6d6c;cursor:pointer}
 .boum .bfig{display:grid;justify-items:center;gap:12px;margin:0}
+.bwrap{position:relative;display:grid;place-items:center;width:min(100%,600px)}
+.bwrap video{width:100%!important}
+.bpop{position:absolute;left:50%;top:36%;z-index:2;font:700 clamp(64px,15vw,150px)/1 var(--r);color:#ffd21f;-webkit-text-stroke:clamp(4px,.8vw,7px) #0d4a44;paint-order:stroke fill;text-shadow:0 clamp(5px,1vw,9px) 0 #0d4a44;letter-spacing:.01em;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(0) rotate(-12deg)}
+.bwrap.pop .bpop{animation:bpop 1.6s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes bpop{0%{opacity:1;transform:translate(-50%,-50%) scale(0) rotate(-24deg)}16%{opacity:1;transform:translate(-50%,-50%) scale(1.22) rotate(-7deg)}28%{transform:translate(-50%,-50%) scale(.96) rotate(-9deg)}38%{transform:translate(-50%,-50%) scale(1.04) rotate(-8deg)}72%{opacity:1;transform:translate(-50%,-52%) scale(1) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-70%) scale(1.08) rotate(-8deg)}}
+.bwrap.pop video{animation:bshake .5s linear}
+@keyframes bshake{0%,100%{translate:0 0}10%{translate:-9px 5px}20%{translate:8px -7px}30%{translate:-7px -4px}40%{translate:6px 7px}55%{translate:-4px 3px}70%{translate:3px -2px}85%{translate:-1px 1px}}
+@media (prefers-reduced-motion:reduce){.bwrap.pop video{animation:none}}
 .boum .rejouer{font:800 13px var(--b);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;cursor:pointer}
 </style>
 <section class="boum rv" aria-labelledby="bmT">
@@ -276,7 +284,8 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
       <p class="chars">Soixante gummies qui jaillissent du pot : c'est notre signature.</p>
     </div>
     <figure class="bfig">
-      <video id="boumVid" muted playsinline preload="metadata" poster="assets/web/boum-anime-fin.webp" width="1080" height="1350" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"></video>
+      <div class="bwrap"><span class="bpop" aria-hidden="true">BOUM !</span>
+        <video id="boumVid" muted playsinline preload="metadata" poster="assets/web/boum-anime-fin.webp" width="1080" height="1350" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"></video></div>
       <button class="rejouer" type="button" id="boumRejouer">Rejouer le BOUM</button>
     </figure>
   </div>
@@ -569,12 +578,21 @@ st.addEventListener('pointercancel', () => { sx = null; auto(); });
 const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer)), {threshold: .3});
 vo.observe(st);
 
+// « BOUM ! » qui claque à l'écran et secousse, à l'image exacte où le bouchon part (image 26 sur 24 i/s)
+const BOUM_T = 26 / 24;
+function boumPop(v) {
+  const wrap = v.parentElement; let fait = false;
+  const boucle = () => { if (v.paused || v.ended) return; if (!fait && v.currentTime >= BOUM_T) { fait = true; wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); } requestAnimationFrame(boucle); };
+  v.addEventListener('play', () => { fait = false; wrap.classList.remove('pop'); requestAnimationFrame(boucle); });
+}
+
 // ---- animation BOUM : se joue une fois quand elle arrive à l'écran, se rejoue au toucher
 const bVid = $('#boumVid');
 const bJoue = () => { bVid.currentTime = 0; bVid.play().catch(() => {}); };
 const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bJoue(); bo.disconnect(); } }), {threshold: .45});
 bo.observe(bVid);
 bVid.addEventListener('click', bJoue);
+boumPop(bVid);
 $('#boumRejouer').addEventListener('click', bJoue);
 
 // ---- formule choisie depuis l'accueil (produit.html#sommeil…)

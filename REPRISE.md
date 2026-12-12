@@ -32,7 +32,7 @@ boutique-chemise/
 | Héros | `.hero`, `.prod`, `.parts`, `.pt` | GUMBOUM en très grand, les 3 pots qui flottent, gummies flottants, boutons vers la boutique |
 | Collection 3D | `#collection3d`, `.coll`, `.coll-row`, `.coll-it` | 8 rendus 3D en rangée (Beauté, Sommeil, Énergie, sachet, puis on recommence) ; chaque pot ouvre la page produit sur sa formule (`produit.html#beaute`, `#sommeil`, `#energie`), le sachet sur `produit.html#edition` |
 | Bandeau défilant | `.ticker` | 60 GUMMIES PAR POT ✦ 3 FORMULES ✦ PECTINE VEGAN ✦ LIVRAISON OFFERTE |
-| Ça fait BOUM | `.boum`, `#boumVid` | Animation Blender : le bouchon est projeté et les gummies jaillissent ; se joue une fois à l'arrivée à l'écran, se rejoue au toucher ou avec « Rejouer le BOUM » |
+| Ça fait BOUM | `.boum`, `.bwrap`, `#boumVid`, `.bpop` | Animation Blender : le bouchon est projeté et les gummies jaillissent, « BOUM ! » qui claque à l'image du BOUM ; se joue une fois à l'arrivée à l'écran, se rejoue au toucher ou avec « Rejouer le BOUM » |
 | Les 3 formules | `#formules`, `.fc` | Une carte par formule : pot, description de la page produit, 24,90 € ou 21,16 € en abonnement |
 | Pied de page | `.ft` | Celui de la boutique, à l'identique (liens vers `produit.html`) |
 
@@ -75,7 +75,7 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - [x] Tous les visuels GUMBOUM produits dans Blender (voir `assets/visuels/MANIFEST.md`)
 - [x] Page d'accueil `index.html` (12 décembre 2026) : héros, collection 3D qui défile, bandeau, 3 formules, pied de page ; vérifiée sur ordinateur et mobile, sans erreur JavaScript ni débordement horizontal
 - [x] Page produit : le logo GUMBOUM et le lien « Accueil » du menu ramènent à l'accueil ; la formule se choisit depuis l'adresse (`produit.html#sommeil`), donc chaque pot de l'accueil ouvre sa formule
-- [x] Animation BOUM (Blender, 3,5 s) : pot qui frémit, bouchon projeté, 60 gummies qui jaillissent, nuage de sucre ; dernière image = visuel signature. Sur l'accueil et à la place de l'image fixe dans la section « Ça fait BOUM » de la page produit
+- [x] Animation BOUM (Blender, 4,2 s) : plan serré sur le pot qui tremble et dont le bouchon se soulève, BOUM avec flash dans le pot et secousse de la caméra, bouchon projeté, 60 gummies qui jaillissent (quelques-uns foncent vers l'objectif), la caméra recule pour révéler l'explosion ; dernière image = visuel signature. Sur la page, un « BOUM ! » jaune claque à l'écran avec une secousse à l'image exacte du BOUM (`BOUM_T`, image 26). Sur l'accueil et à la place de l'image fixe dans la section « Ça fait BOUM » de la page produit
 - [x] Rendus 3D « rangée » des 3 pots et du sachet (`assets/web/rangee-*.webp`, pleine définition dans `assets/visuels/gumboum-*-rangee.png`, script `assets/visuels/rangee.py`)
 
 ## 4. Ce qui reste à faire
