@@ -12,7 +12,7 @@ La boutique en ligne de **GUMBOUM**, gummies compléments alimentaires en pot de
 ```
 boutique-chemise/
 ├── index.html            Page d'accueil (héros, collection 3D qui défile, bandeau, 3 formules)
-├── produit.html          Page produit / boutique avec panier (ex-index.html, contenu inchangé)
+├── produit.html          Page produit / boutique avec panier (ex-index.html)
 ├── assets/
 │   ├── web/              Images allégées pour le site (WebP 1080×1350 et gummies détourés)
 │   └── visuels/          Livrables Blender en pleine définition, vidéos, .blend, scripts
@@ -30,8 +30,9 @@ boutique-chemise/
 |---|---|---|
 | Bandeau + en-tête | `.bar`, `.hd` | Livraison offerte, logo GUMBOUM en arc, lien vers la boutique (pas de panier sur l'accueil) |
 | Héros | `.hero`, `.prod`, `.parts`, `.pt` | GUMBOUM en très grand, les 3 pots qui flottent, gummies flottants, boutons vers la boutique |
-| Collection 3D | `#collection3d`, `.coll`, `.coll-row`, `.coll-it` | 8 rendus 3D en rangée (Beauté, Sommeil, Énergie, sachet, puis on recommence) ; chaque produit mène à `produit.html` (le sachet à `produit.html#edition`) |
+| Collection 3D | `#collection3d`, `.coll`, `.coll-row`, `.coll-it` | 8 rendus 3D en rangée (Beauté, Sommeil, Énergie, sachet, puis on recommence) ; chaque pot ouvre la page produit sur sa formule (`produit.html#beaute`, `#sommeil`, `#energie`), le sachet sur `produit.html#edition` |
 | Bandeau défilant | `.ticker` | 60 GUMMIES PAR POT ✦ 3 FORMULES ✦ PECTINE VEGAN ✦ LIVRAISON OFFERTE |
+| Ça fait BOUM | `.boum`, `#boumVid` | Animation Blender : le bouchon est projeté et les gummies jaillissent ; se joue une fois à l'arrivée à l'écran, se rejoue au toucher ou avec « Rejouer le BOUM » |
 | Les 3 formules | `#formules`, `.fc` | Une carte par formule : pot, description de la page produit, 24,90 € ou 21,16 € en abonnement |
 | Pied de page | `.ft` | Celui de la boutique, à l'identique (liens vers `produit.html`) |
 
@@ -52,12 +53,13 @@ Adaptations obligées par le produit (et seulement celles-là) : largeur des pro
 | Bloc | Classe ou id | Contenu |
 |---|---|---|
 | Bandeau + en-tête | `.bar`, `.hd` | Livraison offerte, menu, logo GUMBOUM en arc, panier |
+| En-tête | `.logo`, `#menu` | Le logo et « Accueil » ramènent à `index.html` |
 | Produit | `.pd` | Galerie (`#track`, générée par formule) + infos (`#info`) |
 | Infos | `#forms`, `#packs`, `#optSub`, `#optOne`, `#add` | Formule, quantité en pots, abonnement ou achat unique, ajout au panier, accordéons |
 | Pourquoi on craque | `.why` | Section violette festonnée, 3 cartes, gummies flottants |
 | Cartes empilées | `#stack` | Scènes Beauté, Sommeil, Énergie |
 | Bandeau défilant | `.mq` | Formules et édition limitée |
-| Ça fait BOUM | `.boum` | Visuel signature |
+| Ça fait BOUM | `.boum`, `#boumVid` | Animation BOUM (bouchon projeté, gummies qui jaillissent), jouée une fois à l'arrivée à l'écran, « Rejouer le BOUM » |
 | Édition limitée | `#edition` | Vidéo du sachet, prix, bouton d'ajout |
 | Avis, pied de page | `#avis`, `.ft` | Message d'attente, liens |
 
@@ -72,6 +74,8 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - [x] Section édition limitée avec la vidéo du sachet ARC-EN-CIEL
 - [x] Tous les visuels GUMBOUM produits dans Blender (voir `assets/visuels/MANIFEST.md`)
 - [x] Page d'accueil `index.html` (12 décembre 2026) : héros, collection 3D qui défile, bandeau, 3 formules, pied de page ; vérifiée sur ordinateur et mobile, sans erreur JavaScript ni débordement horizontal
+- [x] Page produit : le logo GUMBOUM et le lien « Accueil » du menu ramènent à l'accueil ; la formule se choisit depuis l'adresse (`produit.html#sommeil`), donc chaque pot de l'accueil ouvre sa formule
+- [x] Animation BOUM (Blender, 3,5 s) : pot qui frémit, bouchon projeté, 60 gummies qui jaillissent, nuage de sucre ; dernière image = visuel signature. Sur l'accueil et à la place de l'image fixe dans la section « Ça fait BOUM » de la page produit
 - [x] Rendus 3D « rangée » des 3 pots et du sachet (`assets/web/rangee-*.webp`, pleine définition dans `assets/visuels/gumboum-*-rangee.png`, script `assets/visuels/rangee.py`)
 
 ## 4. Ce qui reste à faire
@@ -88,7 +92,6 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 
 ### Améliorations
 
-- [ ] Page produit : ajouter un lien vers l'accueil (le logo pointe encore vers le haut de la page produit) et lire la formule dans l'adresse (`produit.html#sommeil`) pour que chaque pot de l'accueil ouvre la bonne formule. Non fait : la consigne demandait de ne pas toucher à la page produit.
 - [ ] Une page par formule (les visuels existent déjà en carré et en story pour les réseaux).
 - [ ] Vrais avis clients dans `#avis` quand il y en aura.
 - [ ] Nom de domaine personnalisé.
@@ -98,7 +101,7 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - **Voir le site** : ouvrir `index.html` (accueil) dans un navigateur ; la boutique est `produit.html`.
 - **Mettre en ligne (GitHub Pages)** : Settings › Pages › Source : *Deploy from a branch* › `main` / `(root)` › Save.
 - **Changer un visuel du site** : remplacer le fichier dans `assets/web/` en gardant le même nom (WebP 1080×1350).
-- **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`) ; rendus de la rangée : `python3 rangee.py -- --qui beaute,sommeil,energie,sachet-le` (mêmes scènes héros, sans gummies ni ombre, fond transparent).
+- **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`) ; rendus de la rangée : `python3 rangee.py -- --qui beaute,sommeil,energie,sachet-le` (mêmes scènes héros, sans gummies ni ombre, fond transparent) ; animation BOUM : `python3 boum_anime.py -- --sortie dossier --samples 20` puis encodage ffmpeg (commande en tête de `boum_anime.py`).
 
 ## 6. Visuels GUMBOUM (Blender)
 

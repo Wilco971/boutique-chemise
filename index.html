@@ -90,9 +90,9 @@ html.js .hero:not(.go) .prod{transform:translateY(60svh) rotate(14deg);opacity:0
     <p class="sub">Beauté · Sommeil · Énergie</p>
   </div>
   <div class="pots">
-    <a class="prod" href="produit.html" style="--rot:-7deg" aria-label="GUMBOUM Beauté, voir la boutique"><div style="animation-delay:-1.6s"><img src="assets/web/rangee-beaute.webp" alt="Pot GUMBOUM Beauté, 60 gummies" width="640" height="901"></div></a>
-    <a class="prod" href="produit.html" style="--rot:2deg" aria-label="GUMBOUM Sommeil, voir la boutique"><div style="animation-delay:-3.4s"><img src="assets/web/rangee-sommeil.webp" alt="Pot GUMBOUM Sommeil, 60 gummies" width="640" height="901"></div></a>
-    <a class="prod" href="produit.html" style="--rot:9deg" aria-label="GUMBOUM Énergie, voir la boutique"><div><img src="assets/web/rangee-energie.webp" alt="Pot GUMBOUM Énergie, 60 gummies" width="640" height="901"></div></a>
+    <a class="prod" href="produit.html#beaute" style="--rot:-7deg" aria-label="GUMBOUM Beauté, voir la boutique"><div style="animation-delay:-1.6s"><img src="assets/web/rangee-beaute.webp" alt="Pot GUMBOUM Beauté, 60 gummies" width="640" height="901"></div></a>
+    <a class="prod" href="produit.html#sommeil" style="--rot:2deg" aria-label="GUMBOUM Sommeil, voir la boutique"><div style="animation-delay:-3.4s"><img src="assets/web/rangee-sommeil.webp" alt="Pot GUMBOUM Sommeil, 60 gummies" width="640" height="901"></div></a>
+    <a class="prod" href="produit.html#energie" style="--rot:9deg" aria-label="GUMBOUM Énergie, voir la boutique"><div><img src="assets/web/rangee-energie.webp" alt="Pot GUMBOUM Énergie, 60 gummies" width="640" height="901"></div></a>
   </div>
   <div class="parts front" id="pf" aria-hidden="true"></div>
   <div>
@@ -133,7 +133,32 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
 <div class="ticker" aria-hidden="true"><div><span>60 gummies par pot</span><span>3 formules</span><span>Pectine vegan</span><span>Livraison offerte</span><span>60 gummies par pot</span><span>3 formules</span><span>Pectine vegan</span><span>Livraison offerte</span><span>60 gummies par pot</span><span>3 formules</span><span>Pectine vegan</span><span>Livraison offerte</span><span>60 gummies par pot</span><span>3 formules</span><span>Pectine vegan</span><span>Livraison offerte</span></div></div>
 <p class="sr">60 gummies par pot, 3 formules, pectine vegan, livraison offerte.</p>
 
-<!-- 4. Les trois formules -->
+<!-- 4. Ça fait BOUM : animation Blender, le bouchon est projeté et les gummies jaillissent -->
+<style>
+.boum{background:radial-gradient(ellipse at 50% 40%,#1aa8a6,#052f35 75%);color:#fff;padding:clamp(56px,8vw,96px) 0;overflow:hidden}
+.boum .w{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.boum .w{grid-template-columns:1fr 1fr}}
+.boum h2{font:700 clamp(52px,11vw,104px)/.95 var(--r);text-transform:uppercase;letter-spacing:.01em}
+.boum p{font-size:17px;max-width:38ch;margin:12px 0 0}
+.boum figure{display:grid;justify-items:center;gap:12px;margin:0}
+.boum video{display:block;width:min(100%,460px);height:auto;aspect-ratio:4/5;border-radius:24px;border:3px solid rgba(255,255,255,.85);background:#0d6d6c;box-shadow:0 18px 40px rgba(0,0,0,.35);cursor:pointer;transform:rotate(-2deg)}
+.boum .rejouer{font:800 13px var(--b);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;cursor:pointer}
+</style>
+<section class="boum" aria-labelledby="bmT">
+  <div class="w">
+    <div class="rv">
+      <h2 id="bmT">Ça fait BOUM</h2>
+      <p>Soixante gummies qui jaillissent du pot : c'est notre signature.</p>
+      <p style="margin-top:24px"><a class="cta light" href="produit.html">Je veux mon BOUM</a></p>
+    </div>
+    <figure>
+      <video id="boumVid" muted playsinline preload="metadata" poster="assets/web/boum-anime-fin.webp" width="1080" height="1350" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"></video>
+      <button class="rejouer" type="button" id="boumRejouer">Rejouer le BOUM</button>
+    </figure>
+  </div>
+</section>
+
+<!-- 5. Les trois formules -->
 <style>
 .fm{padding:clamp(56px,8vw,100px) 0}
 .fm h2{text-align:center;margin-bottom:clamp(26px,4vw,44px)}
@@ -159,7 +184,7 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
 </section>
 </main>
 
-<!-- 5. Pied de page : celui de la boutique, à l'identique (liens vers la page produit) -->
+<!-- 6. Pied de page : celui de la boutique, à l'identique (liens vers la page produit) -->
 <style>
 .ft{background:var(--ink);color:#fff;padding:40px 0 30px}
 .ft .w{display:grid;gap:22px}
@@ -201,13 +226,13 @@ const label = k => k === 'sachet-le'
 
 /* Collection 3D (rendus Blender) — mécanique Cute Beauty : cascade (transition-delay i×60 ms) au premier passage */
 (()=>{const row=$('collRow');if(!row)return;
- row.innerHTML=RANGEE.map((k,i)=>{const l=label(k);return `<a class="coll-it" href="${PAGE_PRODUIT}${k==='sachet-le'?'#edition':''}" style="transition-delay:${i*60}ms" aria-label="${l.nom}, ${l.f} : voir dans la boutique"><img src="assets/web/rangee-${k}.webp" alt="${l.alt}" loading="lazy" width="640" height="${k==='sachet-le'?933:901}"><span>${l.nom}<small>${l.f}</small></span></a>`}).join('');
+ row.innerHTML=RANGEE.map((k,i)=>{const l=label(k);return `<a class="coll-it" href="${PAGE_PRODUIT}#${k==='sachet-le'?'edition':k}" style="transition-delay:${i*60}ms" aria-label="${l.nom}, ${l.f} : voir dans la boutique"><img src="assets/web/rangee-${k}.webp" alt="${l.alt}" loading="lazy" width="640" height="${k==='sachet-le'?933:901}"><span>${l.nom}<small>${l.f}</small></span></a>`}).join('');
  const c=$('collection3d');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){c.classList.add('in');o.disconnect()}},{threshold:.15}).observe(c);
 })();
 
 // ---- Les trois formules
 $('fmG').innerHTML = Object.entries(FORMULES).map(([k, f], i) =>
-  `<a class="fc rv" href="${PAGE_PRODUIT}" style="--c:${f.c};--cd:${f.cd};transition-delay:${i * 120}ms">
+  `<a class="fc rv" href="${PAGE_PRODUIT}#${k}" style="--c:${f.c};--cd:${f.cd};transition-delay:${i * 120}ms">
      <img src="assets/web/rangee-${k}.webp" alt="" width="640" height="901" loading="lazy">
      <div><h3>${f.nom}</h3><p>${f.desc}</p></div>
      <div class="pr"><span><b>${eur(PRIX_POT)}</b> ou ${eur(prixAbo)} en abonnement</span><span class="go">Découvrir →</span></div>
@@ -233,6 +258,14 @@ function particles(){
 particles();
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(particles.t);particles.t=setTimeout(particles,200)});
 requestAnimationFrame(()=>requestAnimationFrame(()=>$('hero').classList.add('go')));
+
+// ---- Animation BOUM : se joue une fois quand elle arrive à l'écran, se rejoue au toucher
+const bVid = $('boumVid');
+const bJoue = () => { bVid.currentTime = 0; bVid.play().catch(() => {}); };
+const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bJoue(); bo.disconnect(); } }), {threshold: .45});
+bo.observe(bVid);
+bVid.addEventListener('click', bJoue);
+$('boumRejouer').addEventListener('click', bJoue);
 
 // ---- Apparition au défilement
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold: .18});

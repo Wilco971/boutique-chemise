@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 <div class="bar">Livraison offerte · Sans minimum</div>
 <header class="hd">
   <button class="ib" id="menuBtn" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="logo" href="#top" aria-label="GUMBOUM, accueil">
+  <a class="logo" href="index.html" aria-label="GUMBOUM, retour à l'accueil">
     <svg viewBox="0 -8 220 74" aria-hidden="true">
       <defs><path id="arc" d="M14 50 A150 150 0 0 1 206 50"/></defs>
       <text font-family="Fredoka, Outfit, sans-serif" font-weight="700" font-size="38" letter-spacing="1" fill="currentColor"><textPath href="#arc" startOffset="50%" text-anchor="middle">GUMBOUM</textPath></text>
@@ -263,8 +263,11 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 @media(min-width:900px){.boum .w{grid-template-columns:1fr 1fr}}
 .boum h2{font:700 clamp(52px,13vw,96px)/.95 var(--r);text-transform:uppercase;letter-spacing:.01em}
 .boum p{font-size:17px;max-width:38ch;margin:12px 0 0}
-.boum img{border-radius:24px;border:3px solid rgba(255,255,255,.85);width:min(100%,460px);justify-self:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.92) rotate(-2deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
-.boum.in img{transform:rotate(-2deg);opacity:1}
+.boum img,.boum video{border-radius:24px;border:3px solid rgba(255,255,255,.85);width:min(100%,460px);justify-self:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.92) rotate(-2deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.boum.in img,.boum.in video{transform:rotate(-2deg);opacity:1}
+.boum video{display:block;aspect-ratio:4/5;height:auto;background:#0d6d6c;cursor:pointer}
+.boum .bfig{display:grid;justify-items:center;gap:12px;margin:0}
+.boum .rejouer{font:800 13px var(--b);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;cursor:pointer}
 </style>
 <section class="boum rv" aria-labelledby="bmT">
   <div class="w">
@@ -272,7 +275,10 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
       <h2 id="bmT" class="split">Ça fait BOUM</h2>
       <p class="chars">Soixante gummies qui jaillissent du pot : c'est notre signature.</p>
     </div>
-    <img src="assets/web/boum.webp" alt="Gummies corail, violets et orange qui jaillissent d'un pot GUMBOUM ouvert" width="1080" height="1350" loading="lazy">
+    <figure class="bfig">
+      <video id="boumVid" muted playsinline preload="metadata" poster="assets/web/boum-anime-fin.webp" width="1080" height="1350" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"></video>
+      <button class="rejouer" type="button" id="boumRejouer">Rejouer le BOUM</button>
+    </figure>
   </div>
 </section>
 
@@ -361,7 +367,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 <div class="ov" id="ov"></div>
 <aside class="dr l" id="menu" aria-label="Menu" aria-hidden="true">
   <div class="dh">Menu <button class="ib" data-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav class="mn"><a href="#top" data-close data-f="beaute">Beauté</a><a href="#top" data-close data-f="sommeil">Sommeil</a><a href="#top" data-close data-f="energie">Énergie</a><a href="#edition" data-close>Édition limitée</a><a href="#avis" data-close>Avis</a></nav>
+  <nav class="mn"><a href="index.html">Accueil</a><a href="#top" data-close data-f="beaute">Beauté</a><a href="#top" data-close data-f="sommeil">Sommeil</a><a href="#top" data-close data-f="energie">Énergie</a><a href="#edition" data-close>Édition limitée</a><a href="#avis" data-close>Avis</a></nav>
 </aside>
 <aside class="dr r" id="cart" aria-label="Panier" aria-hidden="true">
   <div class="dh">Panier <button class="ib" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -563,7 +569,17 @@ st.addEventListener('pointercancel', () => { sx = null; auto(); });
 const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer)), {threshold: .3});
 vo.observe(st);
 
-formule('beaute');
+// ---- animation BOUM : se joue une fois quand elle arrive à l'écran, se rejoue au toucher
+const bVid = $('#boumVid');
+const bJoue = () => { bVid.currentTime = 0; bVid.play().catch(() => {}); };
+const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bJoue(); bo.disconnect(); } }), {threshold: .45});
+bo.observe(bVid);
+bVid.addEventListener('click', bJoue);
+$('#boumRejouer').addEventListener('click', bJoue);
+
+// ---- formule choisie depuis l'accueil (produit.html#sommeil…)
+const fHash = location.hash.slice(1);
+formule(FORMULES[fHash] ? fHash : 'beaute');
 }
 </script>
 </body>

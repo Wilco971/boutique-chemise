@@ -129,6 +129,7 @@ Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `pro
 | `regenerer.py` | 0.1 Mo | Script maître bpy paramétrique (3 formules = variantes du même script) |
 | `gumboum-sachet-le.blend` | 8.4 Mo | Scènes du sachet édition limitée (héros animé, BOUM, scène festive) |
 | `regenerer-sachet-le.py` | 0.0 Mo | Script bpy du sachet (s'appuie sur regenerer.py) |
+| `boum_anime.py` | 0.0 Mo | Animation BOUM : même scène que le visuel signature, bouchon projeté et gummies qui jaillissent, image par image (Cycles, données persistantes) |
 | `rangee.py` | 0.0 Mo | Rendus « rangée » pour la page d'accueil : scènes héros sans gummies ni ombre, fond transparent, recadrées sur le produit |
 | `sources/etiquettes_design.py` | 0.0 Mo | Design 2D des étiquettes (Pillow) appelé par les scripts |
 | `sources/assembler.py` | 0.0 Mo | Recadrages 4:5 / 1:1 / 9:16, fonds, assemblage et encodage des vidéos |
@@ -179,3 +180,12 @@ Ce qui se règle en une ligne :
 | `gumboum-sachet-le-rangee.png` | 640×933, PNG transparent | Sachet ARC-EN-CIEL seul |
 
 Rendus Cycles (48 échantillons, débruitage) depuis les mêmes scènes héros que les packshots, avec les étiquettes officielles ; versions WebP pour le site dans `assets/web/rangee-*.webp`.
+
+## Animation BOUM (12 décembre 2026)
+
+| Fichier | Format | Usage |
+|---|---|---|
+| `gumboum-boum-anime.mp4` | 1080×1350, 24 i/s, 3,5 s, H.264 | Pot qui frémit, bouchon projeté, 60 gummies qui jaillissent ; dernière image = visuel signature. Lecture unique (pas de boucle), section « Ça fait BOUM » de l'accueil et de la page produit |
+| `gumboum-boum-anime.webm` | idem, VP9 | Même animation, plus légère, lue en priorité par les navigateurs |
+
+Affiche (dernière image) pour le site : `assets/web/boum-anime-fin.webp`. Script : `boum_anime.py` (commandes de rendu et d'encodage en tête du fichier).
