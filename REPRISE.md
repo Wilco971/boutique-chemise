@@ -99,6 +99,7 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 ## 5. Comment reprendre
 
 - **Voir le site** : ouvrir `index.html` (accueil) dans un navigateur ; la boutique est `produit.html`.
+- **Site public (GitHub Pages)** : une fois Pages activé (Settings → Pages → Deploy from a branch → `main` / `/ (root)`), le site est à l'adresse https://wilco971.github.io/boutique-chemise/ , ouvrable par tout le monde. Le fichier `.nojekyll` sert les fichiers tels quels (pas de traitement Jekyll).
 - **Mettre en ligne (GitHub Pages)** : Settings › Pages › Source : *Deploy from a branch* › `main` / `(root)` › Save.
 - **Changer un visuel du site** : remplacer le fichier dans `assets/web/` en gardant le même nom (WebP 1080×1350).
 - **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`) ; rendus de la rangée : `python3 rangee.py -- --qui beaute,sommeil,energie,sachet-le` (mêmes scènes héros, sans gummies ni ombre, fond transparent) ; animation BOUM : `python3 boum_anime.py -- --sortie dossier --samples 20` puis encodage ffmpeg (commande en tête de `boum_anime.py`).
