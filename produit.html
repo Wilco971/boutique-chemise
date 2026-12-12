@@ -23,6 +23,13 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .ch{opacity:0;filter:blur(6px);transition:opacity .35s,filter .4s}
 .in .word,.in .ch{opacity:1;filter:none;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.word,.ch{opacity:1;filter:none;transform:none}}
+/* DESIGN.md : la teinte de formule passe en fondu (propriétés enregistrées) */
+@property --f{syntax:'<color>';inherits:true;initial-value:#ff4f7a}
+@property --fd{syntax:'<color>';inherits:true;initial-value:#c8284f}
+:root{transition:--f .45s ease,--fd .45s ease}
+/* DESIGN.md : verre dépoli, réservé aux badges (et à la future barre d'achat fixe) */
+.glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(13,74,68,.16);color:var(--ink)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#fff}}
 </style>
 </head>
 <body>
@@ -63,9 +70,9 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 @media(min-width:900px){.track{margin:0;padding-inline:0;scroll-padding-inline:0}.slide{flex-basis:90%}}
 .slide img,.slide video{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .slide.seen img,.slide.seen video{transform:none}
-.slide .tagv{position:absolute;left:12px;top:12px;background:#fff;border:2px solid var(--ink);border-radius:20px;font:800 11px/1 var(--b);padding:6px 10px;text-transform:uppercase;letter-spacing:.04em}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
-.dots button{width:30px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center}
+.slide .tagv{position:absolute;left:12px;top:12px;border-radius:20px;font:800 11px/1 var(--b);padding:6px 10px;text-transform:uppercase;letter-spacing:.04em}
+.dots{display:flex;gap:0;justify-content:center;margin-top:4px}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:5px;background:var(--ink);opacity:.3;transition:width .3s,opacity .3s}
 .dots button[aria-current=true]::before{width:26px;opacity:1}
 </style>
@@ -86,12 +93,12 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .fm[aria-checked=true] i{border-color:#fff}
 .rate{display:flex;align-items:center;gap:8px;font:15px/1 var(--d);letter-spacing:.02em;text-transform:uppercase}
 .rate svg{width:84px;height:16px}
-.rate a{color:inherit}
+.rate a{color:inherit;display:inline-flex;align-items:center;min-height:44px}
 .ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ttl h1{font-size:clamp(46px,11vw,64px)}
 .stk{display:grid;justify-items:start}
 .stk span{font:20px/1 var(--d);text-transform:uppercase;padding:5px 9px 6px;transform:scale(0) rotate(-20deg);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
-.stk span:first-child{background:var(--f);color:#fff;border:2px solid #fff;outline:2px solid var(--f)}
+.stk span:first-child{background:var(--fd);color:#fff;border:2px solid #fff;outline:2px solid var(--fd)}
 .stk span:last-child{background:var(--yellow);color:var(--ink);margin:-3px 0 0 10px;border:2px solid #fff;outline:2px solid var(--yellow)}
 .in .stk span:first-child{transform:rotate(-4deg);transition-delay:.35s}
 .in .stk span:last-child{transform:rotate(3deg);transition-delay:.5s}
@@ -117,21 +124,21 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .more>div{overflow:hidden}
 .opt[aria-checked=false] .more{grid-template-rows:0fr}
 .del{margin:0 14px;padding:10px 0 4px;border-top:2px solid #e3ecea;font-size:13px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.del select{font:700 13px var(--b);color:var(--ink);border:0;background:none;text-decoration:underline;font-style:italic;padding:4px 2px;cursor:pointer}
+.del select{font:700 13px var(--b);color:var(--ink);border:0;background:none;text-decoration:underline;font-style:italic;padding:4px 2px;min-height:44px;cursor:pointer}
 .chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:0;padding:4px 14px 14px;list-style:none;font-size:13px}
 .chk li::before{content:"✓ ";font-weight:800}
 .cta{width:100%;border:0;border-radius:40px;background:var(--ink);color:#fff;font:20px/1 var(--d);text-transform:uppercase;letter-spacing:.02em;padding:17px 20px;box-shadow:0 5px 0 #062c28;transition:transform .15s,box-shadow .15s,background .3s;display:flex;justify-content:center;gap:10px}
 .cta:active{transform:translateY(5px);box-shadow:0 0 0 #062c28}
 .cta.ok{background:var(--purple)}
 .pay{text-align:center;font-size:12.5px;margin:-2px 0 0;display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap}
-.pay span{background:var(--lilac);color:#fff;font:800 11px/1 var(--b);border-radius:5px;padding:4px 6px}
+.pay span{background:var(--purple);color:#fff;font:800 11px/1 var(--b);border-radius:5px;padding:4px 6px}
 .acc{border-bottom:2px solid var(--ink)}
 .acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font:21px/1 var(--d);text-transform:uppercase;padding:15px 0 12px;cursor:pointer}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"+";font:700 22px/1 var(--b);transition:transform .3s}
 .acc[open] summary::after{transform:rotate(45deg)}
 .acc p{margin:0 0 14px;font-size:15px}
-.acc small{display:block;opacity:.75;margin-top:6px}
+.acc small{display:block;margin-top:6px}
 </style>
   <div class="info rv" id="info">
     <div class="forms" role="radiogroup" aria-label="Formule" id="forms"></div>
@@ -174,6 +181,69 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 </section>
 
 <style>
+/* Section « Pourquoi GUMBOUM » (DESIGN.md, composant pourquoi-card) */
+.pq{padding:clamp(44px,7vw,84px) 0 clamp(36px,6vw,64px)}
+.pq-k{font:800 13px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px;text-align:center}
+.pq h2{font-size:clamp(40px,10vw,60px);text-align:center}
+.pq .sub{text-align:center;margin:10px auto 28px;max-width:40ch;font-size:16px}
+.pq-g,.pq-x{opacity:0;translate:0 24px;transition:opacity .8s ease,translate .8s ease}
+.pq.in .pq-g,.pq.in .pq-x{opacity:1;translate:0 0}
+.pq.in .pq-x{transition-delay:.15s}
+.pq-g{display:grid;gap:16px}
+@media(min-width:900px){.pq-g{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:start}}
+.pq-main{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:0 6px 0 var(--ink);overflow:hidden;transition:opacity .2s ease,translate .2s ease}
+.pq-main.swap{opacity:0;translate:0 8px}
+.pq-hd{display:flex;align-items:center;gap:14px;background:var(--fd);color:#fff;padding:16px 20px}
+.pq-hd img{width:56px;height:auto;flex:none;rotate:-10deg;filter:drop-shadow(0 6px 8px rgba(0,0,0,.3))}
+.pq-hd h3{font-size:clamp(34px,8vw,48px)}
+.pq-tag{display:inline-block;border-radius:999px;font:800 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;margin-bottom:6px}
+.pq-steps{list-style:none;margin:0;padding:4px 20px 18px}
+@media(min-width:700px){.pq-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:22px 22px 24px}}
+.pq-steps>li{position:relative;padding:16px 0 16px 46px;border-top:2px dashed #cfe3e0}
+.pq-steps>li:first-child{border-top:0}
+@media(min-width:700px){.pq-steps>li{padding:46px 0 0;border-top:0}}
+.pq-n{position:absolute;left:0;top:14px;width:34px;height:34px;border-radius:50%;background:var(--fd);color:#fff;display:grid;place-items:center;font:19px/1 var(--d)}
+@media(min-width:700px){.pq-n{top:0}}
+.pq-steps h4{font:20px/1.05 var(--d);text-transform:uppercase;margin:0 0 6px}
+.pq-steps p{margin:0;font-size:15.5px;line-height:1.45}
+.pq-steps ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.4;font-weight:600}
+.pq-steps ul li{position:relative;padding-left:22px}
+.pq-steps ul li::before{content:"✓";position:absolute;left:0;color:var(--fd);font-weight:800}
+.pq-steps .pq-cond{margin-top:10px;font-size:13px;font-weight:500}
+.pq-mini{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.pq-mini{grid-template-columns:1fr}}
+.pq-c{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;text-align:start;width:100%;background:var(--cd);color:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:0 5px 0 var(--ink);padding:12px 14px 14px;min-height:44px;transition:transform .15s,box-shadow .15s}
+.pq-c:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}
+.pq-c img{width:32px;height:auto;rotate:-8deg}
+.pq-c b{font:22px/1 var(--d);text-transform:uppercase;font-weight:400}
+.pq-c small{grid-column:1/-1;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pq-c i{grid-column:1/-1;font:800 12px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;font-style:normal}
+.pq-x{margin-top:16px;background:var(--ink);color:#fff;border-radius:24px;padding:22px 22px 24px;display:grid;gap:10px}
+@media(min-width:900px){.pq-x{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:30px;align-items:center;padding:28px 34px}}
+.pq-x h3{font-size:clamp(26px,5vw,36px)}
+.pq-x h3 em{font-style:normal;color:var(--yellow)}
+.pq-x p{margin:0;font-size:16.5px}
+.pq-demo{text-align:center;font-size:13px;margin:18px 0 0}
+@media (hover:hover){.pq-c:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}.pq-c:hover:active{transform:translateY(5px);box-shadow:0 0 0 var(--ink)}}
+</style>
+<section class="pq rv" id="pourquoi" aria-labelledby="pqT">
+  <div class="w">
+    <p class="pq-k">En dix secondes</p>
+    <h2 id="pqT" class="split">Pourquoi GUMBOUM</h2>
+    <p class="sub">Le moment du quotidien, la réponse GUMBOUM, les bienfaits : formule par formule.</p>
+    <div class="pq-g">
+      <article class="pq-main" id="pqMain" aria-labelledby="pqF"></article>
+      <div class="pq-mini" id="pqMini" aria-label="Les autres formules"></div>
+    </div>
+    <div class="pq-x">
+      <h3>Pourquoi des gummies <em>plutôt que des gélules&nbsp;?</em></h3>
+      <p>Parce qu'un rituel qu'on aime est un rituel qu'on tient. Goût fruité, texture fondante, aucun verre d'eau, aucune contrainte : le complément qui ressemble à un bonbon a bien plus de chances d'être pris tous les jours — et c'est la régularité qui compte.</p>
+    </div>
+    <p class="pq-demo">Prix et textes de démonstration, à valider avant la mise en ligne.</p>
+  </div>
+</section>
+
+<style>
 .why{position:relative;margin:40px 0 0;color:#fff;overflow-x:clip}
 .why .bg{background:var(--purple);padding:48px 0 56px}
 .scal{height:26px;background:radial-gradient(circle at 24px 26px,var(--purple) 23.5px,transparent 24.5px) 0 0/48px 26px repeat-x}
@@ -182,7 +252,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .why .sub{text-align:center;margin:10px auto 30px;font-size:16px;max-width:36ch}
 .cards{display:grid;gap:16px;max-width:520px;margin:0 auto}
 @media(min-width:900px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1060px}}
-.card{background:var(--orange);border-radius:18px;padding:18px 18px 18px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 0 #a83c00;transform:scale(.55) translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.card{background:#c2480a;border-radius:18px;padding:18px 18px 18px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 0 #8f3300;transform:scale(.55) translateY(30px);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
 .in .card{transform:none;opacity:1}
 .in .card:nth-child(2){transition-delay:.15s}.in .card:nth-child(3){transition-delay:.3s}
 .card h3{font-size:20px;margin-bottom:6px}
@@ -219,7 +289,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .win::before{content:"";position:absolute;left:16px;top:13px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:14px 0 #fff,28px 0 #fff}
 .win .ph{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#fff}
 .win img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.win .pill{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--lilac);color:#fff;font:700 16px/1.15 var(--r);text-transform:uppercase;letter-spacing:.06em;padding:9px 18px;border-radius:10px;width:max-content;max-width:80%}
+.win .pill{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--purple);color:#fff;font:700 16px/1.15 var(--r);text-transform:uppercase;letter-spacing:.06em;padding:9px 18px;border-radius:10px;width:max-content;max-width:80%}
 .win.c0{background:#ff4f7a}.win.c1{background:#6a24e0}.win.c2{background:#ff8a00}
 .win[data-p="0"]{z-index:3;transform:none}
 .win[data-p="1"]{z-index:2;transform:translate(14px,-16px) rotate(4deg)}
@@ -305,7 +375,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 @media(min-width:900px){.le .w{grid-template-columns:1fr 1fr}}
 .le .media{border-radius:24px;border:3px solid var(--ink);overflow:hidden;aspect-ratio:4/5;width:min(100%,440px);justify-self:center;background:#fff;box-shadow:0 6px 0 var(--ink)}
 .le .media video{width:100%;height:100%;object-fit:cover}
-.le .pilln{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:30px;font:700 14px/1 var(--r);letter-spacing:.08em;padding:9px 16px;text-transform:uppercase}
+.le .pilln{display:inline-block;border-radius:30px;font:700 14px/1 var(--r);letter-spacing:.08em;padding:9px 16px;text-transform:uppercase}
 .le h2{font-size:clamp(44px,11vw,70px);margin:14px 0 8px}
 .le p{font-size:17px;max-width:40ch;margin:0 0 18px}
 .le .prix{font:28px/1 var(--d);margin:0 0 16px}
@@ -315,7 +385,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
   <div class="w">
     <div class="media"><video id="leVid" muted loop playsinline preload="none" poster="assets/web/sachet-heros.webp" aria-label="Sachet GUMBOUM Arc-en-ciel en lévitation, gummies en orbite"><source src="assets/visuels/gumboum-sachet-le-levitation.webm" type="video/webm"><source src="assets/visuels/gumboum-sachet-le-levitation.mp4" type="video/mp4"></video></div>
     <div>
-      <span class="pilln">Édition limitée</span>
+      <span class="pilln glass">Édition limitée</span>
       <h2 id="leT" class="split">Arc-en-ciel</h2>
       <p>Le mix des trois couleurs GUMBOUM, dans un sachet doypack à zip. Disponible en quantité limitée.</p>
       <p class="prix" id="leP"></p>
@@ -342,8 +412,8 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .ft .w{display:grid;gap:22px}
 @media(min-width:800px){.ft .w{grid-template-columns:1fr 2fr;align-items:start}}
 .ft .lg{font:700 46px/1 var(--r)}
-.ft nav{display:flex;flex-wrap:wrap;gap:8px 22px}
-.ft a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
+.ft nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.ft a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid transparent;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .ft a:hover{border-color:var(--teal)}
 .ft small{grid-column:1/-1;opacity:.7;font-size:13px}
 </style>
@@ -371,8 +441,8 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .it b{font:18px/1.1 var(--d);text-transform:uppercase;display:block}
 .it span{font-size:13px}
 .q{display:flex;align-items:center;gap:6px;margin-top:6px}
-.q button{width:30px;height:30px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:800}
-.rm{background:none;border:0;text-decoration:underline;font-size:12px;padding:4px}
+.q button{width:44px;height:44px;border-radius:8px;border:2px solid var(--ink);background:#fff;font-weight:800}
+.rm{background:none;border:0;text-decoration:underline;font-size:12px;padding:0 8px;min-height:44px}
 .cf{padding:16px 18px 22px;border-top:2px solid var(--ink);display:grid;gap:10px}
 .tot{display:flex;justify-content:space-between;font:22px/1 var(--d);text-transform:uppercase}
 .empty{text-align:center;padding:40px 10px;font-weight:600}
@@ -398,6 +468,25 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<style>
+/* Finitions (DESIGN.md, « Motion & Micro-interaction ») */
+.gal{transition:opacity .2s ease,translate .2s ease}
+.gal.swap{opacity:0;translate:0 6px}
+.pk[aria-checked=true]{animation:choisi .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes choisi{40%{scale:1.06}}
+.ib.wig svg{animation:wig .55s ease}
+@keyframes wig{20%{rotate:-14deg}40%{rotate:11deg}60%{rotate:-7deg}80%{rotate:4deg}}
+.opt{transition:translate .15s,box-shadow .15s}
+@media (hover:hover){
+  .fm:hover,.pk:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink)}
+  .fm:hover:active,.pk:hover:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  .ib:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+  .ib:hover:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 #062c28}
+  .cta:hover:active{transform:translateY(5px);box-shadow:0 0 0 #062c28}
+  .opt:hover{translate:0 -2px;box-shadow:0 6px 0 var(--ink)}
+}
+</style>
 <script>
 {
 // ---- Formules (textes neutres : composition détaillée et allégations à valider avec le fabricant)
@@ -407,6 +496,21 @@ const FORMULES = {
   sommeil: {nom: 'Sommeil', c: '#6a24e0', cd: '#1b0750', desc: 'La formule du soir, dans un gummy violet profond. Un pot de 60 gummies.', compo: ''},
   energie: {nom: 'Énergie', c: '#ff8a00', cd: '#c85000', desc: 'La formule du matin, dans un gummy orange vif. Un pot de 60 gummies.', compo: ''}
 };
+// ---- « Pourquoi GUMBOUM » : textes fournis par Wilco ; allégations UE autorisées, à revalider sur la composition définitive
+const POURQUOI = {
+  beaute: {probleme: "Cheveux ternes, peau fatiguée, ongles qui cassent : le miroir du matin le montre avant tout le monde.",
+           reponse: "La beauté vient aussi de l'intérieur. Deux gummies fruités par jour, un rituel plaisir qui s'ajoute à ta routine — sans gélule, sans contrainte.",
+           bienfaits: ["La biotine contribue au maintien de cheveux normaux et d'une peau normale.", "Le zinc contribue au maintien d'une peau normale et d'ongles normaux."]},
+  sommeil: {probleme: "La journée est finie, mais la tête continue de tourner — et le sommeil tarde à venir.",
+            reponse: "Un gummy dans ta routine du soir, au moment où tu décroches des écrans : un rituel simple qui marque la fin de la journée.",
+            bienfaits: ["La mélatonine contribue à réduire le temps d'endormissement."],
+            condition: "L'effet bénéfique est obtenu par la consommation de 1 mg de mélatonine peu avant le coucher."},
+  energie: {probleme: "Le coup de barre de 15 h, les matins où la machine met du temps à démarrer.",
+            reponse: "Le gummy du matin (ou de l'après-midi) : un coup de pouce fruité, facile à tenir jour après jour.",
+            bienfaits: ["Les vitamines B contribuent à réduire la fatigue et à un métabolisme énergétique normal."]}
+};
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pret = false;
 const NOTE_COMPO = 'Liste indicative : composition complète, quantités par dose et allergènes à compléter avec la fiche technique du fabricant.';
 // ---- Prix de démonstration (à adapter) : total TTC en achat unique, par nombre de pots
 const PACKS = [{n: 1, price: 24.90}, {n: 2, price: 44.90}, {n: 3, price: 59.90}];
@@ -425,7 +529,7 @@ let so;
 function galerie() {
   const f = FORMULES[fk];
   track.innerHTML = `
-    <div class="slide"><video muted loop playsinline autoplay preload="metadata" poster="assets/web/heros-${fk}.webp" aria-label="Pot GUMBOUM ${f.nom} en lévitation, gummies en orbite"><source src="assets/visuels/gumboum-${fk}-levitation.webm" type="video/webm"><source src="assets/visuels/gumboum-${fk}-levitation.mp4" type="video/mp4"></video><span class="tagv">En lévitation</span></div>
+    <div class="slide"><video muted loop playsinline autoplay preload="metadata" poster="assets/web/heros-${fk}.webp" aria-label="Pot GUMBOUM ${f.nom} en lévitation, gummies en orbite"><source src="assets/visuels/gumboum-${fk}-levitation.webm" type="video/webm"><source src="assets/visuels/gumboum-${fk}-levitation.mp4" type="video/mp4"></video><span class="tagv glass">En lévitation</span></div>
     <div class="slide"><img src="assets/web/heros-${fk}.webp" alt="Pot GUMBOUM ${f.nom}, gummies en orbite" width="1080" height="1350"></div>
     <div class="slide"><img src="assets/web/macro-${fk}.webp" alt="Gros plan d'un gummy ${f.nom} enrobé de sucre" width="1080" height="1350" loading="lazy"></div>
     <div class="slide"><img src="assets/web/scene-${fk}.webp" alt="Pot GUMBOUM ${f.nom} en situation" width="1080" height="1350" loading="lazy"></div>
@@ -454,8 +558,34 @@ function formule(k) {
   $('#compo').innerHTML = (f.compo ? f.compo + '<small>' : '<small>') + NOTE_COMPO + '</small>';
   const info = $('#info');
   info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop');
-  galerie();
+  // fondu court du pot (galerie) au changement de formule
+  if (pret && !reduit) {
+    const g = $('.gal'); g.classList.add('swap'); clearTimeout(formule.t);
+    formule.t = setTimeout(() => { galerie(); requestAnimationFrame(() => g.classList.remove('swap')); }, 200);
+  } else galerie();
+  pourquoi(k);
 }
+// ---- section « Pourquoi GUMBOUM » : la formule choisie en grand, les deux autres en cartes réduites
+const pqMain = $('#pqMain'), pqMini = $('#pqMini');
+function pourquoi(k) {
+  const f = FORMULES[k], p = POURQUOI[k];
+  const rendre = () => {
+    pqMain.innerHTML = `
+      <div class="pq-hd"><img src="assets/web/gummy-${k}.webp" alt="" width="240" height="370"><div><span class="pq-tag glass">Formule</span><h3 id="pqF">${f.nom}</h3></div></div>
+      <ol class="pq-steps">
+        <li><span class="pq-n" aria-hidden="true">1</span><h4>Le problème</h4><p>${p.probleme}</p></li>
+        <li><span class="pq-n" aria-hidden="true">2</span><h4>La réponse GUMBOUM</h4><p>${p.reponse}</p></li>
+        <li><span class="pq-n" aria-hidden="true">3</span><h4>Les bienfaits</h4><ul>${p.bienfaits.map(b => `<li>${b}</li>`).join('')}</ul>${p.condition ? `<p class="pq-cond">${p.condition}</p>` : ''}</li>
+      </ol>`;
+    pqMini.innerHTML = Object.keys(FORMULES).filter(o => o !== k).map(o =>
+      `<button class="pq-c" type="button" data-k="${o}" style="--cd:${FORMULES[o].cd}" aria-label="Voir pourquoi choisir ${FORMULES[o].nom}"><img src="assets/web/gummy-${o}.webp" alt="" width="240" height="370"><b>${FORMULES[o].nom}</b><small>${POURQUOI[o].probleme}</small><i>Voir la formule →</i></button>`).join('');
+  };
+  if (pret && !reduit) {
+    pqMain.classList.add('swap'); clearTimeout(pourquoi.t);
+    pourquoi.t = setTimeout(() => { rendre(); requestAnimationFrame(() => pqMain.classList.remove('swap')); }, 200);
+  } else rendre();
+}
+pqMini.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) formule(b.dataset.k); });
 $('#forms').addEventListener('click', e => { const b = e.target.closest('.fm'); if (b) formule(b.dataset.k); });
 $('#forms').addEventListener('keydown', e => {
   if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
@@ -507,6 +637,7 @@ function ajouter(item, btn, gummy) {
   ex ? ex.qty++ : cart.push({...item, qty: 1});
   save(); renderCart();
   const bd = $('#badge'); bd.classList.remove('bump'); void bd.offsetWidth; bd.classList.add('bump');
+  const cb = $('#cartBtn'); cb.classList.remove('wig'); void cb.offsetWidth; cb.classList.add('wig');
   const t = btn.querySelector('span'), avant = t.textContent;
   btn.classList.add('ok'); t.textContent = 'Ajouté ✓';
   setTimeout(() => { btn.classList.remove('ok'); t.textContent = avant; }, 1600);
@@ -621,6 +752,7 @@ $('#boumPlay').addEventListener('click', bJoue);
 // ---- formule choisie depuis l'accueil (produit.html#sommeil…)
 const fHash = location.hash.slice(1);
 formule(FORMULES[fHash] ? fHash : 'beaute');
+pret = true;
 }
 </script>
 </body>

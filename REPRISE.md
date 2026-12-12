@@ -89,7 +89,7 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - [ ] **Prix** : exemples (24,90 € le pot, 19,90 € le sachet). À fixer dans `PACKS` et `PRIX_SACHET`.
 - [ ] **Abonnement** : aucun prélèvement récurrent n'existe encore (Shopify Subscriptions, Stripe Billing…).
 - [ ] **Fiches produit** : composition complète, dose journalière, valeurs et allergènes de chaque formule (fiche du fabricant). Seule Beauté a une composition indicative (biotine, zinc, pectine).
-- [ ] **Allégations** : la page n'en contient aucune. Toute allégation santé ajoutée devra figurer dans la liste européenne autorisée, avec ses conditions d'emploi.
+- [ ] **Allégations à revalider sur la composition définitive ZOOMSHEAL et après déclaration Compl'Alim** : la section « Pourquoi GUMBOUM » de la page produit en contient (voir section 7). Tant que ce n'est pas fait, la mention « Prix et textes de démonstration, à valider avant la mise en ligne » reste affichée.
 - [ ] **Étiquettes** : fichier vectoriel d'impression (Jean) avec les mentions légales au dos, une fois les dimensions du pot confirmées par ZOOMSHEAL ; puis relancer les rendus Blender avec ces dimensions.
 - [ ] **Pages légales** : CGV, mentions légales, confidentialité, livraison et retours (les liens du pied de page renvoient en haut de page).
 
@@ -113,3 +113,64 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - **Liste complète, formats et usage de chaque fichier : `assets/visuels/MANIFEST.md`.**
 - Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `prompts/ajout-sachet-edition-limitee.md`, `prompts/ajout-design-etiquette.md`, `prompts/ajout-page-accueil-collection-3d.md`.
 - Intégrés dans la boutique le 12 décembre 2026 (versions allégées dans `assets/web/`, vidéos lues directement depuis `assets/visuels/`).
+
+## 7. Design Google et section « Pourquoi GUMBOUM » (12/12/2026)
+
+Consigne appliquée : `prompts/amelioration-design-google-section-pourquoi.md`, avec les ressources de
+`Wilco971/ressources-design-google` (format DESIGN.md et exemple Atmospheric Glass, extract-design-md,
+modern-web-guidance, gemini-frontend-design, a11y-debugging, cours Learn Responsive Design).
+
+### Fiche de marque
+
+- **`DESIGN.md`** créé à la racine, au format Google : jetons (couleurs, typographies, rayons, espacements,
+  mouvements, composants) extraits des pages, puis règles d'usage. C'est la référence pour toute modification.
+
+### Finitions appliquées (A2)
+
+- **Changement de formule** : les teintes `--f` et `--fd` sont des propriétés CSS enregistrées (`@property`) et
+  passent en fondu de 450 ms ; la galerie du pot fait un fondu court (200 ms) ; la section « Pourquoi » aussi.
+- **Apparition au défilement** : la nouvelle section apparaît en fondu + montée légère, dans l'esprit des autres.
+  Accueil (code Cute Beauty) inchangé, seul le bandeau « Pourquoi » s'ajoute.
+- **Verre dépoli** (classe `.glass`) : badges « En lévitation », « Édition limitée », « Découvrir → » des cartes
+  formules et « Formule » de la section Pourquoi. **La barre d'achat fixe n'existe pas encore** : elle arrive avec
+  `prompts/ajout-modele-flow-page-produit.md` ; il suffira de lui donner la classe `.glass`.
+- **Micro-interactions** : cartes de quantité (bundles) qui rebondissent à la sélection et se soulèvent au survol,
+  appui visible sur les cartes formules de l'accueil, bouton panier qui se balance à chaque ajout, survol des boutons
+  (souris uniquement).
+
+### Section « Pourquoi GUMBOUM » (chantier B)
+
+- **Page produit** (`#pourquoi`) : juste après la zone d'achat. La composition est un accordéon *dans* la zone
+  d'achat, la section ne peut donc pas passer avant elle sans la déplacer. La formule choisie est en grand
+  (le problème → la réponse GUMBOUM → les bienfaits), les deux autres en cartes réduites (un toucher change la
+  formule de toute la page), puis le bloc « Pourquoi des gummies plutôt que des gélules ? ».
+- **Accueil** (`#pourquoi`) : bandeau de 3 cartes entre « Ça fait BOUM » et les formules, problème → réponse,
+  lien vers la formule.
+- Textes : ceux de la consigne, recopiés. Sur l'accueil, la réponse Beauté reprend seulement sa seconde phrase
+  (« une phrase chacune »).
+
+### Allégations utilisées — à revalider sur la composition définitive ZOOMSHEAL et après déclaration Compl'Alim
+
+| Formule | Allégation affichée | Condition |
+|---|---|---|
+| Beauté | La biotine contribue au maintien de cheveux normaux et d'une peau normale. | Biotine en quantité suffisante dans la formule définitive |
+| Beauté | Le zinc contribue au maintien d'une peau normale et d'ongles normaux. | Zinc en quantité suffisante |
+| Sommeil | La mélatonine contribue à réduire le temps d'endormissement. | Au moins 1 mg de mélatonine par portion ; la page affiche l'information obligatoire « L'effet bénéfique est obtenu par la consommation de 1 mg de mélatonine peu avant le coucher. » |
+| Énergie | Les vitamines B contribuent à réduire la fatigue et à un métabolisme énergétique normal. | **À préciser** : le registre européen liste ces allégations vitamine par vitamine (fatigue : B2, B3, B5, B6, B9, B12 ; métabolisme énergétique : B1, B2, B3, B5, B6, biotine, B12). Il faudra nommer les vitamines réellement présentes (ex. « La vitamine B6 contribue à réduire la fatigue ») |
+
+- Correction : la consigne écrivait « temps d'endormement » ; le règlement dit « temps d'endormissement ».
+- Aucune autre allégation, aucun chiffre, aucun avis inventé ; étiquettes non modifiées.
+- Ton : le site vouvoie, les textes « Pourquoi » tutoient (« ta routine ») : à harmoniser avant la mise en ligne.
+
+### Contrôles (A3), le 12/12/2026
+
+- **Responsive** : aucun débordement horizontal à 360, 768 et 1366 px, sur les deux pages et les trois formules.
+- **Contrastes** : tous les textes à 4,5:1 minimum (3:1 pour les grands titres), fonds unis mesurés par calcul,
+  dégradés et verre mesurés pixel par pixel ; trois teintes de formules vérifiées. Corrigés pour y arriver :
+  sticker « 60 gummies » sur la teinte profonde, cartes formules de l'accueil profondes dès 48 %, texte secondaire
+  `#285f5a`, cartes « Pourquoi on craque » `#c2480a`, pastilles violettes au lieu de lilas, opacités retirées
+  sur deux petites mentions.
+- **Zones tactiles** : 44 px minimum partout (points de la galerie, menu de fréquence, boutons + / − et « Retirer »
+  du panier, lien avis, liens du pied de page).
+- **Performance** : aucune librairie ajoutée, CSS et JavaScript natifs.
+- Aucune erreur JavaScript ; changement de formule, cartes réduites, ajout au panier et liens de l'accueil testés.
