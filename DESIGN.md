@@ -323,6 +323,8 @@ Pas de police monospace : chiffres en Outfit ou Anton.
   automatique est bloquée.
 - **Zone d'achat de la page produit** (temporaire, 12/12/2026) : copie du modèle THRIVE demandée par Wilco —
   cartes blanches à bord fin, fonds teintés, accent `--ac` par formule, titres en Lora. Voir REPRISE, section 8.
+- **Pied de page** (`.ft2`) : structure Cute Beauty — grand titre Fredoka + bouton blanc, colonnes à titres jaunes,
+  nom GUMBOUM géant animé avec trois gummies, dégradé encre #062c28 → #0f5a53.
 - **Section « Pourquoi GUMBOUM »** (`.pq`) : carte blanche à en-tête de la teinte profonde, trois étapes
   numérotées (le problème → la réponse GUMBOUM → les bienfaits), cartes réduites pour les deux autres formules,
   bloc « Pourquoi des gummies plutôt que des gélules ? ».

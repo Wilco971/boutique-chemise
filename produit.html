@@ -496,7 +496,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 @media (prefers-reduced-motion:reduce){.bstage.pop .bwrap{animation:none}}
 .boum .rejouer{font:800 13px var(--b);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;cursor:pointer}
 </style>
-<section class="boum rv" aria-labelledby="bmT">
+<section class="boum rv" id="boum" aria-labelledby="bmT">
   <div class="w">
     <div>
       <h2 id="bmT" class="split">Ça fait BOUM</h2>
@@ -550,23 +550,58 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 </section>
 </main>
 
+<!-- Pied de page : structure du pied de page Cute Beauty (titre + bouton, colonnes, nom géant qui monte, copyright), aux couleurs GUMBOUM -->
 <style>
-.ft{background:var(--ink);color:#fff;padding:40px 0 30px}
-.ft .w{display:grid;gap:22px}
-@media(min-width:800px){.ft .w{grid-template-columns:1fr 2fr;align-items:start}}
-.ft .lg{font:700 46px/1 var(--r)}
-.ft nav{display:flex;flex-wrap:wrap;gap:0 22px}
-.ft a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid transparent;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
-.ft a:hover{border-color:var(--teal)}
-.ft small{grid-column:1/-1;opacity:.7;font-size:13px}
+.ft2{position:relative;overflow:hidden;background:linear-gradient(180deg,#062c28 0%,#0d4a44 55%,#0f5a53 100%);color:#e9fbf8;font:16px/1.5 var(--b);padding:clamp(48px,6vw,84px) max(5vw,18px) 26px}
+.ft2 a{color:inherit;text-decoration:none}.ft2 a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.ft2-in{max-width:1240px;margin:0 auto}
+.ft2-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.ft2-top h2{margin:0;font:700 clamp(36px,5vw,66px)/1 var(--r);text-transform:none;letter-spacing:-.005em;max-width:15ch;color:#fff;text-wrap:balance}
+.ft2-top h2 em{font-style:normal;color:var(--yellow)}
+.ft2-cta{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:#fff;color:var(--ink)!important;font:800 16px var(--b);text-transform:uppercase;letter-spacing:.04em;text-decoration:none!important;box-shadow:0 5px 0 #031c19;transition:transform .15s,box-shadow .15s}
+.ft2-cta:hover{transform:translateY(-2px);box-shadow:0 7px 0 #031c19}.ft2-cta:active{transform:translateY(4px);box-shadow:0 1px 0 #031c19}
+.ft2-hr{height:1px;background:#e9fbf833;margin:clamp(36px,5vw,64px) 0 clamp(28px,4vw,48px)}
+.ft2-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.ft2-cols h3{margin:0 0 10px;font:800 12px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.ft2-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:15px}
+.ft2-cols li{min-height:40px;display:flex;align-items:center;padding:3px 0}
+.ft2-cols li a{display:inline-flex;align-items:center;min-height:44px}
+.ft2-cols p{margin:0;font-size:15px}
+.ft2-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ft2-pills span{border:1px solid #e9fbf855;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700}
+.ft2-word{position:relative;margin:clamp(40px,7vw,90px) 0 0;line-height:0}
+.ft2-word svg{width:100%;height:auto;display:block;overflow:visible}
+.ft2-word text{font-family:'Fredoka','Outfit',sans-serif;font-weight:700;fill:#fff}
+.ft2-word .g{transform-box:fill-box;transform-origin:50% 100%}
+.ft2.anim .ft2-word g.w{transform:translateY(40%);opacity:0;transition:transform 1.3s cubic-bezier(.2,.8,.2,1),opacity 1s}
+.ft2.anim .ft2-word .g{transform:translateY(60px) scale(.4);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1),opacity .5s}
+.ft2.in .ft2-word g.w{transform:none;opacity:1}
+.ft2.in .ft2-word .g{transform:none;opacity:1}
+.ft2.in .ft2-word .g1{transition-delay:.7s}.ft2.in .ft2-word .g2{transition-delay:.82s}.ft2.in .ft2-word .g3{transition-delay:.94s}
+.ft2-copy{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13px;color:#e9fbf8d9;text-align:center}
+@media(max-width:960px){.ft2-cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
+@media(max-width:600px){.ft2-top{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.ft2.anim .ft2-word g.w,.ft2.anim .ft2-word .g{transform:none;opacity:1;transition:none}}
 </style>
-<footer class="ft">
-  <div class="w">
-    <div class="lg">GUMBOUM</div>
-    <nav aria-label="Liens utiles"><a href="#top">Boutique</a><a href="#top">Abonnement</a><a href="#edition">Édition limitée</a><a href="#avis">Avis</a><a href="#top">Livraison &amp; retours</a><a href="#top">Contact</a><a href="#top">CGV</a><a href="#top">Mentions légales</a></nav>
-    <small>© 2026 GUMBOUM. Compléments alimentaires. Prix et textes de démonstration, à valider avant la mise en vente.</small>
+<footer class="ft2" id="ft2">
+ <div class="ft2-in">
+  <div class="ft2-top">
+   <h2>Trois formules. Un seul BOUM. <em>Trouvez la vôtre.</em></h2>
+   <a class="ft2-cta" href="produit.html">Choisir ma formule <span aria-hidden="true">→</span></a>
   </div>
+  <div class="ft2-hr"></div>
+  <div class="ft2-cols">
+   <div><h3>Les formules</h3><ul><li><a href="produit.html#beaute">Beauté</a></li><li><a href="produit.html#sommeil">Sommeil</a></li><li><a href="produit.html#energie">Énergie</a></li><li><a href="produit.html#edition">Sachet Arc-en-ciel</a></li></ul></div>
+   <div><h3>La marque</h3><ul><li><a href="index.html#pourquoi">Pourquoi GUMBOUM</a></li><li><a href="index.html#boum">Ça fait BOUM</a></li><li><a href="index.html#collection3d">La collection</a></li><li><a href="produit.html#avis">Avis</a></li></ul></div>
+   <div><h3>Informations</h3><ul><li><a href="#ft2">Livraison &amp; retours</a></li><li><a href="#ft2">CGV</a></li><li><a href="#ft2">Mentions légales</a></li><li><a href="#ft2">Confidentialité</a></li></ul></div>
+   <div><h3>Service client</h3><ul><li><a href="#ft2">Nous contacter</a></li><li>Livraison offerte, sans minimum</li><li>Abonnement : pause ou arrêt à tout moment</li><li><a href="produit.html#panier">Mon panier</a></li></ul></div>
+   <div><h3>Paiement</h3><p>En plusieurs fois dès 35&nbsp;€</p><div class="ft2-pills"><span>3x</span><span>4x</span></div><p style="margin:14px 0 0;font-size:13px;color:#e9fbf8cc">Compléments alimentaires · gummies à la pectine.</p></div>
+  </div>
+  <div class="ft2-word" aria-hidden="true"><svg viewBox="0 -70 1000 240"><g class="w"><text x="500" y="150" text-anchor="middle" font-size="212" textLength="990" lengthAdjust="spacingAndGlyphs">GUMBOUM</text></g><g transform="rotate(-18 409 -18)"><image class="g g1" href="assets/web/gummy-beaute.webp" x="380" y="-62" width="58" height="89"/></g><image class="g g2" href="assets/web/gummy-sommeil.webp" x="471" y="-82" width="58" height="89"/><g transform="rotate(16 591 -18)"><image class="g g3" href="assets/web/gummy-energie.webp" x="562" y="-62" width="58" height="89"/></g></svg></div>
+  <div class="ft2-copy"><span>© 2026 GUMBOUM. Tous droits réservés.</span><span>Compléments alimentaires. Prix et textes de démonstration, à valider avant la mise en vente.</span></div>
+ </div>
 </footer>
+<script>{const f=document.getElementById('ft2');if('IntersectionObserver'in window){f.classList.add('anim');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){f.classList.add('in');o.disconnect()}},{threshold:0,rootMargin:'0px 0px -15% 0px'}).observe(f.querySelector('.ft2-word'))}}</script>
+
 
 <style>
 .ov{position:fixed;inset:0;background:rgba(6,44,40,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
@@ -955,6 +990,9 @@ $('#boumPlay').addEventListener('click', bJoue);
 const fHash = location.hash.slice(1);
 formule(FORMULES[fHash] ? fHash : 'beaute');
 pret = true;
+if (fHash === 'panier') open('#cart');
+$$('a[href$="#panier"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open('#cart'); }));
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (FORMULES[h]) { formule(h); scrollTo({top: 0, behavior: reduit ? 'auto' : 'smooth'}); } });
 }
 </script>
 </body>

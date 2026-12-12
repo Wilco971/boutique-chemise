@@ -221,3 +221,18 @@ Aucune erreur JavaScript ; aucun débordement à 360, 768 et 1366 px ; contraste
 les fonds teintés) pour les trois formules ; zones tactiles ≥ 44 px ; prix, compte à rebours, miniatures, flèches,
 sachet offert et changement de formule testés.
 
+## 9. Pied de page inspiré de Cute Beauty (12/12/2026)
+
+Même structure que le pied de page `ft2` de Cute Beauty (`Wilco971/cutebeauty-vitrine`), sur les deux pages :
+grand titre « Trois formules. Un seul BOUM. Trouvez la vôtre. » + bouton « Choisir ma formule », trait, colonnes
+(Les formules, La marque, Informations, Service client, Paiement), nom GUMBOUM géant qui monte à l'écran avec trois
+gummies qui sautent dessus, ligne de copyright avec la mention de démonstration. Dégradé encre de la marque, titres
+de colonnes en jaune.
+
+- « Mon panier » ouvre le panier (depuis l'accueil : `produit.html#panier`) ; les liens de formules changent la
+  formule sans recharger la page produit ; ancre `#boum` ajoutée à la section « Ça fait BOUM ».
+- Pas de colonne « Suivre » (réseaux sociaux) ni de logos de cartes bancaires : aucun compte social ni moyen de
+  paiement n'existe encore. À ajouter quand ce sera le cas.
+- [ ] **Pages légales et contact** : les liens Livraison & retours, CGV, Mentions légales, Confidentialité et
+  Nous contacter ne mènent encore nulle part (pages à créer).
+
