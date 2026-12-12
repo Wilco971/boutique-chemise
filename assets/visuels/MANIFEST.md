@@ -129,6 +129,7 @@ Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `pro
 | `regenerer.py` | 0.1 Mo | Script maître bpy paramétrique (3 formules = variantes du même script) |
 | `gumboum-sachet-le.blend` | 8.4 Mo | Scènes du sachet édition limitée (héros animé, BOUM, scène festive) |
 | `regenerer-sachet-le.py` | 0.0 Mo | Script bpy du sachet (s'appuie sur regenerer.py) |
+| `rangee.py` | 0.0 Mo | Rendus « rangée » pour la page d'accueil : scènes héros sans gummies ni ombre, fond transparent, recadrées sur le produit |
 | `sources/etiquettes_design.py` | 0.0 Mo | Design 2D des étiquettes (Pillow) appelé par les scripts |
 | `sources/assembler.py` | 0.0 Mo | Recadrages 4:5 / 1:1 / 9:16, fonds, assemblage et encodage des vidéos |
 
@@ -167,3 +168,14 @@ Ce qui se règle en une ligne :
 - **Angles** : appels `camera(...)` dans chaque `construire_*`.
 - **Taille des gummies** : `TAILLE_GUMMY` ; densité de sucre : argument `sucre=` de `gummy()`.
 - **Iridescence du sachet** : `FILM_IRIDESCENCE` (épaisseur du film en nm).
+
+## Rendus « rangée » (page d'accueil, 12 décembre 2026)
+
+| Fichier | Format | Usage |
+|---|---|---|
+| `gumboum-beaute-rangee.png` | 640×901, PNG transparent | Pot Beauté seul, pour la collection 3D de la page d'accueil |
+| `gumboum-sommeil-rangee.png` | 640×901, PNG transparent | Pot Sommeil seul |
+| `gumboum-energie-rangee.png` | 640×901, PNG transparent | Pot Énergie seul |
+| `gumboum-sachet-le-rangee.png` | 640×933, PNG transparent | Sachet ARC-EN-CIEL seul |
+
+Rendus Cycles (48 échantillons, débruitage) depuis les mêmes scènes héros que les packshots, avec les étiquettes officielles ; versions WebP pour le site dans `assets/web/rangee-*.webp`.

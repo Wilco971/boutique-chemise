@@ -5,25 +5,49 @@ Fiche de reprise du projet : où se trouve quoi, ce qui est terminé et ce qui r
 
 ## 1. Le projet en une phrase
 
-La boutique en ligne de **GUMBOUM**, gummies compléments alimentaires en pot de 60 : trois formules (Beauté, Sommeil, Énergie) et un sachet édition limitée ARC-EN-CIEL. La mise en page et les animations reprennent la boutique de référence vue en vidéo ; tous les visuels sont des rendus 3D Blender.
+La boutique en ligne de **GUMBOUM**, gummies compléments alimentaires en pot de 60 : trois formules (Beauté, Sommeil, Énergie) et un sachet édition limitée ARC-EN-CIEL. Deux pages : une **page d'accueil** (rangée de pots en 3D qui défile, code repris du site Cute Beauty) et la **page produit** (mise en page et animations de la boutique de référence vue en vidéo). Tous les visuels sont des rendus 3D Blender.
 
 ## 2. Structure du dépôt
 
 ```
 boutique-chemise/
-├── index.html            La boutique (HTML + CSS + JavaScript dans un seul fichier)
+├── index.html            Page d'accueil (héros, collection 3D qui défile, bandeau, 3 formules)
+├── produit.html          Page produit / boutique avec panier (ex-index.html, contenu inchangé)
 ├── assets/
 │   ├── web/              Images allégées pour le site (WebP 1080×1350 et gummies détourés)
 │   └── visuels/          Livrables Blender en pleine définition, vidéos, .blend, scripts
 │       └── MANIFEST.md   Liste, format et usage de chaque visuel
-├── prompts/              Consignes de production des visuels (pots, sachet, étiquettes)
+├── prompts/              Consignes (visuels des pots, sachet, étiquettes, page d'accueil)
 ├── archives/gumiz/       Ancienne version provisoire GUMIZ (images et scripts), plus utilisée
 ├── README.md
 ├── REPRISE.md            Ce fichier
 └── .nojekyll             GitHub Pages sert les fichiers tels quels
 ```
 
-### Plan de la page (`index.html`)
+### Plan de la page d'accueil (`index.html`)
+
+| Bloc | Classe ou id | Contenu |
+|---|---|---|
+| Bandeau + en-tête | `.bar`, `.hd` | Livraison offerte, logo GUMBOUM en arc, lien vers la boutique (pas de panier sur l'accueil) |
+| Héros | `.hero`, `.prod`, `.parts`, `.pt` | GUMBOUM en très grand, les 3 pots qui flottent, gummies flottants, boutons vers la boutique |
+| Collection 3D | `#collection3d`, `.coll`, `.coll-row`, `.coll-it` | 8 rendus 3D en rangée (Beauté, Sommeil, Énergie, sachet, puis on recommence) ; chaque produit mène à `produit.html` (le sachet à `produit.html#edition`) |
+| Bandeau défilant | `.ticker` | 60 GUMMIES PAR POT ✦ 3 FORMULES ✦ PECTINE VEGAN ✦ LIVRAISON OFFERTE |
+| Les 3 formules | `#formules`, `.fc` | Une carte par formule : pot, description de la page produit, 24,90 € ou 21,16 € en abonnement |
+| Pied de page | `.ft` | Celui de la boutique, à l'identique (liens vers `produit.html`) |
+
+Réglages en tête du `<script>` : `FORMULES` (mêmes textes que la page produit), `PRIX_POT`, `SUB_OFF`, `PRIX_SACHET`, `RANGEE` (ordre des produits de la rangée), `PAGE_PRODUIT`.
+
+#### Code repris de Cute Beauty (`Wilco971/cutebeauty-vitrine`, `index.html`)
+
+Repris tel quel ; seuls le produit, les couleurs, les polices de la marque et les textes changent :
+
+- **Collection 3D** : `.coll`, `.hd3`, `.coll-row` (défilement horizontal `scroll-snap`), `.coll-it` (entrée en cascade `translateY(60px)` → 0, transitions .8 s / .9 s, délai i × 60 ms), décalage des impairs `translateY(14px)`, survol `translateY(-22px) scale(1.06)`, ombre `drop-shadow`, déclenchement par `IntersectionObserver` (classe `.in`, seuil .15).
+- **Flottement** : `.prod > div` + keyframes `bob` (5 s, alterné) pour les pots du héros ; `.parts`, `.pt`, `.pt > i` + keyframes `fl` et la fonction `particles()` (position au hasard hors du centre, entrée depuis le centre) pour les gummies.
+- **Bandeau** : `.ticker` + keyframes `tick` (36 s, linéaire, infini).
+
+Adaptations obligées par le produit (et seulement celles-là) : largeur des produits de la rangée `clamp(120px,15vw,230px)` au lieu de `clamp(78px,8.2vw,118px)` (un pot est plus large qu'un tube de gloss ; 132 px sur mobile au lieu de 92 px) ; `justify-content: safe center` pour que la rangée, plus longue que l'écran, défile depuis le premier pot ; les produits de la rangée sont des liens vers la page produit (sur Cute Beauty, des boutons d'ajout au panier).
+
+### Plan de la page produit (`produit.html`)
 
 | Bloc | Classe ou id | Contenu |
 |---|---|---|
@@ -47,6 +71,8 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 - [x] Panier (formule, nombre de pots, abonnement ou achat unique, sachet), mémorisé dans le navigateur du visiteur
 - [x] Section édition limitée avec la vidéo du sachet ARC-EN-CIEL
 - [x] Tous les visuels GUMBOUM produits dans Blender (voir `assets/visuels/MANIFEST.md`)
+- [x] Page d'accueil `index.html` (12 décembre 2026) : héros, collection 3D qui défile, bandeau, 3 formules, pied de page ; vérifiée sur ordinateur et mobile, sans erreur JavaScript ni débordement horizontal
+- [x] Rendus 3D « rangée » des 3 pots et du sachet (`assets/web/rangee-*.webp`, pleine définition dans `assets/visuels/gumboum-*-rangee.png`, script `assets/visuels/rangee.py`)
 
 ## 4. Ce qui reste à faire
 
@@ -62,20 +88,21 @@ Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, compo
 
 ### Améliorations
 
+- [ ] Page produit : ajouter un lien vers l'accueil (le logo pointe encore vers le haut de la page produit) et lire la formule dans l'adresse (`produit.html#sommeil`) pour que chaque pot de l'accueil ouvre la bonne formule. Non fait : la consigne demandait de ne pas toucher à la page produit.
 - [ ] Une page par formule (les visuels existent déjà en carré et en story pour les réseaux).
 - [ ] Vrais avis clients dans `#avis` quand il y en aura.
 - [ ] Nom de domaine personnalisé.
 
 ## 5. Comment reprendre
 
-- **Voir la page** : ouvrir `index.html` dans un navigateur.
+- **Voir le site** : ouvrir `index.html` (accueil) dans un navigateur ; la boutique est `produit.html`.
 - **Mettre en ligne (GitHub Pages)** : Settings › Pages › Source : *Deploy from a branch* › `main` / `(root)` › Save.
 - **Changer un visuel du site** : remplacer le fichier dans `assets/web/` en gardant le même nom (WebP 1080×1350).
-- **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`).
+- **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`) ; rendus de la rangée : `python3 rangee.py -- --qui beaute,sommeil,energie,sachet-le` (mêmes scènes héros, sans gummies ni ombre, fond transparent).
 
 ## 6. Visuels GUMBOUM (Blender)
 
 - Dossier `assets/visuels/` : packshots, visuel signature BOUM, macros, scènes lifestyle, boucles vidéo, déclinaisons réseaux, textures d'étiquettes, sachet ARC-EN-CIEL, fichiers `.blend` et scripts.
 - **Liste complète, formats et usage de chaque fichier : `assets/visuels/MANIFEST.md`.**
-- Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `prompts/ajout-sachet-edition-limitee.md`, `prompts/ajout-design-etiquette.md`.
+- Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `prompts/ajout-sachet-edition-limitee.md`, `prompts/ajout-design-etiquette.md`, `prompts/ajout-page-accueil-collection-3d.md`.
 - Intégrés dans la boutique le 12 décembre 2026 (versions allégées dans `assets/web/`, vidéos lues directement depuis `assets/visuels/`).
