@@ -261,9 +261,10 @@ def construire_boum():
 def construire_scene():
     """Scène festive et lumineuse : sachet posé, gummies mélangés, confettis aux couleurs sobres."""
     sc = R.nouvelle_scene('scene_sachet_le')
-    R.monde(sc, '#fbf6ff', 0.3, fond_vu_par_transmission=False)
-    R.cyclo(sc, R.mat_plastique('fond_clair', '#f6eefc', 0.7, 0.0), rayon=5, fond=7)
-    R.boite(sc, 'table', (12, 6, 0.3), (0, 0.6, -0.15), R.mat_plastique('table', '#fffdf9', 0.35, 0.3), biseau=0.04)
+    R.monde(sc, '#fbf6ff', 0.7, fond_vu_par_transmission=False)
+    cy = R.cyclo(sc, R.mat_plastique('fond_clair', '#f6eefc', 0.7, 0.0), rayon=5, fond=7)
+    cy.location.z = -0.32
+    R.boite(sc, 'table', (12, 6, 0.3), (0, 0.6, -0.15), R.mat_plastique('table_claire', '#fffaf5', 0.62, 0.0), biseau=0.04)
     s = sachet(sc)
     s.location, s.rotation_euler = (0.2, 0.8, 0), (0, 0, math.radians(-14))
     # petit tas de gummies mélangés

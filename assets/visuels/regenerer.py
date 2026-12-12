@@ -781,8 +781,9 @@ def construire_heros(cle, anime=False, produit=None, cles_gummies=None, nom=None
     cles_gummies = cles_gummies or [cle]
     gummies = []
     for a, (n, r, inc, rz, zc, crans) in enumerate(ANNEAUX):
+        g_ = math.gcd(n, abs(crans))          # couleurs répétées selon le cran de rotation : boucle sans saut
         for i in range(n):
-            cg = cles_gummies[i % len(cles_gummies)]
+            cg = cles_gummies[(i % g_ + a) % len(cles_gummies)]
             g = gummy(sc, FORMULES[cg], cg, taille=TAILLE_GUMMY, sucre=420, graine=7, nom=f'gummy_{cg}_{a}_{i}')
             gummies.append((g, a, i, n, r * echelle, inc, rz, zc * echelle, crans))
     sc.frame_start, sc.frame_end = 1, n_frames
@@ -1120,8 +1121,7 @@ def construire_scene(cle):
             gummy(sc, f, cle, (x, y, 0.36 * TAILLE_GUMMY), (math.radians(-90), 0, i * 1.7), sucre=420, graine=50 + i,
                   nom=f'gummy_beaute_libre_{i}')
         # soleil du matin qui entre par une fenêtre (ombre de croisillons)
-        lumiere(sc, 'soleil', 'SUN', (-10, -4, 9), (0, 1, 1), 4.2, '#fff0dc')
-        sun = sc.objects['soleil']
+        sun = lumiere(sc, 'soleil', 'SUN', (-10, -4, 9), (0, 1, 1), 4.2, '#fff0dc')
         sun.data.angle = math.radians(2.5)
         boite(sc, 'mur_arriere', (30, 0.2, 20), (0, -17, 8), mat_emission('mur_lumineux', '#ffe6df', 0.85))
         boite(sc, 'mur_gauche', (0.2, 30, 20), (-9, -5, 8), mat_plastique('mur_clair', '#ffe3dc', 0.9, 0))
@@ -1138,14 +1138,14 @@ def construire_scene(cle):
         camera(sc, (0.2, -10.5, 3.3), (0.1, 0.6, 1.75), lens=50, dof=10.6, fstop=4.0)
     elif cle == 'sommeil':
         monde(sc, '#0a0420', 0.12, fond_vu_par_transmission=False)
-        boite(sc, 'mur', (30, 0.2, 20), (0, 4.2, 8), mat_plastique('mur_nuit', '#2c1460', 0.9, 0))
+        mur = boite(sc, 'mur', (30, 0.2, 20), (0, 4.2, 8), mat_plastique('mur_nuit', '#2c1460', 0.9, 0))
         # fenêtre : ouverture dans le mur avec la lune derrière
-        sc.objects['mur'].modifiers.new('ouverture', 'BOOLEAN')
+        mur.modifiers.new('ouverture', 'BOOLEAN')
         trou = boite(sc, 'trou', (5.2, 2, 5.4), (-1.6, 4.2, 5.3), mat_plastique('x', '#000000'))
         trou.hide_render = True
         trou.display_type = 'WIRE'
-        sc.objects['mur'].modifiers['ouverture'].object = trou
-        sc.objects['mur'].modifiers['ouverture'].operation = 'DIFFERENCE'
+        mur.modifiers['ouverture'].object = trou
+        mur.modifiers['ouverture'].operation = 'DIFFERENCE'
         for x in (-4.2, -1.6, 1.0):
             boite(sc, 'montant', (0.16, 0.2, 5.4), (x, 4.15, 5.3), mat_plastique('bois_f', '#1b0b3b', 0.6, 0))
         for z in (2.6, 5.3, 8.0):
@@ -1249,8 +1249,8 @@ def construire_scene(cle):
         for i, (x, y) in enumerate([(-1.3, -0.2), (1.6, -0.3)]):
             gummy(sc, f, cle, (x, y, 0.36 * TAILLE_GUMMY), (math.radians(-90), 0, i * 2.2), sucre=420, graine=80 + i,
                   nom=f'gummy_energie_pose_{i}')
-        lumiere(sc, 'soleil', 'SUN', (-6, 30, 6), (0, 0, 0), 5.5, '#ffc070')
-        sc.objects['soleil'].data.angle = math.radians(1.5)
+        sun = lumiere(sc, 'soleil', 'SUN', (-6, 30, 6), (0, 0, 0), 5.5, '#ffc070')
+        sun.data.angle = math.radians(1.5)
         lumiere(sc, 'ciel', 'AREA', (2, -8, 6), (0, 0.5, 1.5), 700, '#fff1df', (8, 6))
         lumiere(sc, 'rim', 'AREA', (-3, 3.5, 2.5), (0.2, 0.5, 1.4), 900, f['rim'], (0.6, 3))
         camera(sc, (0.6, -9.6, 3.1), (0.0, 0.8, 1.75), lens=48, dof=9.8, fstop=5.0)
