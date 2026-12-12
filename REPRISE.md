@@ -32,7 +32,7 @@ boutique-chemise/
 | Héros | `.hero`, `.prod`, `.parts`, `.pt` | GUMBOUM en très grand, les 3 pots qui flottent, gummies flottants, boutons vers la boutique |
 | Collection 3D | `#collection3d`, `.coll`, `.coll-row`, `.coll-it` | 8 rendus 3D en rangée (Beauté, Sommeil, Énergie, sachet, puis on recommence) ; chaque pot ouvre la page produit sur sa formule (`produit.html#beaute`, `#sommeil`, `#energie`), le sachet sur `produit.html#edition` |
 | Bandeau défilant | `.ticker` | 60 GUMMIES PAR POT ✦ 3 FORMULES ✦ PECTINE VEGAN ✦ LIVRAISON OFFERTE |
-| Ça fait BOUM | `.boum`, `.bwrap`, `#boumVid`, `.bpop` | Vidéo Higgsfield (Cinema Studio 3.0) : le bouchon saute et les gummies explosent vers la caméra ; repli automatique sur l'animation Blender si la vidéo Higgsfield ne charge pas. « BOUM ! » qui claque à l'image du BOUM ; se joue une fois à l'arrivée à l'écran, se rejoue au toucher ou avec « Rejouer le BOUM » ; bouton « Voir le BOUM » si le téléphone bloque la lecture automatique |
+| Ça fait BOUM | `.boum`, `.bwrap`, `#boumVid`, `.bpop` | Vidéo Higgsfield (Cinema Studio 3.0) : le bouchon saute et les gummies explosent vers la caméra ; repli automatique sur l'animation Blender si la vidéo Higgsfield ne charge pas. « BOUM ! » qui claque à l'image du BOUM ; tourne en boucle tant qu'elle est à l'écran (pause quand elle n'y est plus), le « BOUM ! » claque à chaque tour, un toucher la reprend au début ; bouton « Voir le BOUM » si le téléphone bloque la lecture automatique |
 | Les 3 formules | `#formules`, `.fc` | Une carte par formule : pot, description de la page produit, 24,90 € ou 21,16 € en abonnement |
 | Pied de page | `.ft` | Celui de la boutique, à l'identique (liens vers `produit.html`) |
 
@@ -59,7 +59,7 @@ Adaptations obligées par le produit (et seulement celles-là) : largeur des pro
 | Pourquoi on craque | `.why` | Section violette festonnée, 3 cartes, gummies flottants |
 | Cartes empilées | `#stack` | Scènes Beauté, Sommeil, Énergie |
 | Bandeau défilant | `.mq` | Formules et édition limitée |
-| Ça fait BOUM | `.boum`, `#boumVid` | Animation BOUM (bouchon projeté, gummies qui jaillissent), jouée une fois à l'arrivée à l'écran, « Rejouer le BOUM » |
+| Ça fait BOUM | `.boum`, `#boumVid` | Vidéo BOUM (bouchon projeté, gummies qui jaillissent), en boucle continue tant qu'elle est à l'écran, « BOUM ! » à chaque tour |
 | Édition limitée | `#edition` | Vidéo du sachet, prix, bouton d'ajout |
 | Avis, pied de page | `#avis`, `.ft` | Message d'attente, liens |
 

@@ -166,11 +166,10 @@ html.js .coll:not(.in) .coll-it{opacity:0;transform:translateY(60px)}
     </div>
     <figure>
       <div class="bstage">
-        <div class="bwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" alt="" width="1080" height="1440" decoding="async"><video id="boumVid" muted playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" width="1080" height="1440" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/b885e5d5-98c2-49cb-8a0b-c52afa5925bf.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"></video></div>
+        <div class="bwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" alt="" width="1080" height="1440" decoding="async"><video id="boumVid" muted loop playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" width="1080" height="1440" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/b885e5d5-98c2-49cb-8a0b-c52afa5925bf.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"></video></div>
         <span class="bpop" aria-hidden="true">BOUM !</span>
         <button class="bplay" type="button" id="boumPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Voir le BOUM</button>
       </div>
-      <button class="rejouer" type="button" id="boumRejouer">Rejouer le BOUM</button>
     </figure>
   </div>
 </section>
@@ -280,24 +279,32 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>$('hero').classList.add('go'
 // Bouchon qui saute : image 23 dans la vidéo Higgsfield, image 26 dans la vidéo Blender (24 images/s)
 const boumT = v => /cloudfront/.test(v.currentSrc) ? 23 / 24 : 26 / 24;
 function boumPop(v) {
-  const wrap = v.closest('.bstage'); let fait = false;
-  const boucle = () => { if (v.paused || v.ended) return; if (!fait && v.currentTime >= boumT(v)) { fait = true; wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); } requestAnimationFrame(boucle); };
-  v.addEventListener('play', () => { fait = false; wrap.classList.remove('pop'); requestAnimationFrame(boucle); });
+  const wrap = v.closest('.bstage'); let fait = false, avant = 0;
+  const boucle = () => {
+    if (v.paused || v.ended) return;
+    const t = v.currentTime;
+    if (t < avant - 0.3) fait = false; // la vidéo est repartie au début : nouveau BOUM
+    avant = t;
+    if (!fait && t >= boumT(v)) { fait = true; wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); }
+    requestAnimationFrame(boucle);
+  };
+  v.addEventListener('play', () => { avant = v.currentTime; fait = avant >= boumT(v); requestAnimationFrame(boucle); });
 }
 
-// ---- Animation BOUM : se joue une fois quand elle arrive à l'écran, se rejoue au toucher
+// ---- Animation BOUM : tourne en boucle tant qu'elle est à l'écran ; un toucher la reprend au début
 const bVid = $('boumVid');
 const bStage = bVid.closest('.bstage');
 const bImg = bStage.querySelector('.bwrap>img');
 const bLocal = () => { bImg.src = 'assets/web/boum-anime-fin.webp'; bVid.poster = 'assets/web/boum-anime-fin.webp'; };
 if (bImg.complete && !bImg.naturalWidth) bLocal(); else bImg.addEventListener('error', bLocal, {once: true});
-const bJoue = () => { try { bVid.currentTime = 0; } catch (e) {} const pr = bVid.play(); if (pr && pr.then) pr.then(() => bStage.classList.remove('bloque')).catch(() => bStage.classList.add('bloque')); };
-const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bJoue(); bo.disconnect(); } }), {threshold: .45});
+const bLance = () => { const pr = bVid.play(); if (pr && pr.then) pr.then(() => bStage.classList.remove('bloque')).catch(() => bStage.classList.add('bloque')); };
+const bJoue = () => { try { bVid.currentTime = 0; } catch (e) {} bLance(); };
+const bReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!bReduit) bLance(); } else if (!bVid.paused) bVid.pause(); }), {threshold: .25});
 bo.observe(bVid);
 bVid.addEventListener('click', bJoue);
 bVid.addEventListener('playing', () => bStage.classList.remove('bloque'));
 boumPop(bVid);
-$('boumRejouer').addEventListener('click', bJoue);
 $('boumPlay').addEventListener('click', bJoue);
 
 // ---- Apparition au défilement
