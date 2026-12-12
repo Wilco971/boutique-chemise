@@ -1,5 +1,8 @@
 # REPRISE — boutique GUMBOUM
 
+> **Depuis le 12/12/2026 la boutique est la version US** (anglais, USD) : voir la section 10. Les sections 2 à 9
+> décrivent la démo française, conservée sur la branche `version-fr` du dépôt.
+
 Fiche de reprise du projet : où se trouve quoi, ce qui est terminé et ce qui reste à faire.
 État au 12 décembre 2026.
 
@@ -235,4 +238,86 @@ de colonnes en jaune.
   paiement n'existe encore. À ajouter quand ce sera le cas.
 - [ ] **Pages légales et contact** : les liens Livraison & retours, CGV, Mentions légales, Confidentialité et
   Nous contacter ne mènent encore nulle part (pages à créer).
+
+## 10. Version US + audit SEO (prompts n°7 et n°10, 12/12/2026)
+
+La boutique est maintenant **entièrement en anglais américain, prix en USD**. La démo française est conservée sur la
+branche **`version-fr`** (l'étiquette git n'a pas pu être poussée par le proxy). `produit.html` redirige vers la fiche US
+(`#sommeil` → `#sleep`, etc.).
+
+### Comment modifier
+
+Les pages sont **générées** : `python3 outils/generer_us.py` (depuis la racine). Données (formules, textes, prix,
+allégations) dans le script ; mise en page, CSS, sections fixes et JavaScript dans `outils/gabarit-gummies.html` et
+`outils/gabarit-accueil.html` ; pied de page commun dans `outils/pied-us.html`. Ne jamais retoucher les pages générées
+à la main (index, gummies, about, contact, terms, privacy, 404, sitemap.xml, robots.txt, produit.html).
+
+### Pages
+
+| Fichier | Contenu |
+|---|---|
+| `index.html` | Accueil (héros, collection 3D, bandeau, BOUM, « Why GUMBOUM » court, 3 formules avec prix, pied de page) |
+| `gummies.html` | Fiche produit : les 3 formules (`#beauty`, `#sleep`, `#energy`) au format THRIVE, « Why GUMBOUM » + disclaimer FDA, `#ingredients`, sections de la démo traduites, `#rainbow`, `#reviews` |
+| `about.html`, `contact.html`, `terms.html`, `privacy.html` | Pages confiance (anglais) |
+| `404.html` | Page introuvable aux couleurs GUMBOUM, liens absolus `/boutique-chemise/…` |
+| `sitemap.xml`, `robots.txt` | Indexation |
+
+### Exigences du prompt n°10, une par une
+
+1. **Tout dans le HTML** — fait. Le HTML brut de `gummies.html` contient les 3 formules, les 3 packs et les 6
+   combinaisons de prix (abonnement / achat unique), les prix par pot, le sachet ; le CSS montre la sélection, le
+   JavaScript ne fait que changer d'attribut (`data-f`, `data-p`, `data-plan`) et gérer le panier. Sans JavaScript,
+   les 3 formules s'affichent l'une sous l'autre. Accueil : collection, « Why » et cartes formules (prix compris) aussi
+   écrits dans le HTML. Liens de l'accueil vers `gummies.html#beauty|#sleep|#energy` (les `id` existent).
+2. **Fondations d'indexation** — fait : `sitemap.xml` (6 pages, `lastmod` 2026-12-12), `robots.txt` (tout autorisé,
+   Googlebot, Bingbot et robots IA nommés, ligne `Sitemap:`), `canonical` sur chaque page (accueil = `…/boutique-chemise/`
+   pour fusionner `/` et `/index.html`), `404.html`.
+   **Limite** : sur une adresse de projet GitHub Pages (`wilco971.github.io/boutique-chemise/`), les robots ne lisent que
+   `wilco971.github.io/robots.txt` ; ce `robots.txt` ne sera lu qu'avec un nom de domaine propre (ou à soumettre le
+   sitemap dans Google Search Console). Les adresses absolues (canonical, og:image, sitemap) supposent GitHub Pages :
+   **à remplacer par le futur domaine** (`SITE` en tête de `outils/generer_us.py`, puis relancer).
+3. **Vitesse** — fait : vidéo BOUM recompressée **660 Ko** (`assets/visuels/gumboum-boum-web.mp4`, 720×900, contre
+   4,4 Mo), `preload="metadata"`, lecture à l'affichage, poster WebP du dépôt (`assets/web/boum-anime-fin.webp`).
+   Autres vidéos en `preload="none"`. Mesures (téléphone, ressources du site) : accueil **366 Ko** au chargement
+   (0 vidéo), fiche **≈ 650 Ko** au chargement (0 vidéo) ; après défilement complet les vidéos se chargent car on les
+   regarde (BOUM 645 Ko, sachet 697 Ko).
+   **Écart** : l'image et la vidéo Higgsfield sur CloudFront n'ont pas pu être rapatriées (domaine bloqué depuis cet
+   environnement). La version US utilise donc l'**animation Blender** (même scène) et plus aucun fichier CloudFront.
+   Pour remettre la vidéo Higgsfield : joindre le MP4 dans la conversation (ou autoriser `d2ol7oe51mr4n9.cloudfront.net`),
+   puis le compresser sous 1 Mo et régler `BOUM_T` (image 23 au lieu de 26).
+4. **Pages confiance** — fait : About (rien d'inventé), Contact (distributeur US, adresse, e-mail, téléphone, horaires
+   en **TBD**), Terms of Service et Privacy Policy (**brouillons** marqués « à faire relire par un avocat », seuls les
+   faits du site sont décrits, le reste en TBD), disclaimer FDA sous « Why GUMBOUM » et dans le pied de page, tous les
+   liens du pied de page branchés. Section avis honnête (« Your reviews are coming soon »), aucune note, aucun avis.
+5. **Données structurées** — fait : 3 blocs `Product`/`Offer` (USD, 24.90, `InStock`), `Organization` sur l'accueil
+   (logo `assets/web/logo-gumboum.png`, pas de `sameAs` tant qu'il n'y a pas de comptes officiels), aucun `aggregateRating`.
+6. **Titles, descriptions, partages** — fait : accueil « GUMBOUM — Gummies That Go BOUM | Beauty, Sleep & Energy »,
+   fiche « GUMBOUM Gummies — Beauty, Sleep & Energy | 60 Count Jars », meta descriptions 138–147 caractères, Open Graph
+   + Twitter Card partout (image `assets/web/og-gumboum.jpg` 1200×630, les 3 pots), `lang="en"`, favicon.
+7. **Images** — fait : `alt` rédigés pour tous les visuels produits (pots, sachet, gros plans, scènes, BOUM) ; `alt` vide
+   seulement pour les gummies décoratifs. Images locales en WebP (nouvelles : image de partage en JPEG pour la
+   compatibilité des réseaux, logo et favicon en PNG).
+
+### Vérification finale (12/12/2026)
+
+- HTML brut de `gummies.html` sans JavaScript : 3 titres de formules présents, tous les prix présents
+  ($24.90, $44.90, $59.90, $21.16, $38.16, $50.91, prix par pot, $19.90), `id` beauty/sleep/energy/why/ingredients/
+  rainbow/reviews présents, disclaimer FDA 2 fois, aucun texte français visible.
+- `sitemap.xml` valide (XML), `robots.txt` sans `Disallow`, canonical sur les 6 pages indexables, `noindex` sur 404 et
+  sur la redirection `produit.html`, JSON-LD valides (Product ×3, Organization), 10 balises og + Twitter Card.
+- Poids : voir l'exigence 3. Aucune erreur JavaScript ; pas de débordement à 360 et 1366 px ; contrastes ≥ 4,5:1 et
+  zones tactiles ≥ 44 px sur les 7 pages ; changement de formule, packs, formule d'achat, panier (sachet offert dès
+  3 pots), liens depuis l'accueil et ancienne adresse testés.
+
+### TBD / à valider par Wilco
+
+- [ ] **Grille USD provisoire** (prompt n°7) : $24.90 / $44.90 / $59.90 en achat unique ; $21.16 / $38.16 / $50.91 en
+  abonnement (−15 %) ; sachet $19.90. Prix barrés = n × $24.90.
+- [ ] **Identité du distributeur US**, adresse, e-mail, téléphone, horaires (page Contact) ; responsable des données
+  (Privacy) ; conditions d'abonnement, livraison et retours (Terms).
+- [ ] **Claims à revalider sur la composition définitive ZOOMSHEAL** (biotine + zinc, mélatonine, vitamines B).
+- [ ] **Étiquette US** : panneau « Supplement Facts » à faire (les étiquettes actuelles des rendus sont la version UE,
+  en français : « COMPLÉMENT ALIMENTAIRE », « SOMMEIL »… — voir `prompts/vectoriels-packaging.md`).
+- [ ] Livraison offerte, sachet offert dès 3 pots, délai 3 à 5 jours ouvrés + compte à rebours : textes de démonstration.
+- [ ] Nom de domaine propre, puis mettre à jour `SITE` dans le générateur.
 

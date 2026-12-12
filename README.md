@@ -1,3 +1,11 @@
+# GUMBOUM — boutique (version US)
+
+Boutique en anglais américain, prix en USD : `index.html` (accueil) et `gummies.html` (fiche produit), pages
+`about`, `contact`, `terms`, `privacy`, `404`, `sitemap.xml`, `robots.txt`. **Pages générées** par
+`python3 outils/generer_us.py` (voir `REPRISE.md`, section 10). Démo française : branche `version-fr`.
+
+---
+
 # GUMBOUM — boutique de gummies compléments alimentaires
 
 Boutique mobile d'abord pour la gamme GUMBOUM : trois formules en pot de 60 gummies (**Beauté**, **Sommeil**, **Énergie**) et un sachet **édition limitée ARC-EN-CIEL**.
