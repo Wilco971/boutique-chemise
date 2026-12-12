@@ -174,3 +174,50 @@ modern-web-guidance, gemini-frontend-design, a11y-debugging, cours Learn Respons
   du panier, lien avis, liens du pied de page).
 - **Performance** : aucune librairie ajoutée, CSS et JavaScript natifs.
 - Aucune erreur JavaScript ; changement de formule, cartes réduites, ajout au panier et liens de l'accueil testés.
+
+## 8. Page produit refaite sur le modèle THRIVE (12/12/2026)
+
+Demande de Wilco : capture de la page produit THRIVE Wellness (gummies NAD+), « la page doit être identique pour
+l'instant ». Le haut de `produit.html` (bandeau, en-tête, zone d'achat) reprend ce modèle bloc par bloc, dans le même
+ordre ; le reste de la page (Pourquoi GUMBOUM, Pourquoi on craque, cartes empilées, BOUM, édition limitée, avis,
+pied de page) ne change pas.
+
+| Bloc THRIVE | Version GUMBOUM |
+|---|---|
+| Bandeau violet « Spring Wellness Sale: Save 55% » | Bandeau couleur de la formule : « Livraison offerte sur toutes les commandes, sans minimum ! » (aucune promo inventée) |
+| En-tête : logo à gauche, 5 liens, compte + panier | Logo GUMBOUM, liens « Gummies [formule] », Nos ingrédients, Pourquoi GUMBOUM, Édition limitée, Avis ; icône compte (« Espace client bientôt disponible ») + panier |
+| Grand panneau : « ADVANCED FORMULA », titre en serif avec mots en couleur, sous-titre, produit + boule + gummies, badge rond « Made in the USA », 4 tuiles rondes à droite | « FORMULE [NOM] », titre tiré des textes de Wilco (« La beauté vient / aussi de l'intérieur », etc.), « De délicieux gummies … », pot 3D + boule + gummies, badge rond « NOUVEAU • GUMBOUM », tuiles Goût fruité / Pectine vegan / Sans gélule / 60 gummies par pot |
+| 4 cartes bénéfices sous le visuel | Ingrédient de la formule (biotine et zinc / mélatonine / vitamines B), Délicieux et facile à prendre, Sans verre d'eau, Abonnement sans engagement |
+| Miniatures + flèches | 5 miniatures (panneau, vidéo, gros plan, scène, BOUM) + flèches |
+| « FREE GIFTS WITH YOUR ORDER! » (3 cadeaux) | « Inclus avec votre commande ! » : sachet Arc-en-ciel dès 3 pots, livraison offerte, abonnement sans engagement |
+| Étoiles « 4.8/5 (10,256+ Reviews) » | Étoiles vides « Nouveauté (Donnez votre avis) » — **à remplacer par la vraie note quand il y aura des avis** |
+| « 83% of customers report: » + titre « Less Signs of Aging in 26 Days » | « Nouveau · pot de 60 gummies » + titre « Gummies [formule] … » — **aucun chiffre client inventé** |
+| Prix + prix barré + « Save $86 » | Prix + prix barré + « Économisez X € » |
+| 6 puces en 2 colonnes | 60 gummies par pot, Goût fruité, Pectine vegan, Sans gélule ni verre d'eau, Livraison offerte, Paiement en 3x ou 4x |
+| Encadré cadeau « Order by June 9 » | « Commandez 3 pots et recevez le sachet Arc-en-ciel OFFERT » |
+| « 1. SELECT YOUR SUPPLY » : 5 cartes, « MOST POPULAR », « BEST VALUE » | « 1. Choisissez votre quantité » : 1, 2, 3 pots (grille existante, pas de 5 ou 6 pots inventés), « MEILLEURE OFFRE » sur 3 pots |
+| « 2. CHOOSE YOUR PLAN & SAVE 20% » : abonnement en bandeau coloré, menu, 4 avantages ; achat unique | Même bloc, −15 % (taux existant), « Le plus choisi » (texte existant) |
+| Bouton « ADD TO CART – $155 $69 » | « Ajouter au panier – prix barré + prix » |
+| 3 lignes de confiance (garantie 90 jours, livraison, expédition 24 h) | Pause ou arrêt à tout moment, Livraison offerte sans minimum, Paiement 3x 4x dès 35 € (aucune garantie ni délai inventés) |
+| « Ships tomorrow if ordered within 18hrs 24mins » | « Livraison estimée entre le [J+3 ouvrés] et le [J+5 ouvrés] si vous commandez dans les [compte à rebours jusqu'à minuit] » |
+
+Style : cartes blanches à bord fin, fonds clairs teintés, accent = couleur de la formule (`--ac`, assombrie pour le
+contraste : Beauté #b8234a, Sommeil #6a24e0, Énergie #a84300), titres en **Lora** (serif, comme le modèle).
+C'est un écart volontaire et temporaire au `DESIGN.md` (pas de contours encre ni d'ombres pleines dans cette zone).
+
+### À valider par Wilco
+
+- [ ] **Sachet Arc-en-ciel offert dès 3 pots** (affiché, et ajouté au panier à 0 €) : offre reprise du prompt Flow.
+- [ ] **Livraison estimée 3 à 5 jours ouvrés + compte à rebours jusqu'à minuit** : estimation de démonstration.
+- [ ] **Prix barrés** : référence = prix d'un pot à l'unité en achat unique (24,90 €) × nombre de pots. En France,
+  un prix barré de « réduction » doit être le prix le plus bas des 30 jours précédents (directive Omnibus) :
+  à vérifier avant la mise en ligne.
+- [ ] **Note et avis** : remplacer « Nouveauté (Donnez votre avis) » par la vraie note quand des avis existeront.
+- [ ] Les éléments retirés plus tard (« on enlèvera le reste après ») : à lister par Wilco.
+
+### Contrôles
+
+Aucune erreur JavaScript ; aucun débordement à 360, 768 et 1366 px ; contrastes ≥ 4,5:1 (calcul + mesure pixel sur
+les fonds teintés) pour les trois formules ; zones tactiles ≥ 44 px ; prix, compte à rebours, miniatures, flèches,
+sachet offert et changement de formule testés.
+

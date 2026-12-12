@@ -321,6 +321,8 @@ Pas de police monospace : chiffres en Outfit ou Anton.
 - **Carte formule** (`.fc`) : dégradé de la teinte vive vers la teinte profonde (profonde dès 48 % pour le texte).
 - **Scène BOUM** (`.bstage`) : vidéo en boucle, « BOUM ! » à chaque tour, bouton « Voir le BOUM » si la lecture
   automatique est bloquée.
+- **Zone d'achat de la page produit** (temporaire, 12/12/2026) : copie du modèle THRIVE demandée par Wilco —
+  cartes blanches à bord fin, fonds teintés, accent `--ac` par formule, titres en Lora. Voir REPRISE, section 8.
 - **Section « Pourquoi GUMBOUM »** (`.pq`) : carte blanche à en-tête de la teinte profonde, trois étapes
   numérotées (le problème → la réponse GUMBOUM → les bienfaits), cartes réduites pour les deux autres formules,
   bloc « Pourquoi des gummies plutôt que des gélules ? ».
