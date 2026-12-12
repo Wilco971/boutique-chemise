@@ -16,7 +16,7 @@ Les visuels (oursons gélifiés, sachets, mises en scène) sont des rendus 3D fa
 ## Mettre en ligne avec GitHub Pages
 
 Settings › Pages › Source : **Deploy from a branch** › branche `main`, dossier `/ (root)` › Save.
-L'adresse sera `https://wilco971.github.io/boutique-chemise/`.
+L'adresse sera `https://wilco971.github.io/boutique-gummies/`.
 
 ## À personnaliser avant la vente
 
