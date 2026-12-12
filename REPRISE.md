@@ -113,3 +113,12 @@ python3 blender/assets.py
 ```
 
 Les chemins des scripts pointent vers `/home/claude/` : changer les constantes `R`, `A` et `F` en tête des fichiers. `labels.py` a besoin des polices Anton et Outfit au format `.ttf` dans un dossier `fonts/`. Compter environ 10 minutes de rendu sur un processeur à 2 cœurs.
+
+## 6. Visuels GUMBOUM (Blender) — ajout du 12 décembre 2026
+
+- Dossier `assets/visuels/` : packshots, visuel signature BOUM, macros, scènes lifestyle, boucles vidéo, déclinaisons réseaux, textures d'étiquettes, sachet édition limitée ARC-EN-CIEL, fichiers `.blend` et scripts `regenerer.py` / `regenerer-sachet-le.py`.
+- **Liste complète, formats et usage de chaque fichier : `assets/visuels/MANIFEST.md`.**
+- Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `prompts/ajout-sachet-edition-limitee.md`, `prompts/ajout-design-etiquette.md`.
+- Reste à faire :
+  - [ ] Fichier vectoriel d'impression des étiquettes (Jean), avec les mentions légales au dos, une fois les dimensions du pot confirmées par ZOOMSHEAL ; puis relancer les rendus avec ces dimensions.
+  - [ ] Intégrer les visuels GUMBOUM dans la boutique (la page actuelle utilise encore la marque provisoire GUMIZ et ses visuels).
