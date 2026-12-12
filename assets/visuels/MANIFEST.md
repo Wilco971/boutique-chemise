@@ -189,3 +189,14 @@ Rendus Cycles (48 échantillons, débruitage) depuis les mêmes scènes héros q
 | `gumboum-boum-anime.webm` | idem, VP9 | Même animation, plus légère, lue en priorité par les navigateurs |
 
 Affiche (dernière image) pour le site : `assets/web/boum-anime-fin.webp`. Script : `boum_anime.py` (commandes de rendu et d'encodage en tête du fichier).
+
+### Vidéo BOUM Higgsfield (12/12/2026)
+
+| Fichier | Format | Usage |
+|---|---|---|
+| `higgsfield/gumboum-debut.jpg` | JPEG 1012×1350 | Image de départ donnée à Higgsfield (gros plan du pot fermé, image 1 de l'animation Blender) |
+| `higgsfield/gumboum-fin.jpg` | JPEG 1012×1350 | Image de fin donnée à Higgsfield (visuel signature BOUM, image 100) |
+| Vidéo web (hébergée chez Higgsfield) | MP4 H.264 High 4.0, 1080×1440, 24 i/s, 5 s, 3 Mo, sans son | Section « Ça fait BOUM » de l'accueil et de la page produit. Bouchon qui saute à l'image 23 |
+| Image d'aperçu (hébergée chez Higgsfield) | JPEG 1080×1440 | Explosion à 2 s : image affichée avant la lecture ou si la lecture automatique est bloquée |
+
+Modèle : Higgsfield Cinema Studio 3.0, genre action, 1080p, 3:4, 65 crédits. Original Higgsfield : 1248×1664, 11,5 Mb/s.

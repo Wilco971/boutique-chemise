@@ -269,7 +269,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .boum video{display:block;aspect-ratio:4/5;height:auto;background:#0d6d6c;cursor:pointer}
 .boum .bfig{display:grid;justify-items:center;gap:12px;margin:0}
 .bstage{position:relative;width:min(100%,600px);justify-self:center;rotate:-2deg}
-.bwrap{position:relative;width:100%;aspect-ratio:4/5;border-radius:24px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;background:#0d6d6c;isolation:isolate}
+.bwrap{position:relative;width:100%;aspect-ratio:3/4;border-radius:24px;border:3px solid rgba(255,255,255,.85);box-shadow:0 18px 40px rgba(0,0,0,.35);overflow:hidden;background:#0d6d6c;isolation:isolate}
 .bwrap>img,.bwrap>video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;opacity:1!important;margin:0;background:transparent;transition:none}
 .bwrap>video{cursor:pointer}
 .bplay{position:absolute;left:50%;top:50%;z-index:3;translate:-50% -50%;display:none;white-space:nowrap;align-items:center;gap:10px;min-height:56px;padding:0 24px 0 18px;border-radius:999px;border:3px solid #0d4a44;background:#fff;color:#0d4a44;font:800 15px var(--b);text-transform:uppercase;letter-spacing:.04em;box-shadow:0 5px 0 #0d4a44;cursor:pointer}
@@ -291,7 +291,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
     </div>
     <figure class="bfig">
       <div class="bstage">
-        <div class="bwrap"><img src="assets/web/boum-anime-fin.webp" alt="" width="1080" height="1350" decoding="async"><video id="boumVid" muted playsinline preload="auto" poster="assets/web/boum-anime-fin.webp" width="1080" height="1350" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"></video></div>
+        <div class="bwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" alt="" width="1080" height="1440" decoding="async"><video id="boumVid" muted playsinline preload="auto" poster="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/dc94316b-6afb-4624-92d5-51fe5a7c0ccc.jpg" width="1080" height="1440" aria-label="Animation : le bouchon du pot GUMBOUM est projeté et les gummies corail, violets et orange jaillissent du pot"><source src="https://d2ol7oe51mr4n9.cloudfront.net/user_3MNeAl6UG4lTEsMuYqJ2eEck9VV/b885e5d5-98c2-49cb-8a0b-c52afa5925bf.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.mp4" type="video/mp4"><source src="assets/visuels/gumboum-boum-anime.webm" type="video/webm"></video></div>
         <span class="bpop" aria-hidden="true">BOUM !</span>
         <button class="bplay" type="button" id="boumPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>Voir le BOUM</button>
       </div>
@@ -588,16 +588,20 @@ const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? aut
 vo.observe(st);
 
 // « BOUM ! » qui claque à l'écran et secousse, à l'image exacte où le bouchon part (image 26 sur 24 i/s)
-const BOUM_T = 26 / 24;
+// Bouchon qui saute : image 23 dans la vidéo Higgsfield, image 26 dans la vidéo Blender (24 images/s)
+const boumT = v => /cloudfront/.test(v.currentSrc) ? 23 / 24 : 26 / 24;
 function boumPop(v) {
   const wrap = v.closest('.bstage'); let fait = false;
-  const boucle = () => { if (v.paused || v.ended) return; if (!fait && v.currentTime >= BOUM_T) { fait = true; wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); } requestAnimationFrame(boucle); };
+  const boucle = () => { if (v.paused || v.ended) return; if (!fait && v.currentTime >= boumT(v)) { fait = true; wrap.classList.remove('pop'); void wrap.offsetWidth; wrap.classList.add('pop'); } requestAnimationFrame(boucle); };
   v.addEventListener('play', () => { fait = false; wrap.classList.remove('pop'); requestAnimationFrame(boucle); });
 }
 
 // ---- animation BOUM : se joue une fois quand elle arrive à l'écran, se rejoue au toucher
 const bVid = $('#boumVid');
 const bStage = bVid.closest('.bstage');
+const bImg = bStage.querySelector('.bwrap>img');
+const bLocal = () => { bImg.src = 'assets/web/boum-anime-fin.webp'; bVid.poster = 'assets/web/boum-anime-fin.webp'; };
+if (bImg.complete && !bImg.naturalWidth) bLocal(); else bImg.addEventListener('error', bLocal, {once: true});
 const bJoue = () => { try { bVid.currentTime = 0; } catch (e) {} const pr = bVid.play(); if (pr && pr.then) pr.then(() => bStage.classList.remove('bloque')).catch(() => bStage.classList.add('bloque')); };
 const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) { bJoue(); bo.disconnect(); } }), {threshold: .45});
 bo.observe(bVid);
