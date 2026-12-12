@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GUMIZ — Gummies vegan Tropical</title>
-<meta name="claude:search" content="Boutique en ligne d'une marque de bonbons gélifiés vegan, page produit d'un sachet d'oursons saveur tropicale. On choisit le nombre de sachets, l'abonnement ou l'achat unique, puis on ajoute au panier. Look pop turquoise, violet et orange, typographie condensée, oursons 3D, bandeau défilant et cartes empilées animées, façon boutique Shopify de confiserie.">
+<title>GUMBOUM — gummies Beauté, Sommeil, Énergie</title>
+<meta name="claude:search" content="Boutique en ligne d'une marque de gummies compléments alimentaires en pot de 60, en trois formules Beauté, Sommeil et Énergie, plus un sachet édition limitée arc-en-ciel. On choisit la formule, le nombre de pots, l'abonnement ou l'achat unique, puis on ajoute au panier. Look pop turquoise, violet et orange, pots 3D en lévitation, vidéos en boucle, bandeau défilant et cartes empilées animées.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--teal:#5eebdb;--teal2:#b4f7ef;--ink:#0d4a44;--purple:#8a3ae0;--orange:#e0560a;--red:#e3232c;--yellow:#ffd21f;--blue:#2e9bf0;--lilac:#9b5cf0;--white:#fff;--d:'Anton',Impact,'Arial Narrow',sans-serif;--b:'Outfit',system-ui,sans-serif}
+:root{color-scheme:light;--teal:#5eebdb;--teal2:#b4f7ef;--ink:#0d4a44;--purple:#8a3ae0;--orange:#e0560a;--red:#e3232c;--yellow:#ffd21f;--blue:#2e9bf0;--lilac:#9b5cf0;--f:#ff4f7a;--fd:#c8284f;--d:'Anton',Impact,'Arial Narrow',sans-serif;--b:'Outfit',system-ui,sans-serif;--r:'Fredoka','Outfit',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;background:var(--teal);color:var(--ink);font:16px/1.5 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%;height:auto}
+img,video{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-transform:uppercase}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -37,19 +37,17 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .badge.on{transform:scale(1)}
 .badge.bump{animation:bump .45s}
 @keyframes bump{50%{transform:scale(1.45)}}
-.logo{justify-self:center;display:block;width:170px;color:var(--ink);text-decoration:none}
+.logo{justify-self:center;display:block;width:196px;color:var(--ink);text-decoration:none}
 .logo svg{width:100%;height:auto;overflow:visible}
 </style>
 <div class="bar">Livraison offerte · Sans minimum</div>
 <header class="hd">
   <button class="ib" id="menuBtn" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <a class="logo" href="#top" aria-label="GUMIZ, accueil">
-    <svg viewBox="0 -6 200 70" aria-hidden="true">
-      <defs><path id="arc" d="M24 50 A120 120 0 0 1 176 50"/></defs>
-      <text font-family="Anton, Impact, sans-serif" font-size="36" letter-spacing="3" fill="currentColor"><textPath href="#arc" startOffset="50%" text-anchor="middle">GUMIZ</textPath></text>
-      <text x="88" y="61" font-family="Outfit, sans-serif" font-weight="800" font-size="7.5" letter-spacing="1" text-anchor="end" fill="currentColor">VEGAN</text>
-      <g fill="currentColor" transform="translate(100 52) scale(.75)"><circle cx="-4" cy="-11" r="2.6"/><circle cx="4" cy="-11" r="2.6"/><circle cy="-7" r="5"/><ellipse cy="2" rx="5.6" ry="6.4"/><circle cx="-6" cy="-1" r="2.3"/><circle cx="6" cy="-1" r="2.3"/><circle cx="-3.5" cy="8" r="2.8"/><circle cx="3.5" cy="8" r="2.8"/></g>
-      <text x="112" y="61" font-family="Outfit, sans-serif" font-weight="800" font-size="7.5" letter-spacing="1" fill="currentColor">FRUITÉ</text>
+  <a class="logo" href="#top" aria-label="GUMBOUM, accueil">
+    <svg viewBox="0 -8 220 74" aria-hidden="true">
+      <defs><path id="arc" d="M14 50 A150 150 0 0 1 206 50"/></defs>
+      <text font-family="Fredoka, Outfit, sans-serif" font-weight="700" font-size="38" letter-spacing="1" fill="currentColor"><textPath href="#arc" startOffset="50%" text-anchor="middle">GUMBOUM</textPath></text>
+      <text x="110" y="63" font-family="Outfit, sans-serif" font-weight="800" font-size="7.6" letter-spacing="1.6" text-anchor="middle" fill="currentColor">BEAUTÉ · SOMMEIL · ÉNERGIE</text>
     </svg>
   </a>
   <button class="ib" id="cartBtn" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9h18l-1.6 10.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8z"/><path d="M8 9l3-5M16 9l-3-5M9 13v4M12 13v4M15 13v4"/></svg><span class="badge" id="badge">0</span></button>
@@ -61,10 +59,11 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .gal{position:relative}
 .track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 6px;margin:0 -18px;padding-inline:18px;scroll-padding-inline:18px}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 86%;scroll-snap-align:start;border-radius:24px;border:3px solid var(--ink);overflow:hidden;background:var(--teal2);aspect-ratio:1}
-@media(min-width:900px){.track{margin:0;padding-inline:0;scroll-padding-inline:0}.slide{flex-basis:92%}}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.slide.seen img{transform:none}
+.slide{flex:0 0 84%;scroll-snap-align:start;border-radius:24px;border:3px solid var(--ink);overflow:hidden;background:var(--teal2);aspect-ratio:4/5;position:relative}
+@media(min-width:900px){.track{margin:0;padding-inline:0;scroll-padding-inline:0}.slide{flex-basis:90%}}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.slide.seen img,.slide.seen video{transform:none}
+.slide .tagv{position:absolute;left:12px;top:12px;background:#fff;border:2px solid var(--ink);border-radius:20px;font:800 11px/1 var(--b);padding:6px 10px;text-transform:uppercase;letter-spacing:.04em}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
 .dots button{width:30px;height:30px;border:0;background:none;padding:0;display:grid;place-items:center}
 .dots button::before{content:"";width:9px;height:9px;border-radius:5px;background:var(--ink);opacity:.3;transition:width .3s,opacity .3s}
@@ -73,30 +72,32 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 <main id="top">
 <section class="w pd" aria-label="Produit">
   <div class="gal">
-    <div class="track" id="track" tabindex="0" aria-label="Photos du produit">
-      <div class="slide"><img src="assets/hero.webp" alt="Sachet GUMIZ Tropical posé sur un présentoir orange, oursons gélifiés autour" width="1000" height="1000"></div>
-      <div class="slide"><img src="assets/macro.webp" alt="Gros plan d'un tas d'oursons gélifiés rouges, jaunes, orange et verts" width="1000" height="1000" loading="lazy"></div>
-      <div class="slide"><img src="assets/pouch3q.webp" alt="Sachet GUMIZ Tropical entouré d'oursons qui flottent sur fond violet" width="1000" height="1000" loading="lazy"></div>
-      <div class="slide"><img src="assets/trio.webp" alt="Les trois saveurs GUMIZ : Agrumes, Tropical et Pomme verte" width="800" height="900" loading="lazy"></div>
-      <div class="slide"><img src="assets/beach.webp" alt="Sachet GUMIZ sur une serviette de plage rayée avec des lunettes de soleil" width="800" height="900" loading="lazy"></div>
-    </div>
+    <div class="track" id="track" tabindex="0" aria-label="Photos et vidéo du produit"></div>
     <div class="dots" id="dots"></div>
   </div>
 
 <style>
 .info{display:grid;gap:14px}
+.forms{display:flex;gap:6px;flex-wrap:wrap}
+.fm{display:flex;align-items:center;gap:7px;border:2.5px solid var(--ink);border-radius:30px;background:#fff;padding:8px 12px 8px 7px;min-height:44px;font:700 14.5px/1 var(--r);box-shadow:0 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s,color .2s}
+.fm:active{transform:translateY(3px);box-shadow:0 0 0 var(--ink)}
+.fm i{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:var(--c)}
+.fm[aria-checked=true]{background:var(--ink);color:#fff}
+.fm[aria-checked=true] i{border-color:#fff}
 .rate{display:flex;align-items:center;gap:8px;font:15px/1 var(--d);letter-spacing:.02em;text-transform:uppercase}
 .rate svg{width:84px;height:16px}
 .rate a{color:inherit}
 .ttl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .ttl h1{font-size:clamp(46px,11vw,64px)}
-.stk{display:grid;gap:0;justify-items:start}
-.stk span{font:22px/1 var(--d);text-transform:uppercase;padding:5px 9px 6px;transform:scale(0) rotate(-20deg);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
-.stk span:first-child{background:var(--red);color:#fff;border:2px solid #fff;outline:2px solid var(--red)}
-.stk span:last-child{background:var(--yellow);color:var(--red);margin:-3px 0 0 10px;border:2px solid #fff;outline:2px solid var(--yellow)}
+.stk{display:grid;justify-items:start}
+.stk span{font:20px/1 var(--d);text-transform:uppercase;padding:5px 9px 6px;transform:scale(0) rotate(-20deg);transition:transform .55s cubic-bezier(.3,1.7,.5,1)}
+.stk span:first-child{background:var(--f);color:#fff;border:2px solid #fff;outline:2px solid var(--f)}
+.stk span:last-child{background:var(--yellow);color:var(--ink);margin:-3px 0 0 10px;border:2px solid #fff;outline:2px solid var(--yellow)}
 .in .stk span:first-child{transform:rotate(-4deg);transition-delay:.35s}
 .in .stk span:last-child{transform:rotate(3deg);transition-delay:.5s}
-.desc{margin:0;font-size:17px;max-width:42ch}
+.pop .stk span:first-child{animation:pop1 .55s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop1{from{transform:scale(.4) rotate(-14deg)}}
+.desc{margin:0;font-size:17px;max-width:44ch}
 .lbl{font:600 13px/1 var(--b);margin:6px 0 -4px}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pk{border:2.5px solid var(--ink);border-radius:14px;background:var(--teal2);padding:9px 4px 8px;text-align:center;box-shadow:0 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s,color .2s}
@@ -132,18 +133,19 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .acc p{margin:0 0 14px;font-size:15px}
 .acc small{display:block;opacity:.75;margin-top:6px}
 </style>
-  <div class="info rv">
+  <div class="info rv" id="info">
+    <div class="forms" role="radiogroup" aria-label="Formule" id="forms"></div>
     <div class="rate"><svg viewBox="0 0 84 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><g id="st"><path d="M8 1.5l1.9 4.1 4.5.5-3.3 3 .9 4.4L8 11.3l-4 2.2.9-4.4-3.3-3 4.5-.5z"/></g><use href="#st" x="17"/><use href="#st" x="34"/><use href="#st" x="51"/><use href="#st" x="68"/></svg><a href="#avis">Nouveauté · donnez votre avis</a></div>
     <div class="ttl">
-      <h1 class="split">Tropical</h1>
-      <div class="stk" aria-hidden="true"><span>Vegan</span><span>Gummies</span></div>
+      <h1 class="split" id="ttl">Beauté</h1>
+      <div class="stk" aria-hidden="true"><span>60 gummies</span><span>GUMBOUM</span></div>
     </div>
-    <p class="desc">Un petit goût d'été : mangue juteuse, ananas et fraise dans chaque bouchée moelleuse et 100&nbsp;% végétale.</p>
+    <p class="desc" id="desc">Biotine et zinc dans un gummy corail à la pectine, vegan. Un pot de 60 gummies.</p>
 
     <p class="lbl" id="ql">Choisissez la quantité :</p>
     <div class="packs" role="radiogroup" aria-labelledby="ql" id="packs"></div>
 
-    <p class="lbl" id="ol">Choisissez votre formule :</p>
+    <p class="lbl" id="ol">Choisissez votre formule d'achat :</p>
     <div role="radiogroup" aria-labelledby="ol" style="display:grid;gap:12px">
       <div class="opt" role="radio" tabindex="0" aria-checked="true" id="optSub">
         <div class="tag">Le plus choisi</div>
@@ -151,7 +153,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
         <div class="more"><div>
           <div class="del">Livraison tous les :
             <label class="sr" for="freq">Fréquence de livraison</label>
-            <select id="freq"><option value="2">2 semaines</option><option value="4" selected>4 semaines (recommandé)</option><option value="6">6 semaines</option><option value="8">8 semaines</option></select>
+            <select id="freq"><option value="4" selected>4 semaines (recommandé)</option><option value="6">6 semaines</option><option value="8">8 semaines</option></select>
           </div>
           <ul class="chk"><li>Pause ou arrêt à tout moment</li><li>-15&nbsp;% sur chaque livraison</li><li>Calendrier modifiable</li><li>Livraison offerte</li></ul>
         </div></div>
@@ -165,14 +167,14 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
     <p class="pay">Paiement en plusieurs fois dès 35&nbsp;€ <span>3x 4x</span></p>
 
     <div>
-      <details class="acc"><summary>Ingrédients</summary><p>Sirop de glucose, sucre, eau, pectine de fruits (gélifiant), acide citrique, arômes naturels de mangue, d'ananas et de fraise, concentrés de fruits et de plantes (carthame, carotte noire, spiruline), huile de coco, agent d'enrobage : cire de carnauba.<small>Liste indicative : à remplacer par la fiche technique de votre fabricant.</small></p></details>
-      <details class="acc"><summary>Informations produit</summary><p>Sachet refermable d'oursons gélifiés vegan, sans gélatine animale. À conserver dans un endroit sec, à l'abri de la chaleur. Fabriqué dans un atelier qui utilise des fruits à coque.<small>Poids, valeurs nutritionnelles et allergènes à compléter avant la mise en vente.</small></p></details>
+      <details class="acc"><summary>Composition</summary><p id="compo"></p></details>
+      <details class="acc"><summary>Informations produit</summary><p>Complément alimentaire. Pot de 60 gummies. Ne pas dépasser la dose journalière recommandée. Tenir hors de portée des jeunes enfants. Un complément alimentaire ne se substitue pas à une alimentation variée et équilibrée ni à un mode de vie sain. À conserver au sec, à l'abri de la chaleur.<small>Dose journalière, valeurs et allergènes à compléter avec la fiche du fabricant avant la mise en vente.</small></p></details>
     </div>
   </div>
 </section>
 
 <style>
-.why{position:relative;margin:40px 0 0;color:#fff}
+.why{position:relative;margin:40px 0 0;color:#fff;overflow-x:clip}
 .why .bg{background:var(--purple);padding:48px 0 56px}
 .scal{height:26px;background:radial-gradient(circle at 24px 26px,var(--purple) 23.5px,transparent 24.5px) 0 0/48px 26px repeat-x}
 .scal.b{background:radial-gradient(circle at 24px 0,var(--purple) 23.5px,transparent 24.5px) 0 0/48px 26px repeat-x}
@@ -186,39 +188,39 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .card h3{font-size:20px;margin-bottom:6px}
 .card p{margin:0;font-size:14.5px;line-height:1.35;font-weight:500}
 .card svg{width:44px;height:44px;flex:none;margin-left:auto}
-.fb{position:absolute;width:clamp(64px,15vw,112px);pointer-events:none;z-index:2;filter:drop-shadow(0 10px 12px rgba(40,0,80,.25))}
+.fb{position:absolute;width:clamp(58px,13vw,100px);pointer-events:none;z-index:2;filter:drop-shadow(0 10px 12px rgba(40,0,80,.25))}
 .fb img{width:100%;animation:bob 4.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
 </style>
 <section class="why" aria-labelledby="whyT">
-  <div class="fb" style="left:1%;top:-46px" data-par="-.08"><img src="assets/bear-yellow-a.webp" alt="" width="200" height="260"></div>
+  <div class="fb" style="left:1%;top:-48px;transform:rotate(-18deg)" data-par="-.08"><img src="assets/web/gummy-energie.webp" alt="" width="240" height="370"></div>
   <div class="scal" aria-hidden="true"></div>
   <div class="bg">
     <div class="w rv">
       <h2 id="whyT" class="split">Pourquoi on craque</h2>
-      <p class="sub chars">Des ingrédients végétaux et beaucoup de fun fruité.</p>
+      <p class="sub chars">Trois formules, trois couleurs, un pot qui fait BOUM.</p>
       <div class="cards">
-        <div class="card"><div><h3>Un goût d'été</h3><p>Mangue, ananas et fraise dans chaque poignée juteuse.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
-        <div class="card"><div><h3>Tout végétal, tout moelleux</h3><p>Une texture fondante à la pectine de fruits. Zéro gélatine.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
-        <div class="card"><div><h3>Couleurs naturelles</h3><p>Des oursons colorés aux jus de fruits et de légumes.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
+        <div class="card"><div><h3>Une formule par moment</h3><p>Beauté, Sommeil, Énergie : chacune sa couleur, son gummy et son pot.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
+        <div class="card"><div><h3>60 gummies par pot</h3><p>Un format à croquer, sans gélule à avaler.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
+        <div class="card"><div><h3>Un pot qui se voit</h3><p>Bouchon de couleur, étiquette pop : il égaie l'étagère.</p></div><svg viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="22" r="18"/><path d="M14 22.5l5.5 5.5L31 15"/></svg></div>
       </div>
     </div>
   </div>
   <div class="scal b" aria-hidden="true"></div>
-  <div class="fb" style="right:2%;bottom:-56px" data-par=".1"><img src="assets/bear-yellow-b.webp" alt="" width="200" height="260" style="animation-delay:-2s"></div>
+  <div class="fb" style="right:2%;bottom:-60px;transform:rotate(14deg)" data-par=".1"><img src="assets/web/gummy-sommeil.webp" alt="" width="240" height="370" style="animation-delay:-2s"></div>
 </section>
 
 <style>
 .snack{padding:70px 0 20px;text-align:center}
 .snack h2{font-size:clamp(40px,10vw,60px)}
 .snack .sub{margin:10px auto 34px;font-size:16px}
-.stack{position:relative;width:min(84vw,400px);aspect-ratio:8/9.6;margin:0 auto;touch-action:pan-y;user-select:none}
+.stack{position:relative;width:min(84vw,400px);aspect-ratio:8/10.4;margin:0 auto;touch-action:pan-y;user-select:none}
 .win{position:absolute;inset:0;border-radius:22px;padding:34px 12px 12px;box-shadow:0 8px 0 rgba(13,74,68,.25);transition:transform .7s cubic-bezier(.3,1.2,.4,1),opacity .5s;will-change:transform}
 .win::before{content:"";position:absolute;left:16px;top:13px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:14px 0 #fff,28px 0 #fff}
 .win .ph{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#fff}
 .win img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.win .pill{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--lilac);color:#fff;font:800 15px/1.15 var(--b);text-transform:uppercase;padding:9px 18px;border-radius:10px;width:max-content;max-width:80%}
-.win.c0{background:var(--red)}.win.c1{background:var(--blue)}.win.c2{background:var(--ink)}
+.win .pill{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--lilac);color:#fff;font:700 16px/1.15 var(--r);text-transform:uppercase;letter-spacing:.06em;padding:9px 18px;border-radius:10px;width:max-content;max-width:80%}
+.win.c0{background:#ff4f7a}.win.c1{background:#6a24e0}.win.c2{background:#ff8a00}
 .win[data-p="0"]{z-index:3;transform:none}
 .win[data-p="1"]{z-index:2;transform:translate(14px,-16px) rotate(4deg)}
 .win[data-p="2"]{z-index:1;transform:translate(-14px,-24px) rotate(-5deg)}
@@ -229,41 +231,85 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 <section class="snack rv" aria-labelledby="snT">
   <div class="w">
     <h2 id="snT" class="split">Prêts, partez, croquez !</h2>
-    <p class="sub chars">Fruités, moelleux et prêts à vous suivre partout.</p>
-    <div class="stack" id="stack" aria-roledescription="carrousel" aria-label="Moments GUMIZ">
-      <div class="win c0" data-p="0"><div class="ph"><img src="assets/beach.webp" alt="Sachet GUMIZ sur une serviette de plage" width="800" height="900" loading="lazy"><span class="pill">Indispensable de plage</span></div></div>
-      <div class="win c1" data-p="1"><div class="ph"><img src="assets/burst.webp" alt="Oursons qui jaillissent au-dessus d'un sachet GUMIZ" width="800" height="900" loading="lazy"><span class="pill">Savourez chaque bouchée</span></div></div>
-      <div class="win c2" data-p="2"><div class="ph"><img src="assets/trio.webp" alt="Trois sachets GUMIZ de saveurs différentes" width="800" height="900" loading="lazy"><span class="pill">3 saveurs à croquer</span></div></div>
+    <p class="sub chars">Une formule pour chaque moment de la journée.</p>
+    <div class="stack" id="stack" aria-roledescription="carrousel" aria-label="Les trois formules GUMBOUM">
+      <div class="win c0" data-p="0"><div class="ph"><img src="assets/web/scene-beaute.webp" alt="Pot GUMBOUM Beauté sur une coiffeuse au soleil du matin" width="1080" height="1350" loading="lazy"><span class="pill">Beauté</span></div></div>
+      <div class="win c1" data-p="1"><div class="ph"><img src="assets/web/scene-sommeil.webp" alt="Pot GUMBOUM Sommeil sur une table de chevet, la lune à la fenêtre" width="1080" height="1350" loading="lazy"><span class="pill">Sommeil</span></div></div>
+      <div class="win c2" data-p="2"><div class="ph"><img src="assets/web/scene-energie.webp" alt="Pot GUMBOUM Énergie sur un toit à l'aube" width="1080" height="1350" loading="lazy"><span class="pill">Énergie</span></div></div>
     </div>
-    <a class="btn2" href="#top">Acheter GUMIZ</a>
+    <a class="btn2" href="#top">Choisir ma formule</a>
   </div>
 </section>
 
 <style>
 .mq{position:relative;padding:70px 0 80px;overflow:hidden}
 .band{background:var(--ink);color:#fff;transform:rotate(-4deg);margin:0 -40px;padding:14px 0 12px;overflow:hidden}
-.trk{display:flex;width:max-content;animation:mq 22s linear infinite}
+.trk{display:flex;width:max-content;animation:mq 24s linear infinite}
 .trk span{font:clamp(24px,6vw,36px)/1 var(--d);text-transform:uppercase;white-space:nowrap;padding-right:18px}
 @keyframes mq{to{transform:translateX(-50%)}}
-.mq .fb{left:5%;top:6px;z-index:3}
+.mq .fb{left:5%;top:0;z-index:3;transform:rotate(-12deg)}
 </style>
-<section class="mq" aria-label="Engagements">
-  <div class="fb" data-par="-.06"><img src="assets/bear-red-a.webp" alt="" width="200" height="260"></div>
+<section class="mq" aria-label="Les formules">
+  <div class="fb" data-par="-.06"><img src="assets/web/gummy-beaute.webp" alt="" width="240" height="370"></div>
   <div class="band"><div class="trk" aria-hidden="true">
-    <span>100 % végétal • Sans gélatine • Sans gluten • Sans OGM • Arômes naturels •</span>
-    <span>100 % végétal • Sans gélatine • Sans gluten • Sans OGM • Arômes naturels •</span>
-  </div><p class="sr">100 % végétal, sans gélatine, sans gluten, sans OGM, arômes naturels.</p></div>
+    <span>Beauté • Sommeil • Énergie • 60 gummies par pot • Édition limitée Arc-en-ciel •</span>
+    <span>Beauté • Sommeil • Énergie • 60 gummies par pot • Édition limitée Arc-en-ciel •</span>
+  </div><p class="sr">Beauté, Sommeil, Énergie, 60 gummies par pot, édition limitée Arc-en-ciel.</p></div>
 </section>
 
 <style>
-#avis{padding:10px 0 50px;text-align:center}
+.boum{background:radial-gradient(ellipse at 50% 40%,#1aa8a6,#052f35 75%);color:#fff;padding:60px 0 64px;overflow:hidden}
+.boum .w{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.boum .w{grid-template-columns:1fr 1fr}}
+.boum h2{font:700 clamp(52px,13vw,96px)/.95 var(--r);text-transform:uppercase;letter-spacing:.01em}
+.boum p{font-size:17px;max-width:38ch;margin:12px 0 0}
+.boum img{border-radius:24px;border:3px solid rgba(255,255,255,.85);width:min(100%,460px);justify-self:center;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:scale(.92) rotate(-2deg);opacity:0;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+.boum.in img{transform:rotate(-2deg);opacity:1}
+</style>
+<section class="boum rv" aria-labelledby="bmT">
+  <div class="w">
+    <div>
+      <h2 id="bmT" class="split">Ça fait BOUM</h2>
+      <p class="chars">Soixante gummies qui jaillissent du pot : c'est notre signature.</p>
+    </div>
+    <img src="assets/web/boum.webp" alt="Gummies corail, violets et orange qui jaillissent d'un pot GUMBOUM ouvert" width="1080" height="1350" loading="lazy">
+  </div>
+</section>
+
+<style>
+.le{position:relative;padding:64px 0 70px;background:linear-gradient(180deg,#ffb3d4,#ffc999 22%,#ffe9a0 42%,#bdf0b4 62%,#a8f0e8 80%,#d5b8f7);overflow:hidden}
+.le .w{display:grid;gap:26px;align-items:center}
+@media(min-width:900px){.le .w{grid-template-columns:1fr 1fr}}
+.le .media{border-radius:24px;border:3px solid var(--ink);overflow:hidden;aspect-ratio:4/5;width:min(100%,440px);justify-self:center;background:#fff;box-shadow:0 6px 0 var(--ink)}
+.le .media video{width:100%;height:100%;object-fit:cover}
+.le .pilln{display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:30px;font:700 14px/1 var(--r);letter-spacing:.08em;padding:9px 16px;text-transform:uppercase}
+.le h2{font-size:clamp(44px,11vw,70px);margin:14px 0 8px}
+.le p{font-size:17px;max-width:40ch;margin:0 0 18px}
+.le .prix{font:28px/1 var(--d);margin:0 0 16px}
+.le .cta{max-width:380px}
+</style>
+<section class="le rv" id="edition" aria-labelledby="leT">
+  <div class="w">
+    <div class="media"><video id="leVid" muted loop playsinline preload="none" poster="assets/web/sachet-heros.webp" aria-label="Sachet GUMBOUM Arc-en-ciel en lévitation, gummies en orbite"><source src="assets/visuels/gumboum-sachet-le-levitation.webm" type="video/webm"><source src="assets/visuels/gumboum-sachet-le-levitation.mp4" type="video/mp4"></video></div>
+    <div>
+      <span class="pilln">Édition limitée</span>
+      <h2 id="leT" class="split">Arc-en-ciel</h2>
+      <p>Le mix des trois couleurs GUMBOUM, dans un sachet doypack à zip. Disponible en quantité limitée.</p>
+      <p class="prix" id="leP"></p>
+      <button class="cta" id="addLe"><span>Ajouter le sachet</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+#avis{padding:56px 0 50px;text-align:center}
 #avis h2{font-size:clamp(32px,8vw,46px)}
 #avis p{margin:10px auto 0;max-width:40ch}
 </style>
 <section id="avis" class="rv" aria-labelledby="avT">
   <div class="w">
     <h2 id="avT" class="split">Vos avis arrivent bientôt</h2>
-    <p>Les premiers sachets partent tout juste. Goûtez, puis dites-nous ce que vous en pensez : vos avis s'afficheront ici.</p>
+    <p>Les premiers pots partent tout juste. Goûtez, puis dites-nous ce que vous en pensez : vos avis s'afficheront ici.</p>
   </div>
 </section>
 </main>
@@ -272,7 +318,7 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .ft{background:var(--ink);color:#fff;padding:40px 0 30px}
 .ft .w{display:grid;gap:22px}
 @media(min-width:800px){.ft .w{grid-template-columns:1fr 2fr;align-items:start}}
-.ft .lg{font:46px/1 var(--d)}
+.ft .lg{font:700 46px/1 var(--r)}
 .ft nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 .ft a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid transparent}
 .ft a:hover{border-color:var(--teal)}
@@ -280,9 +326,9 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 </style>
 <footer class="ft">
   <div class="w">
-    <div class="lg">GUMIZ</div>
-    <nav aria-label="Liens utiles"><a href="#top">Boutique</a><a href="#top">Abonnement</a><a href="#avis">Avis</a><a href="#top">Livraison &amp; retours</a><a href="#top">Contact</a><a href="#top">CGV</a><a href="#top">Mentions légales</a></nav>
-    <small>© 2026 GUMIZ. Prix, textes et visuels de démonstration, à personnaliser avant la mise en vente.</small>
+    <div class="lg">GUMBOUM</div>
+    <nav aria-label="Liens utiles"><a href="#top">Boutique</a><a href="#top">Abonnement</a><a href="#edition">Édition limitée</a><a href="#avis">Avis</a><a href="#top">Livraison &amp; retours</a><a href="#top">Contact</a><a href="#top">CGV</a><a href="#top">Mentions légales</a></nav>
+    <small>© 2026 GUMBOUM. Compléments alimentaires. Prix et textes de démonstration, à valider avant la mise en vente.</small>
   </div>
 </footer>
 
@@ -310,12 +356,12 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 .note{font-size:13px;text-align:center;margin:0;min-height:1em}
 .toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-170%);visibility:hidden;background:var(--ink);color:#fff;font:700 15px var(--b);padding:12px 20px;border-radius:30px;z-index:60;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 0 #062c28;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s}
 .toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.fly{position:fixed;width:56px;z-index:70;pointer-events:none;transition:transform .8s cubic-bezier(.5,-0.3,.7,1),opacity .8s}
+.fly{position:fixed;width:52px;z-index:70;pointer-events:none;transition:transform .8s cubic-bezier(.5,-0.3,.7,1),opacity .8s}
 </style>
 <div class="ov" id="ov"></div>
 <aside class="dr l" id="menu" aria-label="Menu" aria-hidden="true">
   <div class="dh">Menu <button class="ib" data-close aria-label="Fermer le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <nav class="mn"><a href="#top" data-close>Boutique</a><a href="#top" data-close>Saveurs</a><a href="#top" data-close>Abonnement</a><a href="#avis" data-close>Avis</a><a href="#top" data-close>Contact</a></nav>
+  <nav class="mn"><a href="#top" data-close data-f="beaute">Beauté</a><a href="#top" data-close data-f="sommeil">Sommeil</a><a href="#top" data-close data-f="energie">Énergie</a><a href="#edition" data-close>Édition limitée</a><a href="#avis" data-close>Avis</a></nav>
 </aside>
 <aside class="dr r" id="cart" aria-label="Panier" aria-hidden="true">
   <div class="dh">Panier <button class="ib" data-close aria-label="Fermer le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -331,44 +377,100 @@ h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;text-tra
 
 <script>
 {
-// ---- Prix (à adapter) : total TTC pour un achat unique, par nombre de sachets
-const PACKS = [{n:3, price:18.99}, {n:6, price:32.99}, {n:10, price:49.99}];
+// ---- Formules (textes neutres : composition détaillée et allégations à valider avec le fabricant)
+const FORMULES = {
+  beaute: {nom: 'Beauté', c: '#ff4f7a', cd: '#c8284f', desc: 'Biotine et zinc dans un gummy corail à la pectine, vegan. Un pot de 60 gummies.',
+           compo: 'Biotine, zinc, pectine de fruits (gélifiant d\'origine végétale), arômes, colorants d\'origine naturelle.'},
+  sommeil: {nom: 'Sommeil', c: '#6a24e0', cd: '#1b0750', desc: 'La formule du soir, dans un gummy violet profond. Un pot de 60 gummies.', compo: ''},
+  energie: {nom: 'Énergie', c: '#ff8a00', cd: '#c85000', desc: 'La formule du matin, dans un gummy orange vif. Un pot de 60 gummies.', compo: ''}
+};
+const NOTE_COMPO = 'Liste indicative : composition complète, quantités par dose et allergènes à compléter avec la fiche technique du fabricant.';
+// ---- Prix de démonstration (à adapter) : total TTC en achat unique, par nombre de pots
+const PACKS = [{n: 1, price: 24.90}, {n: 2, price: 44.90}, {n: 3, price: 59.90}];
 const SUB_OFF = 0.15;
-const eur = v => new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}).format(v);
+const PRIX_SACHET = 19.90;
+const eur = v => new Intl.NumberFormat('fr-FR', {style: 'currency', currency: 'EUR'}).format(v);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-let pack = 0, sub = true;
+let pack = 0, sub = true, fk = 'beaute';
 const total = (i, s) => +(PACKS[i].price * (s ? 1 - SUB_OFF : 1)).toFixed(2);
 
-// ---- packs
+// ---- sélecteur de formule
+$('#forms').innerHTML = Object.entries(FORMULES).map(([k, f]) => `<button class="fm" role="radio" aria-checked="${k === fk}" data-k="${k}" style="--c:${f.c}"><i></i>${f.nom}</button>`).join('');
+const track = $('#track'), dots = $('#dots');
+let so;
+function galerie() {
+  const f = FORMULES[fk];
+  track.innerHTML = `
+    <div class="slide"><video muted loop playsinline autoplay preload="metadata" poster="assets/web/heros-${fk}.webp" aria-label="Pot GUMBOUM ${f.nom} en lévitation, gummies en orbite"><source src="assets/visuels/gumboum-${fk}-levitation.webm" type="video/webm"><source src="assets/visuels/gumboum-${fk}-levitation.mp4" type="video/mp4"></video><span class="tagv">En lévitation</span></div>
+    <div class="slide"><img src="assets/web/heros-${fk}.webp" alt="Pot GUMBOUM ${f.nom}, gummies en orbite" width="1080" height="1350"></div>
+    <div class="slide"><img src="assets/web/macro-${fk}.webp" alt="Gros plan d'un gummy ${f.nom} enrobé de sucre" width="1080" height="1350" loading="lazy"></div>
+    <div class="slide"><img src="assets/web/scene-${fk}.webp" alt="Pot GUMBOUM ${f.nom} en situation" width="1080" height="1350" loading="lazy"></div>
+    <div class="slide"><img src="assets/web/boum.webp" alt="Gummies qui jaillissent d'un pot GUMBOUM ouvert" width="1080" height="1350" loading="lazy"></div>`;
+  const slides = $$('.slide');
+  dots.innerHTML = slides.map((s, i) => `<button aria-label="Visuel ${i + 1}" data-i="${i}"></button>`).join('');
+  track.scrollLeft = 0;
+  setCur();
+  if (so) so.disconnect();
+  so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('seen'); }), {root: track, threshold: .5});
+  slides.forEach(s => so.observe(s));
+  const v = track.querySelector('video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  else v.play().catch(() => {});
+}
+function formule(k) {
+  fk = k;
+  const f = FORMULES[k];
+  document.documentElement.style.setProperty('--f', f.c);
+  document.documentElement.style.setProperty('--fd', f.cd);
+  $$('.fm').forEach(b => b.setAttribute('aria-checked', b.dataset.k === k));
+  const t = $('#ttl');
+  t.setAttribute('aria-label', f.nom);
+  t.innerHTML = `<span class="word" aria-hidden="true">${f.nom}</span>`;
+  $('#desc').textContent = f.desc;
+  $('#compo').innerHTML = (f.compo ? f.compo + '<small>' : '<small>') + NOTE_COMPO + '</small>';
+  const info = $('#info');
+  info.classList.remove('pop'); void info.offsetWidth; info.classList.add('pop');
+  galerie();
+}
+$('#forms').addEventListener('click', e => { const b = e.target.closest('.fm'); if (b) formule(b.dataset.k); });
+$('#forms').addEventListener('keydown', e => {
+  if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const ks = Object.keys(FORMULES), i = (ks.indexOf(fk) + (e.key === 'ArrowRight' ? 1 : ks.length - 1)) % ks.length;
+  formule(ks[i]); $$('.fm')[i].focus();
+});
+
+// ---- quantités et formule d'achat
 const packsEl = $('#packs');
-packsEl.innerHTML = PACKS.map((p, i) => `<button class="pk" role="radio" aria-checked="${i === 0}" data-i="${i}"><b>${p.n} sachets</b><i></i></button>`).join('');
-function paint(){
-  $$('.pk').forEach((b, i) => { b.setAttribute('aria-checked', i === pack); b.querySelector('i').textContent = eur(total(i, sub) / PACKS[i].n) + '/sachet'; });
+packsEl.innerHTML = PACKS.map((p, i) => `<button class="pk" role="radio" aria-checked="${i === 0}" data-i="${i}"><b>${p.n} pot${p.n > 1 ? 's' : ''}</b><i></i></button>`).join('');
+function paint() {
+  $$('.pk').forEach((b, i) => { b.setAttribute('aria-checked', i === pack); b.querySelector('i').textContent = eur(total(i, sub) / PACKS[i].n) + '/pot'; });
   $('#subP').textContent = eur(total(pack, true));
   $('#oneP').textContent = eur(total(pack, false));
   $('#optSub').setAttribute('aria-checked', sub);
   $('#optOne').setAttribute('aria-checked', !sub);
 }
 packsEl.addEventListener('click', e => { const b = e.target.closest('.pk'); if (!b) return; pack = +b.dataset.i; paint(); });
-packsEl.addEventListener('keydown', e => { if (!['ArrowRight','ArrowLeft'].includes(e.key)) return; pack = (pack + (e.key === 'ArrowRight' ? 1 : 2)) % 3; paint(); $$('.pk')[pack].focus(); });
+packsEl.addEventListener('keydown', e => { if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return; pack = (pack + (e.key === 'ArrowRight' ? 1 : 2)) % 3; paint(); $$('.pk')[pack].focus(); });
 const pickOpt = s => { sub = s; paint(); };
 $('#optSub').addEventListener('click', e => { if (e.target.closest('select')) return; pickOpt(true); });
 $('#optOne').addEventListener('click', () => pickOpt(false));
-['#optSub','#optOne'].forEach((id, k) => $(id).addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { if (e.target.tagName === 'SELECT') return; e.preventDefault(); pickOpt(k === 0); } }));
+['#optSub', '#optOne'].forEach((id, k) => $(id).addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { if (e.target.tagName === 'SELECT') return; e.preventDefault(); pickOpt(k === 0); } }));
 paint();
+$('#leP').textContent = eur(PRIX_SACHET);
 
-// ---- cart
+// ---- panier
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('gumiz-cart') || '[]'); } catch (e) { cart = []; }
-const save = () => { try { localStorage.setItem('gumiz-cart', JSON.stringify(cart)); } catch (e) {} };
-function renderCart(){
+try { cart = JSON.parse(localStorage.getItem('gumboum-cart') || '[]'); } catch (e) { cart = []; }
+cart = cart.filter(c => c && c.id);
+const save = () => { try { localStorage.setItem('gumboum-cart', JSON.stringify(cart)); } catch (e) {} };
+function renderCart() {
   const n = cart.reduce((a, c) => a + c.qty, 0);
   const bd = $('#badge'); bd.textContent = n; bd.classList.toggle('on', n > 0);
   $('#sum').textContent = eur(cart.reduce((a, c) => a + c.price * c.qty, 0));
   const box = $('#items');
   if (!cart.length) { box.innerHTML = '<p class="empty">Votre panier est vide.</p>'; return; }
-  box.innerHTML = cart.map((c, i) => `<div class="it"><img src="assets/hero.webp" alt=""><div><b>Tropical · ${c.n} sachets</b><span>${c.sub ? 'Abonnement, toutes les ' + c.freq + ' semaines' : 'Achat unique'}</span><div class="q"><button data-d="-1" data-i="${i}" aria-label="Retirer un">−</button><span>${c.qty}</span><button data-d="1" data-i="${i}" aria-label="Ajouter un">+</button></div></div><div style="text-align:end"><b>${eur(c.price * c.qty)}</b><button class="rm" data-r="${i}">Retirer</button></div></div>`).join('');
+  box.innerHTML = cart.map((c, i) => `<div class="it"><img src="${c.img}" alt=""><div><b>${c.nom}</b><span>${c.detail}</span><div class="q"><button data-d="-1" data-i="${i}" aria-label="Retirer un">−</button><span>${c.qty}</span><button data-d="1" data-i="${i}" aria-label="Ajouter un">+</button></div></div><div style="text-align:end"><b>${eur(c.price * c.qty)}</b><button class="rm" data-r="${i}">Retirer</button></div></div>`).join('');
 }
 $('#items').addEventListener('click', e => {
   const d = e.target.closest('[data-d]'), r = e.target.closest('[data-r]');
@@ -377,65 +479,71 @@ $('#items').addEventListener('click', e => {
   save(); renderCart();
 });
 const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); };
-$('#add').addEventListener('click', () => {
-  const item = {n: PACKS[pack].n, sub, freq: $('#freq').value, price: total(pack, sub)};
-  const ex = cart.find(c => c.n === item.n && c.sub === item.sub && c.freq === item.freq);
+function ajouter(item, btn, gummy) {
+  const ex = cart.find(c => c.id === item.id);
   ex ? ex.qty++ : cart.push({...item, qty: 1});
   save(); renderCart();
   const bd = $('#badge'); bd.classList.remove('bump'); void bd.offsetWidth; bd.classList.add('bump');
-  const btn = $('#add'), t = $('#addT');
+  const t = btn.querySelector('span'), avant = t.textContent;
   btn.classList.add('ok'); t.textContent = 'Ajouté ✓';
-  setTimeout(() => { btn.classList.remove('ok'); t.textContent = 'Ajouter au panier'; }, 1600);
-  toast(`${item.n} sachets ajoutés au panier`);
+  setTimeout(() => { btn.classList.remove('ok'); t.textContent = avant; }, 1600);
+  toast(item.nom + ' ajouté au panier');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const a = btn.getBoundingClientRect(), b = $('#cartBtn').getBoundingClientRect();
-  const f = document.createElement('img'); f.src = 'assets/bear-red-a.webp'; f.alt = ''; f.className = 'fly';
-  f.style.left = (a.left + a.width / 2 - 28) + 'px'; f.style.top = (a.top - 30) + 'px';
+  const f = document.createElement('img'); f.src = gummy; f.alt = ''; f.className = 'fly';
+  f.style.left = (a.left + a.width / 2 - 26) + 'px'; f.style.top = (a.top - 30) + 'px';
   document.body.appendChild(f);
   requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${b.top - a.top + 20}px) scale(.3) rotate(360deg)`; f.style.opacity = '.4'; }));
   setTimeout(() => f.remove(), 850);
+}
+$('#add').addEventListener('click', e => {
+  const f = FORMULES[fk], p = PACKS[pack], fr = $('#freq').value;
+  ajouter({id: `${fk}-${p.n}-${sub ? fr : 'u'}`, nom: `${f.nom} · ${p.n} pot${p.n > 1 ? 's' : ''}`, detail: sub ? `Abonnement, toutes les ${fr} semaines` : 'Achat unique',
+           price: total(pack, sub), img: `assets/web/heros-${fk}.webp`}, e.currentTarget, `assets/web/gummy-${fk}.webp`);
 });
-$('#checkout').addEventListener('click', () => { $('#coNote').textContent = cart.length ? 'Démo : le paiement sera branché sur Shopify ou Stripe.' : 'Ajoutez d\'abord un pack au panier.'; });
+$('#addLe').addEventListener('click', e => ajouter({id: 'sachet-le', nom: 'Sachet Arc-en-ciel', detail: 'Édition limitée', price: PRIX_SACHET, img: 'assets/web/sachet-heros.webp'},
+  e.currentTarget, 'assets/web/gummy-beaute.webp'));
+$('#checkout').addEventListener('click', () => { $('#coNote').textContent = cart.length ? 'Démo : le paiement sera branché sur Shopify ou Stripe.' : 'Ajoutez d\'abord un produit au panier.'; });
 renderCart();
 
-// ---- drawers
+// ---- tiroirs
 const ov = $('#ov');
-function open(id){ closeAll(); const d = $(id); d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); ov.classList.add('on'); d.querySelector('[data-close]').focus(); }
-function closeAll(){ $$('.dr').forEach(d => { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }); ov.classList.remove('on'); $('#coNote').textContent = ''; }
+function open(id) { closeAll(); const d = $(id); d.classList.add('on'); d.setAttribute('aria-hidden', 'false'); ov.classList.add('on'); d.querySelector('[data-close]').focus(); }
+function closeAll() { $$('.dr').forEach(d => { d.classList.remove('on'); d.setAttribute('aria-hidden', 'true'); }); ov.classList.remove('on'); $('#coNote').textContent = ''; }
 $('#menuBtn').addEventListener('click', () => open('#menu'));
 $('#cartBtn').addEventListener('click', () => open('#cart'));
 ov.addEventListener('click', closeAll);
-$$('[data-close]').forEach(b => b.addEventListener('click', closeAll));
+$$('[data-close]').forEach(b => b.addEventListener('click', () => { if (b.dataset.f) formule(b.dataset.f); closeAll(); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
-// ---- gallery
-const track = $('#track'), slides = $$('.slide'), dots = $('#dots');
-dots.innerHTML = slides.map((s, i) => `<button aria-label="Photo ${i + 1}" data-i="${i}"></button>`).join('');
-const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth'}); };
+// ---- galerie
+const go = i => { const s = $$('.slide'); i = Math.max(0, Math.min(s.length - 1, i)); track.scrollTo({left: s[i].offsetLeft - s[0].offsetLeft, behavior: 'smooth'}); };
 dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
 let cur = 0;
-const setCur = () => { cur = Math.round(track.scrollLeft / (slides[1].offsetLeft - slides[0].offsetLeft)); $$('#dots button').forEach((b, i) => b.setAttribute('aria-current', i === cur)); };
+function setCur() { const s = $$('.slide'); if (s.length < 2) return; cur = Math.round(track.scrollLeft / (s[1].offsetLeft - s[0].offsetLeft)); $$('#dots button').forEach((b, i) => b.setAttribute('aria-current', i === cur)); }
 track.addEventListener('scroll', () => requestAnimationFrame(setCur), {passive: true});
 track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); } });
-setCur();
-const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('seen'); }), {root: track, threshold: .5});
-slides.forEach(s => so.observe(s));
 
-// ---- text reveals
+// ---- apparitions des textes
 $$('.split').forEach(el => { el.setAttribute('aria-label', el.textContent); el.innerHTML = el.textContent.trim().split(/\s+/).map((w, i) => `<span class="word" aria-hidden="true" style="transition-delay:${i * 90}ms">${w}</span>`).join(' '); });
 $$('.chars').forEach(el => { const t = el.textContent; el.setAttribute('aria-label', t); el.innerHTML = [...t].map((c, i) => `<span class="ch" aria-hidden="true" style="transition-delay:${300 + i * 14}ms">${c === ' ' ? ' ' : c}</span>`).join(''); });
 const ro = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }), {threshold: .18});
 $$('.rv').forEach(el => ro.observe(el));
 
-// ---- floating bears parallax
+// ---- vidéo de l'édition limitée : lecture quand elle est visible
+const leVid = $('#leVid');
+const vo2 = new IntersectionObserver(es => es.forEach(e => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; e.isIntersecting ? leVid.play().catch(() => {}) : leVid.pause(); }), {threshold: .35});
+vo2.observe(leVid);
+
+// ---- parallaxe des gummies flottants
 const fbs = $$('[data-par]');
 let tick = false;
-addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { fbs.forEach(f => { const r = f.getBoundingClientRect(); f.style.transform = `translateY(${(r.top - innerHeight / 2) * +f.dataset.par}px)`; }); tick = false; }); }, {passive: true});
+addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { fbs.forEach(f => { const r = f.getBoundingClientRect(); f.style.translate = `0 ${(r.top - innerHeight / 2) * +f.dataset.par}px`; }); tick = false; }); }, {passive: true});
 
-// ---- stacked cards
+// ---- cartes empilées
 const st = $('#stack'), wins = $$('.win');
 let order = wins.slice(), busy = false, timer;
-function next(){
+function next() {
   if (busy) return; busy = true;
   const front = order[0];
   front.classList.add('out');
@@ -450,10 +558,12 @@ function next(){
 const auto = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(next, 3200); };
 let sx = null;
 st.addEventListener('pointerdown', e => { sx = e.clientX; clearInterval(timer); });
-st.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) next(); else if (sx !== null && Math.abs(e.clientX - sx) < 6) next(); sx = null; auto(); });
+st.addEventListener('pointerup', e => { if (sx !== null && (Math.abs(e.clientX - sx) > 40 || Math.abs(e.clientX - sx) < 6)) next(); sx = null; auto(); });
 st.addEventListener('pointercancel', () => { sx = null; auto(); });
 const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? auto() : clearInterval(timer)), {threshold: .3});
 vo.observe(st);
+
+formule('beaute');
 }
 </script>
 </body>
