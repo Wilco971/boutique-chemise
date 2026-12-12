@@ -1,124 +1,81 @@
-# REPRISE — boutique GUMIZ (gummies vegan)
+# REPRISE — boutique GUMBOUM
 
 Fiche de reprise du projet : où se trouve quoi, ce qui est terminé et ce qui reste à faire.
 État au 12 décembre 2026.
 
 ## 1. Le projet en une phrase
 
-Une page produit de boutique en ligne pour des oursons gélifiés vegan (marque provisoire **GUMIZ**, saveur **Tropical**). Elle reprend la mise en page et les animations d'une boutique de référence vue en vidéo. Tous les visuels sont des rendus 3D faits avec Blender.
+La boutique en ligne de **GUMBOUM**, gummies compléments alimentaires en pot de 60 : trois formules (Beauté, Sommeil, Énergie) et un sachet édition limitée ARC-EN-CIEL. La mise en page et les animations reprennent la boutique de référence vue en vidéo ; tous les visuels sont des rendus 3D Blender.
 
 ## 2. Structure du dépôt
 
 ```
-boutique-gummies/
-├── index.html        La boutique complète (HTML + CSS + JavaScript dans un seul fichier)
-├── assets/           Les images (WebP), toutes rendues avec Blender
-│   ├── hero.webp         Sachet Tropical sur présentoir orange (1re photo du carrousel)
-│   ├── macro.webp        Gros plan d'un tas d'oursons (carrousel)
-│   ├── pouch3q.webp      Sachet + oursons qui flottent, fond violet (carrousel)
-│   ├── trio.webp         Les 3 saveurs côte à côte (carrousel + carte empilée)
-│   ├── beach.webp        Sachet sur serviette de plage (carrousel + carte empilée)
-│   ├── burst.webp        Oursons qui jaillissent du sachet (carte empilée)
-│   ├── bear-yellow-a.webp  Ourson jaune détouré (décor, section violette, en haut)
-│   ├── bear-yellow-b.webp  Ourson jaune détouré (décor, section violette, en bas)
-│   └── bear-red-a.webp     Ourson rouge détouré (décor du bandeau défilant + animation panier)
-├── blender/          Scripts Python (module bpy) pour refaire les visuels
-│   ├── gum.py            Modèle 3D de l'ourson, matériau gélifié, sachet, éclairage, rendu
-│   ├── labels.py         Étiquettes des sachets (Tropical, Agrumes, Pomme verte)
-│   ├── r_cutouts.py      Oursons détourés sur fond transparent
-│   ├── scenes.py         Les 6 mises en scène (hero, macro, pouch3q, beach, burst, trio)
-│   └── assets.py         Conversion des rendus PNG en WebP dans assets/
-├── README.md         Présentation rapide et mise en ligne
-├── REPRISE.md        Ce fichier
-└── .nojekyll         Indique à GitHub Pages de servir les fichiers tels quels
+boutique-chemise/
+├── index.html            La boutique (HTML + CSS + JavaScript dans un seul fichier)
+├── assets/
+│   ├── web/              Images allégées pour le site (WebP 1080×1350 et gummies détourés)
+│   └── visuels/          Livrables Blender en pleine définition, vidéos, .blend, scripts
+│       └── MANIFEST.md   Liste, format et usage de chaque visuel
+├── prompts/              Consignes de production des visuels (pots, sachet, étiquettes)
+├── archives/gumiz/       Ancienne version provisoire GUMIZ (images et scripts), plus utilisée
+├── README.md
+├── REPRISE.md            Ce fichier
+└── .nojekyll             GitHub Pages sert les fichiers tels quels
 ```
 
-### Plan de la page (`index.html`, de haut en bas)
+### Plan de la page (`index.html`)
 
 | Bloc | Classe ou id | Contenu |
 |---|---|---|
-| Bandeau | `.bar` | « Livraison offerte · Sans minimum » |
-| En-tête | `.hd` | Bouton menu, logo GUMIZ en arc (SVG), bouton panier avec pastille |
-| Produit | `.pd` | Carrousel photos (`#track`, points `#dots`) + bloc d'infos (`.info`) |
-| Infos | `.info` | Note, titre « Tropical » + étiquettes Vegan/Gummies, description, packs (`#packs`), formules (`#optSub`, `#optOne`), bouton `#add`, accordéons |
-| Section violette | `.why` | Bords festonnés, titre « Pourquoi on craque », 3 cartes orange, oursons flottants |
-| Cartes empilées | `.snack` / `#stack` | 3 fenêtres colorées qui défilent seules (et au glisser) |
-| Bandeau défilant | `.mq` | Bande verte inclinée « 100 % végétal • Sans gélatine… » |
-| Avis | `#avis` | Message d'attente (pas encore d'avis) |
-| Pied de page | `.ft` | Liens, mention « démonstration » |
-| Tiroirs | `#menu`, `#cart` | Menu latéral et panier latéral |
+| Bandeau + en-tête | `.bar`, `.hd` | Livraison offerte, menu, logo GUMBOUM en arc, panier |
+| Produit | `.pd` | Galerie (`#track`, générée par formule) + infos (`#info`) |
+| Infos | `#forms`, `#packs`, `#optSub`, `#optOne`, `#add` | Formule, quantité en pots, abonnement ou achat unique, ajout au panier, accordéons |
+| Pourquoi on craque | `.why` | Section violette festonnée, 3 cartes, gummies flottants |
+| Cartes empilées | `#stack` | Scènes Beauté, Sommeil, Énergie |
+| Bandeau défilant | `.mq` | Formules et édition limitée |
+| Ça fait BOUM | `.boum` | Visuel signature |
+| Édition limitée | `#edition` | Vidéo du sachet, prix, bouton d'ajout |
+| Avis, pied de page | `#avis`, `.ft` | Message d'attente, liens |
 
-### Repères de style
-
-- Couleurs (variables CSS en tête du fichier) : turquoise `--teal #5eebdb`, vert foncé `--ink #0d4a44`, violet `--purple #8a3ae0`, orange `--orange #e0560a`, rouge `--red #e3232c`, jaune `--yellow #ffd21f`, bleu `--blue #2e9bf0`.
-- Polices (Google Fonts) : **Anton** pour les titres, **Outfit** pour le texte.
-- Animations : titres qui passent du flou au net (`.split`), sous-titres lettre par lettre (`.chars`), cartes qui « poppent » (`.card`), oursons qui flottent (`.fb`), bandeau défilant (`.trk`). Tout est coupé si le visiteur a activé « réduire les animations ».
+Réglages en tête du `<script>` : `FORMULES` (nom, couleurs, description, composition), `PACKS` et `SUB_OFF` (prix), `PRIX_SACHET`.
 
 ## 3. Ce qui est fini
 
-- [x] Page produit complète, mobile d'abord, mise en page adaptée à l'ordinateur (2 colonnes)
-- [x] Carrousel photos avec glissement, points et flèches du clavier
-- [x] Choix 3 / 6 / 10 sachets avec prix par sachet recalculé
-- [x] Abonnement (-15 %, fréquence 2 à 8 semaines) ou achat unique
-- [x] Panier latéral : ajout, quantités +/−, retrait, sous-total, mémorisé dans le navigateur du visiteur
-- [x] Animation d'ajout au panier (ourson qui vole vers le panier, pastille, message)
-- [x] Menu latéral
-- [x] Accordéons Ingrédients / Informations produit
-- [x] Section violette festonnée, cartes animées, oursons flottants avec effet de profondeur
-- [x] Cartes empilées qui défilent toutes seules et au glisser
-- [x] Bandeau défilant incliné
-- [x] 6 visuels produit + 5 oursons détourés rendus dans Blender, et les scripts pour les refaire
-- [x] Vérifié sur téléphone (390 px) et ordinateur (1366 px), sans erreur JavaScript
+- [x] Boutique GUMBOUM complète, mobile et ordinateur, vérifiée sans erreur JavaScript ni débordement horizontal
+- [x] Sélecteur de formule : galerie, titre, étiquette de couleur, description et composition changent
+- [x] Boucle vidéo du pot en lévitation en tête de galerie (lecture automatique, muette, en boucle)
+- [x] Panier (formule, nombre de pots, abonnement ou achat unique, sachet), mémorisé dans le navigateur du visiteur
+- [x] Section édition limitée avec la vidéo du sachet ARC-EN-CIEL
+- [x] Tous les visuels GUMBOUM produits dans Blender (voir `assets/visuels/MANIFEST.md`)
 
 ## 4. Ce qui reste à faire
 
 ### Indispensable avant de vendre
 
-- [ ] **Paiement** : le bouton « Passer commande » n'encaisse rien (démo). Le relier à Shopify (bouton d'achat ou thème) ou à Stripe Checkout.
-- [ ] **Prix** : ce sont des exemples. Les modifier dans `index.html`, au début du `<script>` :
-  ```js
-  const PACKS = [{n:3, price:18.99}, {n:6, price:32.99}, {n:10, price:49.99}];
-  const SUB_OFF = 0.15;   // remise abonnement
-  ```
-- [ ] **Abonnement** : la fréquence est enregistrée dans le panier, mais aucun prélèvement récurrent n'existe. Il faut un outil d'abonnement (Shopify Subscriptions, Stripe Billing…).
-- [ ] **Fiche produit** : remplacer les ingrédients indicatifs par la fiche du fabricant, et ajouter poids net, valeurs nutritionnelles et allergènes.
-- [ ] **Mentions** « 100 % végétal, sans gélatine, sans gluten, sans OGM, arômes naturels » : ne les garder que si le fournisseur les garantit par écrit.
-- [ ] **Marque** : « GUMIZ » est provisoire. Vérifier sa disponibilité (INPI) ou la remplacer partout : logo SVG de l'en-tête, titres, étiquettes des sachets (`blender/labels.py`, puis refaire les rendus).
-- [ ] **Pages légales** : CGV, mentions légales, politique de confidentialité, livraison et retours. Les liens du pied de page renvoient pour l'instant en haut de page.
+- [ ] **Paiement** : « Passer commande » n'encaisse rien (démo). Brancher Shopify ou Stripe Checkout.
+- [ ] **Prix** : exemples (24,90 € le pot, 19,90 € le sachet). À fixer dans `PACKS` et `PRIX_SACHET`.
+- [ ] **Abonnement** : aucun prélèvement récurrent n'existe encore (Shopify Subscriptions, Stripe Billing…).
+- [ ] **Fiches produit** : composition complète, dose journalière, valeurs et allergènes de chaque formule (fiche du fabricant). Seule Beauté a une composition indicative (biotine, zinc, pectine).
+- [ ] **Allégations** : la page n'en contient aucune. Toute allégation santé ajoutée devra figurer dans la liste européenne autorisée, avec ses conditions d'emploi.
+- [ ] **Étiquettes** : fichier vectoriel d'impression (Jean) avec les mentions légales au dos, une fois les dimensions du pot confirmées par ZOOMSHEAL ; puis relancer les rendus Blender avec ces dimensions.
+- [ ] **Pages légales** : CGV, mentions légales, confidentialité, livraison et retours (les liens du pied de page renvoient en haut de page).
 
 ### Améliorations
 
-- [ ] Pages des deux autres saveurs (Agrumes, Pomme verte) : les étiquettes existent déjà dans `blender/labels.py`.
-- [ ] Vrais avis clients à brancher dans la section `#avis` quand il y en aura (pas de faux avis).
-- [ ] Photos réelles ou rendus avec des mains et des personnes pour les cartes empilées, si souhaité.
-- [ ] Nom de domaine personnalisé pour GitHub Pages.
-- [ ] Mesure d'audience sans cookie et bannière de consentement si un outil avec cookies est ajouté.
+- [ ] Une page par formule (les visuels existent déjà en carré et en story pour les réseaux).
+- [ ] Vrais avis clients dans `#avis` quand il y en aura.
+- [ ] Nom de domaine personnalisé.
 
 ## 5. Comment reprendre
 
-**Voir la page en local** : ouvrir `index.html` dans un navigateur (aucune installation nécessaire).
+- **Voir la page** : ouvrir `index.html` dans un navigateur.
+- **Mettre en ligne (GitHub Pages)** : Settings › Pages › Source : *Deploy from a branch* › `main` / `(root)` › Save.
+- **Changer un visuel du site** : remplacer le fichier dans `assets/web/` en gardant le même nom (WebP 1080×1350).
+- **Refaire les visuels 3D** : `assets/visuels/regenerer.py` et `regenerer-sachet-le.py` (mode d'emploi dans `assets/visuels/MANIFEST.md`).
 
-**Mettre en ligne (GitHub Pages)** : Settings › Pages › Source : *Deploy from a branch* › `main` / `(root)` › Save. Adresse : `https://wilco971.github.io/boutique-gummies/`.
+## 6. Visuels GUMBOUM (Blender)
 
-**Changer une image** : remplacer le fichier dans `assets/` en gardant le même nom (WebP, carré 1000 × 1000 pour le carrousel, 800 × 900 pour les cartes empilées).
-
-**Refaire les visuels 3D** :
-
-```bash
-pip install bpy pillow fonttools brotli
-python3 blender/r_cutouts.py
-python3 blender/labels.py
-python3 blender/scenes.py -- hero macro pouch3q beach burst trio
-python3 blender/assets.py
-```
-
-Les chemins des scripts pointent vers `/home/claude/` : changer les constantes `R`, `A` et `F` en tête des fichiers. `labels.py` a besoin des polices Anton et Outfit au format `.ttf` dans un dossier `fonts/`. Compter environ 10 minutes de rendu sur un processeur à 2 cœurs.
-
-## 6. Visuels GUMBOUM (Blender) — ajout du 12 décembre 2026
-
-- Dossier `assets/visuels/` : packshots, visuel signature BOUM, macros, scènes lifestyle, boucles vidéo, déclinaisons réseaux, textures d'étiquettes, sachet édition limitée ARC-EN-CIEL, fichiers `.blend` et scripts `regenerer.py` / `regenerer-sachet-le.py`.
+- Dossier `assets/visuels/` : packshots, visuel signature BOUM, macros, scènes lifestyle, boucles vidéo, déclinaisons réseaux, textures d'étiquettes, sachet ARC-EN-CIEL, fichiers `.blend` et scripts.
 - **Liste complète, formats et usage de chaque fichier : `assets/visuels/MANIFEST.md`.**
 - Consignes appliquées : `prompts/prompt-claude-visuels-gumboum-blender.md`, `prompts/ajout-sachet-edition-limitee.md`, `prompts/ajout-design-etiquette.md`.
-- Reste à faire :
-  - [ ] Fichier vectoriel d'impression des étiquettes (Jean), avec les mentions légales au dos, une fois les dimensions du pot confirmées par ZOOMSHEAL ; puis relancer les rendus avec ces dimensions.
-  - [ ] Intégrer les visuels GUMBOUM dans la boutique (la page actuelle utilise encore la marque provisoire GUMIZ et ses visuels).
+- Intégrés dans la boutique le 12 décembre 2026 (versions allégées dans `assets/web/`, vidéos lues directement depuis `assets/visuels/`).
