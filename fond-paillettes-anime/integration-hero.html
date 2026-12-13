@@ -1,0 +1,36 @@
+<!--
+  Fond paillettes animé derrière le hero Cute Beauty (prompt n°14).
+  À copier dans la page, en adaptant les chemins (ici : fichiers posés dans img/ du site Cute Beauty).
+  - La vidéo tourne en boucle (8 s), muette, sans contrôles, aussi sur iPhone (playsinline).
+  - L'image statique sert de poster pendant le chargement ET de repli si la vidéo ne charge pas
+    (elle est aussi en fond CSS, donc visible même si le navigateur refuse la vidéo).
+  - Avec « réduire les animations » activé sur l'appareil, la vidéo est masquée : seule l'image reste.
+-->
+<section class="hero-paillettes">
+  <div class="hp-fond" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="img/fond-hero-paillettes-sephora.webp">
+      <source src="img/fond-paillettes-boucle.webm" type="video/webm">
+      <source src="img/fond-paillettes-boucle.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hp-contenu">
+    <!-- la photo produit et le texte du hero vont ici -->
+  </div>
+</section>
+
+<style>
+.hero-paillettes{position:relative;overflow:hidden;isolation:isolate}
+.hp-fond{position:absolute;inset:0;z-index:-1;background:#e7dbe6 url("img/fond-hero-paillettes-sephora.webp") center/cover no-repeat}
+.hp-fond video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hp-contenu{position:relative}
+@media (prefers-reduced-motion:reduce){.hp-fond video{display:none}}
+</style>
+
+<script>
+// Repli : si la vidéo ne peut pas se lire (erreur de chargement), on la retire et l'image de fond reste.
+document.querySelectorAll('.hp-fond video').forEach(v => {
+  const retirer = () => v.remove();
+  v.addEventListener('error', retirer);
+  v.querySelectorAll('source').forEach(s => s.addEventListener('error', () => { if (!v.currentSrc) retirer(); }));
+});
+</script>

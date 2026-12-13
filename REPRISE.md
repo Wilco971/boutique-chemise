@@ -321,3 +321,46 @@ allégations) dans le script ; mise en page, CSS, sections fixes et JavaScript d
 - [ ] Livraison offerte, sachet offert dès 3 pots, délai 3 à 5 jours ouvrés + compte à rebours : textes de démonstration.
 - [ ] Nom de domaine propre, puis mettre à jour `SITE` dans le générateur.
 
+## 11. Fond paillettes animé pour le hero Cute Beauty (prompt n°14, 13/12/2026)
+
+Livré dans `fond-paillettes-anime/` (rien d'autre n'a été touché, rien n'a été publié) :
+
+| Fichier | Contenu |
+|---|---|
+| `fond-hero-paillettes-sephora.webp` | Image source fournie par Wilco (1376 × 1824), copiée telle quelle |
+| `fond-paillettes.blend` | Scène Blender (image empaquetée dans le fichier) |
+| `scene_paillettes.py` | Script qui construit la scène (`build`) et rend les images (`render 0 240`) |
+| `fond-paillettes-boucle.webm` | Boucle VP9, 1080 × 1432, 8 s, 30 i/s, **1,1 Mo** |
+| `fond-paillettes-boucle.mp4` | Boucle H.264, 1080 × 1432, 8 s, 30 i/s, **2,2 Mo** |
+| `fond-paillettes-poster.png` | Première image de la boucle (repli), 1080 × 1432 |
+| `integration-hero.html` | Extrait HTML/CSS : vidéo `autoplay muted loop playsinline` en fond de hero, image statique en poster et en repli |
+
+Les deux vidéos sont sous les 3 Mo visés : pas besoin de version compressée en plus.
+
+**Réglages clés de la scène** : plan au ratio exact de l'image (0,754), caméra orthographique fixe, matériau en émission
+pure (l'image source telle quelle), gestion des couleurs « Standard » (couleurs identiques à la source : moyenne
+203,1 / 184,1 / 194,6 contre 202,9 / 184,0 / 194,5), Cycles 8 échantillons, sans débruitage (il effacerait les
+paillettes), 1080 × 1432 (même ratio que la source). Toute l'animation est dans le shader et dépend d'une seule valeur
+« Phase » (image ÷ 240), animée de 0 à 1 dans le `.blend` :
+1. **scintillement** des paillettes déjà présentes : les points clairs de l'image (luminance > 0,70) s'allument et
+   s'éteignent, chaque grain avec sa phase et 1, 2 ou 3 battements par boucle ;
+2. **petites étoiles à 4 branches** (13 % des cases d'une grille de 13 par hauteur) qui flashent brièvement, couleur
+   prise dans l'image ;
+3. **reflets bokeh** : deux couches très douces qui dérivent sur un petit cercle en sens contraires et reviennent à
+   leur point de départ ;
+4. **balayage lumineux** diagonal léger (+10 %) entre 1,4 s et 5,4 s, hors champ au début et à la fin.
+
+Aucun texte, logo, produit ni élément ajouté ; le mouvement reste lent (1 à 3 battements en 8 s).
+
+**Boucle invisible, vérifiée** : écart moyen entre deux images consécutives 0,04 à 0,61 (moyenne 0,15 sur 255) ;
+écart à la jonction 239 → 0 : **0,05**, donc dans la plage normale : la reprise ne se voit pas. Toutes les fonctions
+du temps ont une période qui divise 240 images.
+
+**Pour refaire le rendu** : `cd fond-paillettes-anime && python3 scene_paillettes.py render 0 240` (≈ 8 s par image
+sur 2 cœurs, ≈ 32 min), puis
+`ffmpeg -framerate 30 -i rendus/f%03d.png -c:v libvpx-vp9 -crf 32 -b:v 0 -row-mt 1 -pix_fmt yuv420p -an fond-paillettes-boucle.webm`
+et `ffmpeg -framerate 30 -i rendus/f%03d.png -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -movflags +faststart fond-paillettes-boucle.mp4`.
+Les 240 images (`rendus/`) ne sont pas versionnées.
+
+- [ ] À valider par Wilco, puis à copier dans `img/` du dépôt cutebeauty-vitrine avec l'extrait `integration-hero.html`.
+
