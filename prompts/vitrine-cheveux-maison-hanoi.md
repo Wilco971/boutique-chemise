@@ -28,6 +28,17 @@ Il est pas charmant. Pour moi c'est pas encore à la hauteur de mes exigences. �
    Et si tu peux en faire quelque chose d'**exceptionnel**, fais-le : c'est un plus
    explicitement demandé.
 
+3. **Une vraie histoire d'entreprise (storytelling), quelque chose de carré** :
+   raconte l'histoire de la maison et de son atelier partenaire — **sans jamais nommer
+   le fournisseur** — en parlant de la fabrication des cheveux. Matière vérifiée à utiliser
+   (issue du catalogue fournisseur, ne rien inventer au-delà) : atelier à Hanoï (Vietnam)
+   qui fabrique depuis 2006, plus de 800 m² d'atelier, cheveux 100 % humains vietnamiens,
+   tissages et finitions faits main, tri et contrôle qualité pièce par pièce, trois grades
+   (Single Drawn A+, Double Drawn A++, Super Double Drawn A+++), 18 textures, 66 nuances,
+   longueurs de 6″ à 34″, préparation à la commande. Ton : maison sérieuse, savoir-faire,
+   circuit direct sans intermédiaire. C'est cette histoire qui justifie le positionnement
+   premium et le « direct atelier ».
+
 ## Ta mission
 
 Reprendre cette vitrine et la rendre **beaucoup plus vivante, animée et charmante**,
