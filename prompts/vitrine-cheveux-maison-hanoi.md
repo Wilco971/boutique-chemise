@@ -17,6 +17,17 @@ les 18 textures et les 66 nuances, une section atelier, un simulateur de paiemen
 « Le site il est bien mais il est dormant. Il est pas assez animé. Il donne pas envie.
 Il est pas charmant. Pour moi c'est pas encore à la hauteur de mes exigences. »
 
+## Deux exigences précises de Wilco (prioritaires)
+
+1. **La première page (le hero) est LE plus important** : pas trop de blabla.
+   Une image forte : **une femme avec de beaux cheveux longs**, le minimum de texte,
+   l'envie immédiate. Tout le reste de la page vient après.
+2. **Le pied de page doit être au top niveau** : le même pied de page que les autres
+   sites de Wilco (niveau Skyvant / Cute Beauty) — complet, structuré, premium
+   (marque, navigation, liens légaux, contact, éléments de confiance, copyright).
+   Et si tu peux en faire quelque chose d'**exceptionnel**, fais-le : c'est un plus
+   explicitement demandé.
+
 ## Ta mission
 
 Reprendre cette vitrine et la rendre **beaucoup plus vivante, animée et charmante**,
