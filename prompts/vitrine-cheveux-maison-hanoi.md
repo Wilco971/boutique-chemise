@@ -9,12 +9,17 @@
    partout dans la vitrine : titre, en-tête, textes, pied de page, métadonnées.
    Le Tonkin est l'ancien nom du nord du Vietnam, la région de Hanoï : c'est l'histoire
    du nom, à intégrer au storytelling.
-2. **Crée le logo de la marque — l'entreprise n'en a pas.** Un logo premium, au niveau
-   d'une grande maison de beauté : logotype « Maison Tonkin » en typographie serif
-   élégante, déclinaison monogramme « MT » en emblème, palette or / crème / brun profond
-   (celle de la vitrine). Livrables : le logo en SVG vectoriel + PNG (fond transparent et
-   fond plein), une version claire et une version sombre, le favicon, et son intégration
-   dans l'en-tête et le pied de page du site. Aucune référence au fournisseur dans le logo.
+2. **Crée le logo de la marque — l'entreprise n'en a pas. Exigence de Wilco : un logo
+   VRAIMENT fantastique, qui mette tout le monde d'accord**, au niveau des grandes
+   maisons de beauté. Logotype « Maison Tonkin » en typographie serif élégante,
+   déclinaison monogramme « MT » en emblème, palette or / crème / brun profond
+   (celle de la vitrine). **Le logo doit aussi exister en version 3D animée produite
+   sous Blender** (même exigence que le fond pailleté de Cute Beauty) : emblème MT
+   en métal doré, lumière qui glisse sur les lettres, boucle courte WebM + MP4 avec
+   poster de repli, utilisée dans le hero et/ou l'écran d'ouverture du site.
+   Livrables : logo SVG vectoriel + PNG (fond transparent et fond plein), version
+   claire et version sombre, favicon, animation Blender, intégration dans l'en-tête
+   et le pied de page. Aucune référence au fournisseur dans le logo.
 
 ## Le fichier à reprendre
 
