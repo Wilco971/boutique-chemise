@@ -744,7 +744,7 @@
                 <a class="btn btn-cream" href="#configurateur">Composer ma chevelure <span class="arr" aria-hidden="true">→</span></a>
                 <a class="btn btn-ghost light" href="#histoire">Notre histoire</a>
               </div>
-              <p class="hero-price">Dès <b>109 €</b> · ou <b>3× sans frais</b></p>
+              <p class="hero-price">Extensions sur mesure · Perruques prêtes à porter</p>
             </div>
           </div>
         </div>
@@ -754,7 +754,7 @@
       <!-- ================= BANDEAU ================= -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track" id="marqueeTrack">
-          <span>Tape-In <i>◆</i> Kératine <i>◆</i> Clip-In <i>◆</i> Tissage Weft <i>◆</i> Bundles <i>◆</i> Perruques <i>◆</i> <em>Nouveau : perruques prêtes à porter</em> <i>◆</i> <em>Paiement 3× / 4× sans frais</em> <i>◆</i> <em>Livraison offerte dès 200 €</em> <i>◆</i></span>
+          <span>Tape-In <i>◆</i> Kératine <i>◆</i> Clip-In <i>◆</i> Tissage Weft <i>◆</i> Bundles <i>◆</i> Perruques <i>◆</i> <em>Nouveau : perruques prêtes à porter</em> <i>◆</i> <em>Une sélection pensée pour vous</em> <i>◆</i> <em>Sur mesure &amp; prêt-à-porter</em> <i>◆</i></span>
         </div>
       </div>
 
@@ -1237,25 +1237,20 @@
         <div class="wrap">
           <div class="pay-grid">
             <div class="rv">
-              <p class="eyebrow">Paiement en plusieurs fois</p>
-              <h2 data-split>Votre chevelure maintenant, <em>réglée en douceur</em></h2>
-              <p class="lead" style="margin-top:16px">Une belle chevelure est un investissement. Toutes les commandes sont payables en 3 ou 4 fois sans frais, par carte bancaire, dès 100 € d'achat — la première échéance le jour de la commande, les suivantes à 30 jours d'intervalle.</p>
-              <div class="pay-cards">
-                <div class="pay-card"><b>3 ×</b><span>sans frais, dès 100 € — échéances à J, J+30 et J+60</span></div>
-                <div class="pay-card"><b>4 ×</b><span>sans frais, dès 200 € — échéances à J, J+30, J+60 et J+90</span></div>
+              <p class="eyebrow">Votre projet, à votre rythme</p>
+              <h2 data-split>La beauté du sur-mesure, <em>le choix en toute confiance</em></h2>
+              <p class="lead" style="margin-top:16px">Explorez nos méthodes d’extensions et notre collection de perruques prêtes à porter. Prenez le temps de comparer les longueurs, les textures et les finitions pour trouver la pièce qui vous correspond.</p>
+              <p style="color:var(--ink-faint); font-size:.88rem; margin-top:18px">Cette vitrine vous permet de découvrir les collections et de préparer votre sélection. La commande et le paiement en ligne seront activés dans une prochaine étape.</p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+                <a class="btn btn-dark" href="#configurateur">Composer ma chevelure <span class="arr" aria-hidden="true">→</span></a>
+                <a class="btn btn-cream" href="#pret-a-porter">Découvrir les perruques</a>
               </div>
-              <p style="color:var(--ink-faint); font-size:.88rem; margin-top:18px">Paiement fractionné proposé via nos partenaires de paiement au moment de la commande (Klarna, PayPal 4× ou carte en plusieurs fois selon éligibilité). Aucun frais, aucun intérêt : le total reste le total.</p>
             </div>
-            <div class="calc rv rv-d1">
-              <h3>Simulez vos échéances</h3>
-              <p>Déplacez le curseur jusqu'au montant de votre projet — par exemple 300 € pour une tête complète en 20 pouces.</p>
-              <div class="amount" id="calcAmount">300 €</div>
-              <input type="range" id="calcRange" min="100" max="900" step="10" value="300" aria-label="Montant de la commande" />
-              <div class="split2">
-                <div><span>3 fois sans frais</span><b id="calc3x">3 × 100,00 €</b></div>
-                <div><span>4 fois sans frais</span><b id="calc4x">4 × 75,00 €</b></div>
-              </div>
-              <p class="fine">Simulation indicative, sans engagement. L'éligibilité est confirmée par le partenaire de paiement lors de la commande.</p>
+            <div class="calc rv rv-d1" style="display:flex;flex-direction:column;justify-content:center">
+              <p class="eyebrow">Maison Tonkin</p>
+              <h3 style="font-size:clamp(1.7rem,3vw,2.4rem)">Une sélection qui vous ressemble.</h3>
+              <p>Choisissez vos modèles favoris, ajustez les options disponibles et retrouvez votre récapitulatif dans la section « Ma sélection ».</p>
+              <p class="fine" style="margin-top:18px">Les tarifs affichés sont indicatifs et seront confirmés avant l’ouverture des commandes.</p>
             </div>
           </div>
         </div>
@@ -1432,7 +1427,7 @@
 
         <div class="ft-bottom">
           <div class="meta">
-            <span>© 2026 Maison Tonkin — vitrine de démonstration, ouverture des commandes prochainement.</span>
+            <span>© 2026 Maison Tonkin — site vitrine. Commandes en ligne prochainement.</span>
             <span>Prix TTC en euros</span>
             <span>Visuels d'illustration non contractuels</span>
           </div>
@@ -2102,16 +2097,6 @@
         table.addEventListener("mouseover", function(e){ var c=e.target.closest("td,th"); if (c && c.parentNode.parentNode.tagName!=="CAPTION") paint(c.cellIndex); });
         table.addEventListener("mouseleave", function(){ paint(-1); });
       })();
-
-      /* ---------- Simulateur paiement ---------- */
-      var range=$("calcRange");
-      function calc(){
-        var v=parseInt(range.value,10);
-        $("calcAmount").textContent=fmt0(v);
-        $("calc3x").textContent="3 × "+fmt(v/3);
-        $("calc4x").textContent="4 × "+fmt(v/4);
-      }
-      range.addEventListener("input", calc); calc();
 
       /* ---------- FAQ fluide ---------- */
       d.querySelectorAll(".faq details").forEach(function(det){
