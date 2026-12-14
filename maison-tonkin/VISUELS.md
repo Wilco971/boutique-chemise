@@ -1,4 +1,4 @@
-# Maison Hanoï — visuels
+# Maison Tonkin — visuels
 
 Tous les visuels de la vitrine sont des **créations originales générées avec Higgsfield** (14/12/2026).
 Aucune photo ne vient d'un catalogue fournisseur, d'un site marchand ou d'une banque d'images :
@@ -6,7 +6,7 @@ une recherche d'image inversée ne peut donc mener à aucun fournisseur. Les anc
 intégrées à `index.html` (dont la photo d'atelier au logo flouté) ont été retirées.
 
 Pour l'instant, la page charge les images directement depuis le serveur d'images Higgsfield.
-Étape suivante prévue : les rapatrier dans `maison-hanoi/img/` en WebP optimisé (plus léger,
+Étape suivante prévue : les rapatrier dans `maison-tonkin/img/` en WebP optimisé (plus léger,
 indépendant de Higgsfield), puis remplacer les adresses dans `index.html`.
 
 | Usage dans la page | Fichier Higgsfield |
