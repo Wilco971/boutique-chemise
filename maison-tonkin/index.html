@@ -716,7 +716,7 @@
       <a href="#configurateur"><span>Composer</span></a>
       <a href="#pret-a-porter"><span>Prêt-à-porter</span></a>
       <a href="#tarifs"><span>Tarifs</span></a>
-      <a href="#paiement"><span>Paiement 3× / 4×</span></a>
+      <a href="#paiement"><span>Préparer ma sélection</span></a>
       <a href="#faq"><span>Questions</span></a>
       <p>100 % cheveux humains · Hanoï, Vietnam</p>
     </nav>
@@ -927,7 +927,7 @@
           <div class="sec-head rv">
             <p class="eyebrow">La fiche produit</p>
             <h2 data-split>Composez votre chevelure, <em>au centimètre près</em></h2>
-            <p>Choisissez la méthode, la longueur, la nuance et le grade : le prix se calcule en direct, paiement fractionné inclus. Toutes les pièces sont fabriquées à la commande — comptez la préparation dans le délai de livraison.</p>
+            <p>Choisissez la méthode, la longueur, la nuance et le grade : le configurateur calcule une estimation de votre projet. Les tarifs et les modalités de préparation seront confirmés avant l’ouverture des commandes.</p>
           </div>
 
           <div class="config rv" id="configBox">
@@ -1180,7 +1180,7 @@
                 <ul class="pap-specs"><li>Cheveux humains</li><li>Lace front 13x4</li><li>Lace transparente</li><li>Densité 180 %</li></ul>
                 <div class="pap-opt"><span class="lbl">Longueur <output></output></span><div class="seg pap-len" role="group" aria-label="Longueur du bob lisse"></div></div>
                 <div class="pap-price"><span class="from">Dès</span><b>79 €</b><small>Tarif selon la longueur, confirmé à l'ouverture des commandes.</small></div>
-                <p class="pap-pay">Paiement en 3× sans frais dès 100 € de panier</p>
+                <p class="pap-pay">Sélectionnez votre modèle et vos options pour préparer votre projet.</p>
                 <button class="btn btn-dark pap-add" type="button">Ajouter à ma sélection</button>
                 <a class="pap-see" href="#selectionBox" hidden>Voir ma sélection →</a>
               </div>
@@ -1222,7 +1222,7 @@
                 <ul class="pap-specs"><li>Cheveux humains</li><li>Lace front 13x4</li><li>Lace transparente</li><li>Densité 180 %</li></ul>
                 <div class="pap-opt"><span class="lbl">Texture <output></output></span><div class="seg pap-var" role="group" aria-label="Texture de la perruque longue"></div></div>
                 <div class="pap-price"><span class="from">Dès</span><b>189 €</b><small>Tarif selon la texture, confirmé à l'ouverture des commandes.</small></div>
-                <p class="pap-pay">ou 3 × 63,00 € sans frais</p>
+                <p class="pap-pay">Prix indicatif de pré-lancement</p>
                 <button class="btn btn-dark pap-add" type="button">Ajouter à ma sélection</button>
                 <a class="pap-see" href="#selectionBox" hidden>Voir ma sélection →</a>
               </div>
@@ -1417,9 +1417,8 @@
             </ul>
           </div>
           <div class="ft-pay-col">
-            <h3>Paiement sécurisé</h3>
-            <div class="ft-pay"><span>CB</span><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Klarna</span></div>
-            <p class="note">3× ou 4× sans frais, sous réserve d'éligibilité. Moyens de paiement activés à l'ouverture des commandes.</p>
+            <h3>La boutique en ligne</h3>
+            <p class="note">Les commandes et le paiement en ligne seront disponibles lors de la prochaine ouverture de la boutique.</p>
           </div>
         </div>
 
@@ -1959,8 +1958,7 @@
         });
         var from=selection.some(function(it){ return it.from; });
         $("selectionTotal").textContent=(from?"à partir de ":"")+fmt0(total);
-        $("selectionFois").textContent = total>=200 ? "— ou 3 × "+fmt(total/3)+" / 4 × "+fmt(total/4)+" sans frais"
-          : total>=100 ? "— ou 3 × "+fmt(total/3)+" sans frais" : "— paiement en 3× sans frais dès 100 €";
+        $("selectionFois").textContent = "Estimation indicative — tarifs à confirmer avant commande.";
       }
       $("btnAdd").addEventListener("click", function(){
         var m=METHODS[state.method], up=unitPrice(), btn=this;
@@ -1978,7 +1976,7 @@
         var total=0;
         var lines=["MAISON TONKIN — Ma sélection",""], from=false, atelier=false, pap=false;
         selection.forEach(function(it){ lines.push("• "+it.title); lines.push("  "+it.detail+" — "+(it.from?"dès ":"")+fmt0(it.total)); total+=it.total; if (it.from) from=true; if (it.kind==="pap") pap=true; else atelier=true; });
-        lines.push("","Total : "+(from?"à partir de ":"")+fmt0(total)+(total>=100?" (ou 3 × "+fmt(total/3)+" sans frais)":""));
+        lines.push("","Total estimatif : "+(from?"à partir de ":"")+fmt0(total));
         if (atelier) lines.push("Ligne sur mesure : expédition directe depuis l'atelier de Hanoï, délai indicatif 7 à 12 jours ouvrés.");
         if (pap) lines.push("Perruques prêtes à porter : prix de départ, tarif exact et délai de livraison confirmés à l'ouverture des commandes.");
         var txt=lines.join("\n");
