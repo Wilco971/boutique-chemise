@@ -20,6 +20,20 @@ Chaque SVG existe aussi en PNG haute définition : `-transparent.png` (fond tran
 Favicon : `favicon.svg`, `favicon.ico` (16, 32, 48 px), `favicon-32.png`, `favicon-180.png`
 (icône iPhone), `favicon-192.png` et `favicon-512.png` (Android, réseaux).
 
+## Version 3D animée (Blender)
+
+Dossier `3d/` : l'emblème MT en métal doré (M champagne, T or), avec ses anneaux et sa mèche.
+Il oscille doucement pendant qu'une bande de lumière glisse sur les lettres.
+
+- `embleme-mt-or.webm` et `embleme-mt-or.mp4` : boucle de 4 s, 640×640, sur le fond `#171310`
+- `embleme-mt-or-poster.webp` : image de repli (première image de la boucle)
+- `embleme-mt-or-3d-transparent.png` : l'emblème 3D en pleine lumière, fond transparent
+- `embleme-mt-or.blend` : la scène Blender (police intégrée), à ouvrir dans Blender 4.2 ou plus
+
+Dans la vitrine, l'emblème 3D apparaît sur l'écran d'ouverture et comme sceau posé sur la
+mèche du pied de page. Pour refaire le rendu : `sources/generer-embleme-3d.py` (Cycles), puis
+`sources/assembler-video.sh` pour les vidéos.
+
 ## Palette
 
 | Couleur | Code | Rôle |
