@@ -1,4 +1,20 @@
-# Prompt pour Claude — Maison Hanoï : rendre la vitrine VIVANTE
+# Prompt pour Claude — Maison Tonkin : rendre la vitrine VIVANTE
+
+## ⚠️ CORRECTION PRIORITAIRE (14 décembre 2026, décision de Wilco)
+
+1. **Le nom de la marque change : « Maison Hanoï » est abandonné, la marque s'appelle
+   désormais « Maison Tonkin ».** (Le .com de Maison Hanoï était déjà pris ; « Maison
+   Tonkin » a été vérifié libre : domaines maisontonkin.fr et maisontonkin.com disponibles,
+   aucune marque déposée à l'INPI.) Remplace « Maison Hanoï » par « Maison Tonkin »
+   partout dans la vitrine : titre, en-tête, textes, pied de page, métadonnées.
+   Le Tonkin est l'ancien nom du nord du Vietnam, la région de Hanoï : c'est l'histoire
+   du nom, à intégrer au storytelling.
+2. **Crée le logo de la marque — l'entreprise n'en a pas.** Un logo premium, au niveau
+   d'une grande maison de beauté : logotype « Maison Tonkin » en typographie serif
+   élégante, déclinaison monogramme « MT » en emblème, palette or / crème / brun profond
+   (celle de la vitrine). Livrables : le logo en SVG vectoriel + PNG (fond transparent et
+   fond plein), une version claire et une version sombre, le favicon, et son intégration
+   dans l'en-tête et le pied de page du site. Aucune référence au fournisseur dans le logo.
 
 ## Le fichier à reprendre
 
@@ -6,7 +22,7 @@ La vitrine actuelle est dans ce dépôt, ici :
 
 - **`maison-hanoi/index.html`** — page unique autonome (HTML/CSS/JS, assets intégrés).
 
-C'est une boutique démo de cheveux vietnamiens premium, en français, nom de travail « Maison Hanoï ».
+C'est une boutique démo de cheveux vietnamiens premium, en français, marque « Maison Tonkin ».
 Elle contient déjà : les 5 méthodes (Tape-In, Kératine, Clip-In, Weft & Bundles, Perruques),
 un configurateur fonctionnel (méthode, longueur, nuance, grade A+/A++/A+++, texture, quantité)
 avec calcul de prix en direct et échéancier 3×/4× sans frais, la grille tarifaire complète,
@@ -69,8 +85,9 @@ beauté qu'il fait réaliser pour un client) — c'est ce standard d'animation q
    (le 34″ n'existe que pour le Weft), grades et leurs pourcentages, 18 textures, 66 nuances.
 4. Les **prix restent ceux de la grille actuelle**, étiquetés « tarifs de pré-lancement /
    grille provisoire » tant que la grille définitive n'est pas fournie.
-5. Le français partout, le paiement en 3×/4× sans frais mis en avant, aucun nom de marque
-   définitif autre que « Maison Hanoï » (nom de travail).
+5. Le français partout, le paiement en 3×/4× sans frais mis en avant. La marque est
+   « Maison Tonkin » (nom définitif validé par Wilco, vérifié disponible) — plus aucune
+   mention de « Maison Hanoï » nulle part.
 
 ## Livraison
 
