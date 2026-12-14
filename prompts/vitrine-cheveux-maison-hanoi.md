@@ -42,7 +42,10 @@ Il est pas charmant. Pour moi c'est pas encore à la hauteur de mes exigences. �
 ## Ta mission
 
 Reprendre cette vitrine et la rendre **beaucoup plus vivante, animée et charmante**,
-au niveau d'un site beauté haut de gamme qui donne envie d'acheter :
+au niveau d'un site beauté haut de gamme qui donne envie d'acheter.
+**Niveau d'animation de référence exigé par Wilco : celui de Cute Beauty** (le site
+beauté qu'il fait réaliser pour un client) — c'est ce standard d'animation qui doit
+être atteint, pas un niveau en dessous :
 
 - Hero vivant : visuel en mouvement (vidéo ou animation générée — par exemple un fond ou
   un élément 3D/animé produit sous Blender, rendu en WebM/MP4 en boucle, avec poster de repli),
