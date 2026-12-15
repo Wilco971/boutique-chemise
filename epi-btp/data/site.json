@@ -1,0 +1,34 @@
+{
+  "_aide": "Réglages du site. Après une modification, relancer : python3 outils/generer.py. Les valeurs « [À COMPLÉTER] » s'affichent en jaune sur le site tant qu'elles ne sont pas remplies.",
+  "nom_boutique": "EPI BTP",
+  "_aide_nom_boutique": "Nom provisoire de la boutique (logo, titres, pied de page). À remplacer par le vrai nom.",
+  "marque_produits": "SAFETYBOY",
+  "url_site": "https://wilco971.github.io/boutique-chemise/epi-btp/",
+  "_aide_url_site": "Adresse publique du site, terminée par /. Sert aux balises canonical, au partage et au sitemap. À changer avec le futur nom de domaine.",
+  "accroche": "",
+  "_aide_accroche": "Texte sous le grand titre de l'accueil. Vide = texte par défaut.",
+  "image_partage": "assets/img/partage.jpg",
+  "masquer_a_completer": false,
+  "_aide_masquer_a_completer": "true = les lignes « À compléter » des fiches produit ne s'affichent plus (à activer pour la mise en ligne).",
+  "contact": {
+    "email": "[À COMPLÉTER]",
+    "telephone": "[À COMPLÉTER]",
+    "adresse": "[À COMPLÉTER]",
+    "horaires": "[À COMPLÉTER]"
+  },
+  "societe": {
+    "raison_sociale": "[À COMPLÉTER]",
+    "forme_juridique": "[À COMPLÉTER]",
+    "capital": "[À COMPLÉTER]",
+    "siege": "[À COMPLÉTER]",
+    "siret": "[À COMPLÉTER]",
+    "rcs": "[À COMPLÉTER]",
+    "tva": "[À COMPLÉTER]",
+    "directeur_publication": "[À COMPLÉTER]",
+    "hebergeur": "[À COMPLÉTER]"
+  },
+  "formulaire_devis": {
+    "endpoint": "",
+    "_aide": "Vide = la demande est préparée en e-mail vers contact.email. Pour recevoir les demandes sans messagerie, coller ici l'adresse d'un service de formulaires (ex. Formspree : https://formspree.io/f/xxxxxx)."
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wilco971.github.io/boutique-chemise/epi-btp/sitemap.xml
