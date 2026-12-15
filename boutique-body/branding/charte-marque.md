@@ -1,0 +1,47 @@
+# Charte provisoire · collection de lancement
+
+Cette direction peut être utilisée pour les essais privés. Le choix du nom, la recherche d’antériorité approfondie et l’approbation du dessin précèdent toute impression et diffusion.
+
+## Positionnement
+
+**“Seamless bodysuits in XL–4XL, chosen by your measurements and the way you dress.”**
+
+La promesse est d’aider à choisir une première couche adaptée à la tenue. On la rend vérifiable dès la fiche avec trois mesures, deux coupes et la possibilité de demander un échange gratuit de taille ou un remboursement sous 60 jours.
+
+## Voix américaine
+
+S’adresser directement à la cliente. Une phrase par geste, des détails précis sur le tombé du vêtement. Laisser la cliente décrire elle-même son ressenti.
+
+| Situation | Formulation conseillée | Formulation à éviter |
+|---|---|---|
+| Taille | “Tap 2XL to see all three measurements.” | “Just size down for extra control.” |
+| Robe | “Check where the back of your dress dips.” | “Hide your problem areas.” |
+| Confort | “Try sitting and reaching in your usual size.” | “Guaranteed comfort for every body.” |
+| Retours | “Need another size? Your first step is to reply to your order email.” | “Zero risk, no questions asked.” |
+| Teinte | “Compare Espresso and Cappuccino in daylight.” | “Universal nude.” |
+
+## Identité visuelle
+
+Le signe s’inspire du trajet d’un ruban de mesure formant deux boucles. L’icône fonctionne seule dans un carré. En en-tête, garder le nom seul, centré. Les logos horizontaux conviennent aux courriels et aux cartes du colis. Préserver un espace libre au moins égal à la hauteur du petit ovale. Tester au format réel après choix du nom.
+
+| Usage | Valeur |
+|---|---|
+| Encre, texte et bouton principal | `#311F19` |
+| Cacao, aplats | `#48291F` |
+| Ivoire, fond et texte inversé | `#FFFDF9` |
+| Sable, mesures et encarts | `#F5EEE7` |
+| Argile, économie et accents | `#83452F` |
+| Black / Espresso / Cappuccino, nuancier d’intention | `#211E1D` / `#59352B` / `#BD8869` |
+
+Baskervville 400, romain et italique, pour le nom et les titres. DM Sans 400 à 650 pour les textes, mesures et commandes. Polices latines locales, licences OFL dans `public/assets/`. Texte courant à 16 px. Vérifier le contraste sur chaque recadrage et conserver le nom écrit des couleurs.
+
+- [Fond clair](logo-light.svg) · [fond sombre](logo-dark.svg) · [avatar SVG 1080](social.svg) · [favicon](../public/assets/mark.svg).
+- Modifier `brand` dans `src/catalog.mjs`, puis exécuter `node build.mjs`. Contrôler la largeur du nom aux formats téléphone et avatar. Les SVG de logo contiennent la police. Pour l’impression, faire valider un export vectorisé et les couleurs sur le support réel.
+
+## Cahier photo pour remplacer les illustrations
+
+1. Obtenir les accords des participantes adultes pour les supports, territoires et durées convenus. Photographier les deux coupes sur plusieurs morphologies XL à 4XL et plusieurs carnations. Pour les photos produit, lumière naturelle diffuse et balance des blancs fixe. Photographier un repère de couleur pour reproduire les teintes des échantillons.
+2. Prévoir un horizontal 2:1, espace à gauche pour le texte, et un vertical 9:16, visages en haut. Portraits produit 4:5 de face, profil, dos, en mouvement et assise. Montrer la bretelle, le tricot et l’ouverture réelle. Une robe satinée et une tenue de jour par coupe.
+3. Relever avec accord la taille portée, la stature et les trois tours. Gabarit de légende en anglais **“Model wears size {{size}} · {{height}} · Bust / waist / hip {{measurements}} in.”** N’écrire « Model wears size 2XL » que pour une photo documentée en 2XL.
+4. Filmer la même tenue avec et sans le body, cadrage, distance, lumière et posture constants. Aucun remodelage, faux avis, compteur, effet médical ou changement de poids. Conserver les originaux et autorisations hors du répertoire servi.
+5. Les créations IA visibles dans la maquette servent à tester les compositions. Les remplacer avant tout usage marchand. La référence du dos haut nécessite aussi une autorisation de diffusion. Vérifier les fichiers, textes alternatifs et métadonnées après export.

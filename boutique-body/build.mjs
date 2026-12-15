@@ -1,3 +1,4 @@
+import {makeBrand} from './src/brand.mjs';
 import {writeFileSync} from 'node:fs';
 import {products} from './src/catalog.mjs';
 import {keys,page} from './src/layout.mjs';
@@ -18,3 +19,5 @@ for (const [slug,info] of Object.entries(pages)) {
   writeFileSync(new URL('./public/'+slug+'.html',import.meta.url),html);
 }
 console.log('Built '+Object.keys(pages).length+' static pages.');
+
+makeBrand();

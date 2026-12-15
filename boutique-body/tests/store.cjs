@@ -1,0 +1,116 @@
+// Run from boutique-body with Playwright available on NODE_PATH.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const base=process.env.STORE_URL || 'http://127.0.0.1:3000/';
+const pages=fs.readdirSync('public').filter(path=>path.endsWith('.html'));
+const errors=[];
+async function run(browser){
+  const {sizes,prices,usd,products}=await import('../src/catalog.mjs');
+  const p=await browser.newPage({reducedMotion:'reduce'});
+  p.setDefaultTimeout(4500);
+  p.on('pageerror',err=>errors.push(err.message));
+  p.on('response',res=>{if(res.status()>=400)errors.push(res.url());});
+  for(const w of [320,390,820,1440]){
+    await p.setViewportSize({width:w,height:844});
+    for(const file of pages){
+      await p.goto(base+file);
+      const issues=await p.evaluate(async()=>{
+        await document.fonts.ready;
+        const issues=[];
+        if(document.body.scrollWidth>innerWidth)issues.push('horizontal overflow');
+        if(document.querySelectorAll('h1').length!==1)issues.push('heading');
+        for(const el of document.querySelectorAll('button,a.btn,summary')){
+          const r=el.getBoundingClientRect();
+          if(r.width && r.height<44)issues.push('target '+el.outerHTML.slice(0,55));
+        }
+        for(const el of document.images){
+          if(!el.width||!el.hasAttribute('height')||!el.hasAttribute('alt'))issues.push('image');
+        }
+        for(const a of document.links){
+          if(a.pathname===location.pathname && a.hash && !document.getElementById(a.hash.slice(1)))issues.push(a.href);
+        }
+        return issues;
+      });
+      assert.deepEqual(issues,[],w+' '+file+' '+issues.join());
+      if(w===390){
+        for(const address of await p.locator('a').evaluateAll(as=>as.map(a=>a.href))){
+          const u=new URL(address);
+          if(u.protocol==='mailto:')continue;
+          assert.equal(u.origin,new URL(base).origin);
+          const target='public/'+u.pathname.split('/').pop();
+          assert(fs.existsSync(target),address);
+          if(u.hash)assert(fs.readFileSync(target,'utf8').includes('id="'+u.hash.slice(1)+'"'),address);
+        }
+      }
+    }
+    console.log(w+'px · '+pages.length+' pages passed');
+  }
+  await p.setViewportSize({width:390,height:844});
+  await p.goto(base);
+  await p.click('.menu');
+  await p.click('#navigation a[href="size-guide.html"]');
+  await p.fill('[name=waist]','38');
+  await p.fill('[name=hip]','49');
+  await p.click('#finder .btn');
+  await p.click('#apply');
+  assert.equal(await p.getAttribute('[data-size="2XL"]','aria-pressed'),'true');
+  for(const k of Object.keys(products)){
+    await p.goto(base+k+'.html');
+    const schema=JSON.parse(await p.locator('[type="application/ld+json"]').textContent());
+    assert.equal(schema.offers[1].price,usd(prices.pair).slice(1));
+    await p.click('.add');
+    assert.match(await p.textContent('#error'),/size/);
+    await p.click('.save');
+    await p.click('.heart');
+    assert.match(await p.textContent('#wishlist'),new RegExp(products[k].name));
+    await p.click('#wishlist .under');
+    await p.keyboard.press('Escape');
+    for(const unit of ['in','cm','in']){
+      await p.click('.live [data-unit="'+unit+'"]');
+      for(const [s,v] of Object.entries(sizes)){
+        const expected=['bust','waist','hip'].map(d=>v[d].map(x=>unit==='cm'?+(x*2.54).toFixed(1):x).join('–'));
+        assert.deepEqual((await p.locator('[data-row="'+s+'"] td').allTextContents()).slice(0,3),expected);
+        if(v.guideOnly)continue;
+        await p.click('[data-size="'+s+'"]');
+        assert.deepEqual((await p.locator('#ranges b').allTextContents()).slice(0,3),expected.map(x=>x+' '+unit));
+      }
+    }
+    await p.click('#size-guide [data-unit="cm"]');
+    assert.match(await p.textContent('#ranges'),/cm/);
+    await p.fill('[name=waist]','95.3');
+    await p.fill('[name=hip]','120.7');
+    await p.click('#finder .btn');
+    assert.match(await p.textContent('#advice'),/2XL/);
+    await p.click('#apply');
+    await p.click('[data-slide="2"]');
+    await p.click('[data-step="-1"]');
+    assert.equal(await p.getAttribute('[data-slide="1"]','aria-pressed'),'true');
+    await p.selectOption('#filter','3XL');
+    assert.match(await p.textContent('#feedback'),/3XL/);
+    await p.click('[name=pack][value="2"]');
+    await p.click('[data-shade="Cappuccino"]');
+    await p.click('#other [data-shade="Espresso"]');
+    await p.click('.add');
+    const order=await p.textContent('#items');
+    assert(order.includes(usd(prices.pair)) && order.includes('Cappuccino + Espresso · 2XL') && order.includes('qualifies'));
+    await p.click('[data-op=plus]');
+    assert((await p.textContent('#items')).includes(usd(prices.pair*2)));
+    await p.reload();
+    await p.click('.bag');
+    assert.equal(await p.textContent('#count'),'4');
+    await p.click('[data-op=minus]');
+    await p.click('[data-op=remove]');
+    await p.keyboard.press('Escape');
+    await p.goto(base+k+'.html?shade=Espresso&size=XL');
+    await p.click('.add');
+    assert((await p.textContent('#items')).includes(usd(prices.freeShipping-prices.single)+' away'));
+    await p.click('[data-op=remove]');
+    console.log(k+' · gallery, favorites, fit, reviews, single and bundle passed');
+  }
+  assert.deepEqual(errors,[]);
+}
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
+  try{await run(browser);}finally{await browser.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});
