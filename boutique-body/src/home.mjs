@@ -13,7 +13,7 @@ ${link('shipping.html',icon('truck')+`<span>Free U.S. shipping ${usd(prices.free
 ${link('shipping.html#returns',icon('guarantee')+'<span>60-Day Fit Guarantee</span>')}
 </div>`;
 export const home = `<section class="hero">
-  ${photo('campaign','AI campaign illustration of two women in espresso and black bodysuits',true,'(max-width:760px) 170vw, 100vw')}
+  <picture><source media="(max-width:799px)" srcset="assets/mobile.webp" width="941" height="1672">${photo('campaign','AI campaign illustration of two women in espresso and black bodysuits',true,'100vw')}</picture>
   <div class="hero-copy"><p class="eyebrow">Seamless shapewear &nbsp; / &nbsp; XL–4XL</p>
   <h1>Made for<br><em>your curves.</em></h1>
   <p>Smooth support. Three shades. Two ways to wear it.</p>

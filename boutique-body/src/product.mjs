@@ -4,7 +4,7 @@ import {saveButton} from './home.mjs';
 import {icon} from './icons.mjs';
 const orderSizes=Object.keys(sizes).filter(s=>!sizes[s].guideOnly);
 const dims=['bust','waist','hip'];
-const units=`<div role="group" aria-label="Measurement units" class="units"><button type="button" data-unit="in" aria-pressed="true" aria-label="Inches">in</button><button type="button" data-unit="cm" aria-pressed="false" aria-label="Centimeters">cm</button></div>`;
+const units=`<div role="group" aria-label="Measurement units" class="units"><button type="button" data-unit="in" aria-pressed="true" aria-label="in (inches)">in</button><button type="button" data-unit="cm" aria-pressed="false" aria-label="cm (centimeters)">cm</button></div>`;
 const useDress=Object.values(sizes).some(s=>s.dress);
 const interval=(pair,cm=false)=>pair.map(x=>cm?Number((x*2.54).toFixed(1)):x).join('–');
 const tableRows=Object.entries(sizes).map(([k,s])=>`<tr data-row="${k}"><th scope="row">${k}${s.guideOnly?'*':''}</th>${dims.map(d=>`<td data-in="${interval(s[d])}" data-cm="${interval(s[d],true)}">${interval(s[d])}</td>`).join('')}${useDress?`<td>${s.dress||'—'}</td>`:''}</tr>`).join('');
