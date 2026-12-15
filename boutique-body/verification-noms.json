@@ -1,0 +1,1027 @@
+{
+  "checked_utc": "2026-12-15",
+  "source": "https://tmsearch.uspto.gov/prod-stage-v1-0-0/tmsearch",
+  "method": "nom-boutique-verifications.md",
+  "results": {
+    "CurveSonnet": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/curvesonnet.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/curvesonnet.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "more": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 0,
+        "sample": []
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "DrapeVow": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/drapevow.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/drapevow.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "more": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "50164981",
+            "wordmark": "DRIPVOW",
+            "alive": true,
+            "classes": [
+              "IC 003"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "ArcDrape": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/arcdrape.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/arcdrape.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "more": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 6,
+        "sample": [
+          {
+            "sn": "87718328",
+            "wordmark": "ARCTRADE",
+            "alive": true,
+            "classes": [
+              "IC 009",
+              "IC 042"
+            ]
+          },
+          {
+            "sn": "99431881",
+            "wordmark": "ARCDROP",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "99689212",
+            "wordmark": "ARCDRIVE",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "99912422",
+            "wordmark": "AUREDRAPE",
+            "alive": true,
+            "classes": [
+              "IC 024"
+            ]
+          },
+          {
+            "sn": "87563052",
+            "wordmark": "MOLECULIGHT DARKDRAPE",
+            "alive": true,
+            "classes": [
+              "IC 010"
+            ]
+          },
+          {
+            "sn": "79334762",
+            "wordmark": "RADDRAPE",
+            "alive": true,
+            "classes": [
+              "IC 010",
+              "IC 024"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "CurveCadence": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/curvecadence.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/curvecadence.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "99418332",
+            "wordmark": "CURVE AND CADENCE",
+            "alive": true,
+            "classes": [
+              "IC 035"
+            ]
+          }
+        ]
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "more": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "99418332",
+            "wordmark": "CURVE AND CADENCE",
+            "alive": true,
+            "classes": [
+              "IC 035"
+            ]
+          }
+        ]
+      },
+      "broad": {
+        "total": 2,
+        "sample": [
+          {
+            "sn": "99418332",
+            "wordmark": "CURVE AND CADENCE",
+            "alive": true,
+            "classes": [
+              "IC 035"
+            ]
+          },
+          {
+            "sn": "50261193",
+            "wordmark": "COURSECADENCE",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "SwoonForm": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/swoonform.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/swoonform.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "more": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "85898785",
+            "wordmark": "WOODFORM CONCRETE",
+            "alive": true,
+            "classes": [
+              "IC 040",
+              "IC 019",
+              "IC 021",
+              "IC 011",
+              "IC 020"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "DrapeKind": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/drapekind.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/drapekind.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "50192919",
+            "wordmark": "RAREKIND",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "more": {
+        "total": 2,
+        "sample": [
+          {
+            "sn": "50192919",
+            "wordmark": "RAREKIND",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "86606661",
+            "wordmark": "DIAPERKIND",
+            "alive": true,
+            "classes": [
+              "IC 035",
+              "IC 037"
+            ]
+          }
+        ]
+      },
+      "broad": {
+        "total": 3,
+        "sample": [
+          {
+            "sn": "99247296",
+            "wordmark": "DRAPEINX EC",
+            "alive": true,
+            "classes": [
+              "IC 010"
+            ]
+          },
+          {
+            "sn": "86606661",
+            "wordmark": "DIAPERKIND",
+            "alive": true,
+            "classes": [
+              "IC 035",
+              "IC 037"
+            ]
+          },
+          {
+            "sn": "50192919",
+            "wordmark": "RAREKIND",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "HushDrape": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/hushdrape.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/hushdrape.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "86978459",
+            "wordmark": "HUSHFRAME",
+            "alive": true,
+            "classes": [
+              "IC 019"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "LiltCurve": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/liltcurve.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/liltcurve.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 2,
+        "sample": [
+          {
+            "sn": "50263929",
+            "wordmark": "LILYCURVE",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "97014977",
+            "wordmark": "CURVELIFT",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "broad": {
+        "total": 5,
+        "sample": [
+          {
+            "sn": "90091020",
+            "wordmark": "LITCURVE",
+            "alive": true,
+            "classes": [
+              "IC 021"
+            ]
+          },
+          {
+            "sn": "50263929",
+            "wordmark": "LILYCURVE",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99524111",
+            "wordmark": "LINCURVE",
+            "alive": true,
+            "classes": [
+              "IC 010"
+            ]
+          },
+          {
+            "sn": "98259680",
+            "wordmark": "LIGHTCURVE",
+            "alive": true,
+            "classes": [
+              "IC 037",
+              "IC 042",
+              "IC 038",
+              "IC 035"
+            ]
+          },
+          {
+            "sn": "98259682",
+            "wordmark": "LIGHTCURVE",
+            "alive": true,
+            "classes": [
+              "IC 038",
+              "IC 042",
+              "IC 035",
+              "IC 037"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "ShapeLilt": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/shapelilt.com",
+          "status": 404
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/shapelilt.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 17,
+        "sample": [
+          {
+            "sn": "98885777",
+            "wordmark": "SHAPELILY",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "50028505",
+            "wordmark": "SHAPELIVT",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "88827325",
+            "wordmark": "SHAPEIST",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "98295510",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "97848348",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99513013",
+            "wordmark": "SHAPELLE FORME",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "97848354",
+            "wordmark": "S SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "50241540",
+            "wordmark": "SHAPELLX EASE",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "50268457",
+            "wordmark": "SHAPELLX EASE",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "77225307",
+            "wordmark": "SHAPEFIT",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "50241535",
+            "wordmark": "EASE BY SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "50174336",
+            "wordmark": "SHAPELLX DAWN2DUSK",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "85658857",
+            "wordmark": "SLIMMER AND SHAPELIER IN SECONDS",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "88882772",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99214799",
+            "wordmark": "SHAPLITE",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "85690039",
+            "wordmark": "LOOK SLIMMER AND SHAPELIER IN SECONDS!",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "90893637",
+            "wordmark": "S SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "broad": {
+        "total": 38,
+        "sample": [
+          {
+            "sn": "88827325",
+            "wordmark": "SHAPEIST",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "98295499",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 003"
+            ]
+          },
+          {
+            "sn": "98295501",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "98295503",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 014"
+            ]
+          },
+          {
+            "sn": "98295510",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "97848348",
+            "wordmark": "SHAPELLX",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "DrapeMuse": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/drapemuse.com",
+          "status": 200,
+          "ldhName": "DRAPEMUSE.COM"
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/drapemuse.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 0,
+        "sample": []
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 2,
+        "sample": [
+          {
+            "sn": "98395311",
+            "wordmark": "FRAMEMUSE",
+            "alive": true,
+            "classes": [
+              "IC 020",
+              "IC 016"
+            ]
+          },
+          {
+            "sn": "99717017",
+            "wordmark": "GRACEMUSE",
+            "alive": true,
+            "classes": [
+              "IC 014"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "SoftSway": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/softsway.com",
+          "status": 200,
+          "ldhName": "SOFTSWAY.COM"
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/softsway.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 2,
+        "sample": [
+          {
+            "sn": "50021472",
+            "wordmark": "S SOFT SWAY STUDIO",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "98346138",
+            "wordmark": "SOFTSWAY",
+            "alive": false,
+            "classes": [
+              "IC 011"
+            ]
+          }
+        ]
+      },
+      "near": {
+        "total": 9,
+        "sample": [
+          {
+            "sn": "50021472",
+            "wordmark": "S SOFT SWAY STUDIO",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "73402684",
+            "wordmark": "STASOF",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "86113808",
+            "wordmark": "GO HARD, STAY SOFT",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "98455112",
+            "wordmark": "SOFTSEAM",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99534598",
+            "wordmark": "SOUTHWAY",
+            "alive": true,
+            "classes": [
+              "IC 025",
+              "IC 009",
+              "IC 021",
+              "IC 018"
+            ]
+          },
+          {
+            "sn": "77099369",
+            "wordmark": "SOFTWEAR BY SWANN",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "97931380",
+            "wordmark": "SOFTSWIM",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "87952811",
+            "wordmark": "SOFTSTAR",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99045241",
+            "wordmark": "SOFTSEAL",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          }
+        ]
+      },
+      "broad": {
+        "total": 67,
+        "sample": [
+          {
+            "sn": "75021465",
+            "wordmark": "SOFTPAY",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "50021472",
+            "wordmark": "S SOFT SWAY STUDIO",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "74483444",
+            "wordmark": "SOFTSWIM",
+            "alive": true,
+            "classes": [
+              "IC 001"
+            ]
+          },
+          {
+            "sn": "99912968",
+            "wordmark": "SOFTSSDY",
+            "alive": true,
+            "classes": [
+              "IC 016"
+            ]
+          },
+          {
+            "sn": "98455112",
+            "wordmark": "SOFTSEAM",
+            "alive": true,
+            "classes": [
+              "IC 025"
+            ]
+          },
+          {
+            "sn": "99534598",
+            "wordmark": "SOUTHWAY",
+            "alive": true,
+            "classes": [
+              "IC 025",
+              "IC 009",
+              "IC 021",
+              "IC 018"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    },
+    "VelvetArc": {
+      "rdap": {
+        "com": {
+          "url": "https://rdap.verisign.com/com/v1/domain/velvetarc.com",
+          "status": 200,
+          "ldhName": "VELVETARC.COM"
+        },
+        "fr": {
+          "url": "https://rdap.nic.fr/domain/velvetarc.fr",
+          "status": 404,
+          "title": "NOT_FOUND_DOMAIN_NAME_WITH_NAME"
+        }
+      },
+      "us": {
+        "total": 1,
+        "sample": [
+          {
+            "sn": "75171835",
+            "wordmark": "VELVET-ARC",
+            "alive": false,
+            "classes": [
+              "IC 007"
+            ]
+          }
+        ]
+      },
+      "near": {
+        "total": 0,
+        "sample": []
+      },
+      "broad": {
+        "total": 6,
+        "sample": [
+          {
+            "sn": "75558718",
+            "wordmark": "VALVETRAC",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "98831849",
+            "wordmark": "VELVETRA",
+            "alive": true,
+            "classes": [
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "98901144",
+            "wordmark": "VELVETAH",
+            "alive": true,
+            "classes": [
+              "IC 038",
+              "IC 035",
+              "IC 010",
+              "IC 041"
+            ]
+          },
+          {
+            "sn": "75410130",
+            "wordmark": "HELVETAR",
+            "alive": true,
+            "classes": [
+              "(CANCELLED) IC 014",
+              "IC 009"
+            ]
+          },
+          {
+            "sn": "98960386",
+            "wordmark": "VELVETAURA",
+            "alive": true,
+            "classes": [
+              "IC 024"
+            ]
+          },
+          {
+            "sn": "99192430",
+            "wordmark": "VELVETWARM",
+            "alive": true,
+            "classes": [
+              "IC 011"
+            ]
+          }
+        ]
+      },
+      "annuaireEntreprises": [
+        0,
+        0
+      ]
+    }
+  }
+}
