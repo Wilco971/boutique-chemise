@@ -119,7 +119,28 @@ Le fondateur a vu la première vitrine et l'a jugée « pas assez poussée, pas 
 - **Donner envie** : modèles grande taille réelles et confiantes, diversité de tons peau, mises en situation (robe de soirée, tenue du quotidien), gros plans matière qui donnent confiance.
 - Le rendu global doit faire dire « waouh » dès le premier écran : héros plein écran, typographie forte, respiration, aucun élément qui fasse « boutique de dropshipping ».
 
-## 11. Livrable attendu
+## 11. Le pied de page : le modèle standard du fondateur (exigence posée le 2026-12-16)
+
+**Toutes les boutiques du fondateur utilisent le même modèle de pied de page**, celui de Skyvant et de Cute Beauty. Reproduis cette structure (contenu adapté à une boutique US, en anglais) :
+
+1. **Bloc marque** : logo + phrase de positionnement + badges de confiance courts (ex. « 60-Day Fit Guarantee », « Secure checkout »).
+2. **Colonnes de liens** : Shop (produits, size guide, bundle) / Help (contact, shipping, returns & exchanges, FAQ) / About (our story, creators/affiliates).
+3. **Bloc d'appel à l'action** au-dessus du pied de page (newsletter ou première commande), avec bouton.
+4. **Colonne Legal** : Privacy Policy, Terms of Service, Shipping & Returns, Cookies.
+5. **Ligne paiement** : « Secure payment by Stripe » + VISA, Mastercard, AMEX (icônes).
+6. **Barre du bas** : © année + nom de la marque, « All rights reserved » + une ligne légale courte sur l'entreprise.
+
+C'est un standard permanent : même structure sur toutes ses boutiques, seuls le nom, les liens et la langue changent.
+
+## 12. Travail enregistré dans GitHub (exigence du fondateur)
+
+**Tout ton travail doit être enregistré dans GitHub** (dépôt `boutique-chemise`, dossier `boutique-body/`, branche `site-body-astra`) au fur et à mesure, pas seulement à la fin :
+
+- Commits réguliers et messages de commit clairs décrivant chaque étape (structure, fiche produit, branding, marketing…).
+- Un fichier `boutique-body/README.md` qui explique : l'arborescence, comment prévisualiser le site, où modifier les prix, la grille de mensurations, le nom de marque (variable unique) et les textes — pour que le fondateur et son coordinateur puissent reprendre et modifier ton travail ensemble, facilement, après toi.
+- Aucun fichier utile laissé uniquement en local : si ce n'est pas poussé sur GitHub, ce n'est pas livré.
+
+## 13. Livrable attendu
 
 1. Le site complet dans `boutique-body/` sur la branche `site-body-astra` : accueil + fiche produit héros complète (avec le sélecteur de tailles à mensurations dynamiques fonctionnel) + fiche produit n°2 + pages légales minimales (privacy, terms, shipping & returns cohérentes avec la garantie 60 jours).
 2. Le fichier `boutique-body/nom-boutique-verifications.md` (noms proposés et vérifiés, voir §8).
