@@ -83,7 +83,8 @@ I_DEVIS = svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V
 # ---------------------------------------------------------------- le site
 
 class Site:
-    def __init__(self, donnees, apercu):
+    def __init__(self, donnees, apercu, leger=False):
+        self.leger = leger
         self.cfg = json.loads((donnees / "site.json").read_text(encoding="utf-8"))
         self.cat = json.loads((donnees / "products.json").read_text(encoding="utf-8"))
         self.apercu = apercu
@@ -160,6 +161,8 @@ class Site:
         imgs = p.get("images") or []
         if not imgs:
             return None
+        if self.leger:
+            taille = 400
         return imgs[0].replace("-900.", f"-{taille}.") if taille != 900 else imgs[0]
 
     def visuel_famille(self, f):
@@ -319,11 +322,15 @@ class Site:
         src4 = self.image(p, 400)
         alt = e(p.get("nom") or p.get("reference"))
         if classe_taille == "carte":
+            if self.leger:
+                return f'<img src="{self.asset(ch, src4)}" alt="{alt}" width="400" height="400" loading="lazy" decoding="async">'
             sizes = "(min-width:1120px) 300px, (min-width:720px) 30vw, 46vw"
             return (f'<img src="{self.asset(ch, src4)}" srcset="{self.asset(ch, src4)} 400w, {self.asset(ch, src9)} 900w" '
                     f'sizes="{sizes}" alt="{alt}" width="400" height="400" loading="lazy" decoding="async">')
         sizes = "(min-width:980px) 600px, 92vw"
         fp = ' fetchpriority="high"' if priorite else ' loading="lazy"'
+        if self.leger:
+            return f'<img src="{self.asset(ch, src4)}" alt="{alt}" width="400" height="400"{fp} decoding="async">'
         return (f'<img src="{self.asset(ch, src9)}" srcset="{self.asset(ch, src4)} 400w, {self.asset(ch, src9)} 900w" '
                 f'sizes="{sizes}" alt="{alt}" width="900" height="900"{fp} decoding="async">')
 
@@ -490,8 +497,10 @@ class Site:
             boutons = []
             for i, src in enumerate(imgs):
                 s4 = src.replace("-900.", "-400.")
+                gros = s4 if self.leger else src
+                jeu = "" if self.leger else f' data-srcset="{self.asset(ch, s4)} 400w, {self.asset(ch, src)} 900w"'
                 boutons.append(f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" aria-label="Photo {i + 1}" '
-                               f'data-src="{self.asset(ch, src)}" data-srcset="{self.asset(ch, s4)} 400w, {self.asset(ch, src)} 900w">'
+                               f'data-src="{self.asset(ch, gros)}"{jeu}>'
                                f'<img src="{self.asset(ch, s4)}" alt="" width="76" height="76" loading="lazy"></button>')
             mini = f'<div class="g-mini">{"".join(boutons)}</div>'
         tailles = p.get("tailles")
@@ -794,9 +803,10 @@ def nettoyer_anciennes_pages():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apercu", action="store_true", help="liens explicites vers index.html (aperçu, ouverture locale)")
+    ap.add_argument("--leger", action="store_true", help="aperçu allégé : photos 400 px uniquement (implique --apercu)")
     ap.add_argument("--donnees", type=Path, default=RACINE / "data", help="dossier des fichiers JSON")
     args = ap.parse_args()
-    site = Site(args.donnees, args.apercu)
+    site = Site(args.donnees, args.apercu or args.leger, args.leger)
     nettoyer_anciennes_pages()
     site.tout()
     LISTE_PAGES.write_text("\n".join(site.pages) + "\n", encoding="utf-8")

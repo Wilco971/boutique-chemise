@@ -36,6 +36,8 @@ Ne jamais retoucher les pages HTML à la main : elles sont écrasées à chaque 
 
 `python3 outils/generer.py --apercu` génère des liens vers `…/index.html`, pour ouvrir le site en double-cliquant sur les fichiers ou pour l'aperçu Claude. Pour la mise en ligne, utiliser la commande sans `--apercu` (adresses propres comme `/gants/`).
 
+`python3 outils/generer.py --leger` fait la même chose que `--apercu`, mais avec les photos de 400 px seulement : utile pour un aperçu léger. Pour la mise en ligne, toujours la commande sans option.
+
 ## Recevoir les demandes de devis
 
 Deux possibilités, dans `data/site.json` :
