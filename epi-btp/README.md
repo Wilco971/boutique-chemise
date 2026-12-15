@@ -38,6 +38,8 @@ Ne jamais retoucher les pages HTML à la main : elles sont écrasées à chaque 
 
 `python3 outils/generer.py --leger` fait la même chose que `--apercu`, mais avec les photos de 400 px seulement : utile pour un aperçu léger. Pour la mise en ligne, toujours la commande sans option.
 
+`python3 outils/vitrine.py` crée `vitrine.html` : l'accueil et tout le catalogue (recherche et filtres compris) dans un seul fichier autonome, à ouvrir ou à envoyer tel quel. Les fiches détaillées, le panier-devis et les pages légales restent sur le site complet. À relancer après chaque modification des données.
+
 ## Recevoir les demandes de devis
 
 Deux possibilités, dans `data/site.json` :

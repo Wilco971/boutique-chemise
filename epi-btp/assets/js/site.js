@@ -66,13 +66,18 @@
   const drop = $(".drop");
   if (drop) {
     const bouton = $("button", drop);
-    const basculer = (etat) => { drop.classList.toggle("ouvert", etat); bouton.setAttribute("aria-expanded", String(etat)); };
-    bouton.addEventListener("click", () => basculer(!drop.classList.contains("ouvert")));
+    let parSurvol = false; // ouvert par le survol : le clic qui suit le garde ouvert au lieu de le refermer
+    const basculer = (etat) => { drop.classList.toggle("ouvert", etat); bouton.setAttribute("aria-expanded", String(etat)); if (!etat) parSurvol = false; };
+    bouton.addEventListener("click", () => {
+      if (parSurvol) { parSurvol = false; return; }
+      basculer(!drop.classList.contains("ouvert"));
+    });
     document.addEventListener("click", (e) => { if (!drop.contains(e.target)) basculer(false); });
     drop.addEventListener("focusout", (e) => { if (!drop.contains(e.relatedTarget)) basculer(false); });
+    $$(".drop-p a", drop).forEach((a) => a.addEventListener("click", () => basculer(false)));
     if (matchMedia("(hover:hover)").matches) {
       let t;
-      drop.addEventListener("mouseenter", () => { clearTimeout(t); basculer(true); });
+      drop.addEventListener("mouseenter", () => { clearTimeout(t); if (!drop.classList.contains("ouvert")) { basculer(true); parSurvol = true; } });
       drop.addEventListener("mouseleave", () => { t = setTimeout(() => basculer(false), 160); });
     }
   }
