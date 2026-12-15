@@ -1,8 +1,8 @@
 """Assemble la pub « le tube qui passe » à partir des rendus Higgsfield.
 
 Entrées (dossier passé en argument) :
-  principal.mp4   plan-séquence Kling 4.0 (12 s), upscalé en 1080p
-  relais.mp4      plan de remplacement du relais modèle 4 -> modèle 5 (Kling 3.0), upscalé
+  principal.mp4   plan-séquence Kling 4.0 (12 s, 720x1280, rendu d'origine)
+  relais.mp4      plan de remplacement du relais modèle 4 -> modèle 5 (Kling 3.0, rendu d'origine)
   fin.png         image clé de fin (tube face caméra, étiquette fidèle)
 
 Le plan principal déforme le tube vers 7,4 s (relais 4 -> 5) : ce passage est remplacé par

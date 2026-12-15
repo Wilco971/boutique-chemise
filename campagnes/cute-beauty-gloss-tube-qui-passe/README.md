@@ -56,8 +56,7 @@ qui a appliqué le gloss garde les lèvres rouge tomate brillantes.
 | Image de fin | `5a95d5ed-fab2-4236-804f-b838853ac43a` |
 | Vidéo principale (Kling 4.0, 720p) | `3117685a-5c64-4987-b798-d159f7752755` |
 | Relais modèle 4 → 5, remplacement (Kling 3.0 Omni, 3 s) | `16404182-fbc0-4c4b-8248-7ae285417b7c` |
-| Vidéo principale upscalée 1080p | `87220dac-e2d7-4176-a2de-6b11745e58dd` |
-| Relais upscalé 1080p | `9cd55550-b75c-45b2-8c24-845d1ea5d5d7` |
+| Essai d'upscale 1080p (écarté) | `87220dac-e2d7-4176-a2de-6b11745e58dd`, `9cd55550-b75c-45b2-8c24-845d1ea5d5d7` |
 
 ## Contrôle qualité
 
@@ -67,6 +66,9 @@ qui a appliqué le gloss garde les lèvres rouge tomate brillantes.
   court. Ce passage est remplacé par le plan « relais », où le tube garde sa forme.
 - Pendant les mouvements, le petit texte de l'étiquette devient flou (limite des vidéos IA) ;
   il est net et fidèle sur l'image de fin, tenue 1,5 s.
+- L'upscale IA en 1080p a été écarté : il lisse la peau et lui donne un aspect plastique.
+  Le montage part des rendus d'origine (720×1280), agrandis en 1080×1920 sans retouche de
+  la peau.
 
 ## Livrables
 
