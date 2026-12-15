@@ -94,7 +94,32 @@ La boutique n'a pas encore de nom : **c'est aussi toi, Astra, qui dois le trouve
 3. **Livrable noms** : un fichier `boutique-body/nom-boutique-verifications.md` avec, pour chaque nom : le nom, le concept en une ligne, le statut exact du .com (libre/pris, avec la source), le résultat de la recherche de marque, les collisions éventuelles, et ton classement argumenté (top 3). **Écarte tout nom pris ou risqué, même s'il te plaît.**
 4. **Le site est construit avec un nom d'attente neutre** (ex. « BRAND » en variable unique dans le code, modifiable en un seul endroit) tant que le fondateur n'a pas choisi : dès qu'il validera un nom, le remplacement doit prendre quelques minutes.
 
-## 9. Livrable attendu
+## 9. Branding complet, partie commerciale et marketing (mission ajoutée par le fondateur)
+
+Le fondateur veut que tu prépares **tout** : pas seulement le site. Une fois le nom choisi par le fondateur parmi tes propositions vérifiées (§8) :
+
+### Branding
+- **Logo de la boutique** : crée le logo de la marque (déclinaisons clair/sombre, favicon, version réseaux sociaux), simple, premium, lisible en petit sur mobile.
+- **Création de la marque** : positionnement en une phrase, promesse cliente, ton de voix (exemples de phrases à utiliser / à éviter), univers visuel complet : palette (cohérente avec les tons peau du produit), typographies, style photo.
+- Livrable : `boutique-body/branding/charte-marque.md` + les fichiers du logo.
+
+### Partie commerciale
+- Structure d'offres finale (produit héros, produit n°2, bundles, montée en gamme quand le catalogue s'élargira), page « Shipping & Returns » complète et cohérente avec la garantie 60 jours, textes des e-mails transactionnels (confirmation, expédition, demande d'avis, relance panier abandonné) dans le ton de la marque.
+
+### Marketing
+- Angles de vente principaux et messages par audience (grande taille, post-partum, robes de soirée / dos nu), scripts courts de vidéos TikTok/Reels pour créatrices affiliées, plan de lancement (contenu organique + affiliation TikTok Shop), page « créatrices » de recrutement d'affiliées.
+- Livrable : `boutique-body/marketing/plan-marketing.md`.
+
+## 10. Niveau d'exigence visuelle : l'effet « waouh » (exigence du fondateur)
+
+Le fondateur a vu la première vitrine et l'a jugée « pas assez poussée, pas assez waouh ». Le site final doit donc viser le niveau visuel de SKIMS :
+
+- **Photos qui claquent, qualité HD** : grands visuels portés nets et lumineux ; aucun visuel flou, petit ou approximatif en position principale. Si une photo fournisseur est trop petite, elle reste en vue secondaire — jamais en héros.
+- **Des photos qui expliquent pourquoi acheter** : chaque visuel principal démontre un bénéfice — la silhouette que le body donne (avant/après net), le ventre lissé sous une robe, le dos nu impeccable, l'effet push-up. La cliente doit comprendre en 3 secondes ce que le produit change pour elle.
+- **Donner envie** : modèles grande taille réelles et confiantes, diversité de tons peau, mises en situation (robe de soirée, tenue du quotidien), gros plans matière qui donnent confiance.
+- Le rendu global doit faire dire « waouh » dès le premier écran : héros plein écran, typographie forte, respiration, aucun élément qui fasse « boutique de dropshipping ».
+
+## 11. Livrable attendu
 
 1. Le site complet dans `boutique-body/` sur la branche `site-body-astra` : accueil + fiche produit héros complète (avec le sélecteur de tailles à mensurations dynamiques fonctionnel) + fiche produit n°2 + pages légales minimales (privacy, terms, shipping & returns cohérentes avec la garantie 60 jours).
 2. Le fichier `boutique-body/nom-boutique-verifications.md` (noms proposés et vérifiés, voir §8).
