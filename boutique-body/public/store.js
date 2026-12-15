@@ -1,7 +1,7 @@
 'use strict';
 const $ = (s,root=document)=>root.querySelector(s);
 const $$ = (s,root=document)=>[...root.querySelectorAll(s)];
-const {prices,products,shades,sizes}=JSON.parse($('#catalog').textContent);
+const {prices,products,shades,sizes,models}=JSON.parse($('#catalog').textContent);
 const key=document.body.dataset.page;
 const money=n=>'$'+(n/100).toFixed(2);
 const has=(o,k)=>typeof k==='string' && Object.hasOwn(o,k);
@@ -37,8 +37,13 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#shopmenu').open=false;});
 
-function item(id,details) {
-  return `<article class="item"><img src="assets/${id}-sm.webp" alt="" width="78" height="98"><div><a href="${id}.html"><b>${products[id]}</b></a>${details}</div></article>`;
+function item(id,details,colors=['Black']) {
+  const pictures=colors.map(shade=>{
+    const model=models[id][shade];
+    const file=model?.file||(id+(shade==='Black'?'-sm.webp':'-shades.webp'));
+    return `<img src="assets/${file}" alt="${shade}" data-tone="${shade}" width="78" height="98">`;
+  }).join('');
+  return `<article class="item"><div class="mini-photos">${pictures}</div><div><a href="${id}.html?shade=${colors[0]}"><b>${products[id]}</b></a>${details}</div></article>`;
 }
 const keepShopping='<a class="btn" href="index.html#collection">Shop bodysuits</a>';
 function drawSaved() {
@@ -65,7 +70,7 @@ function drawBag(){
       <b>${money(amount)}</b>
       <div class="qty"><button data-op="minus" data-id="${i}" aria-label="Decrease quantity" ${qty===1?'disabled':''}>−</button>
       ${qty}<button data-op="plus" data-id="${i}" aria-label="Increase quantity" ${qty===99?'disabled':''}>+</button>
-      <button class="under" data-op="remove" data-id="${i}">Remove</button></div>`);
+      <button class="under" data-op="remove" data-id="${i}">Remove</button></div>`,colors);
   }).join('');
   $('#count').textContent=count;
   $('.bag').setAttribute('aria-label','Shopping bag, '+count+' items');
@@ -183,6 +188,18 @@ if($('.buy')){
     $$('.swatches button',group).forEach(b=>pressed(b,b.dataset.shade===name));
     $('.swatch-name',group).textContent=name;
     const figure=$('.main-shot'),img=$('img',figure);
+    const model=models[key][name];
+    $('figcaption',figure).textContent=model?
+      'Model wears size '+model.size+' · '+model.height+' · Bust / waist / hip '+model.measurements+' in':
+      name+' · AI illustration · Final fit may vary';
+    if(model){
+      img.removeAttribute('srcset');
+      img.src='assets/'+model.file;
+      img.style.objectPosition='center';
+      img.alt=model.alt;
+      show(0);
+      return;
+    }
     if(!img.dataset.original)img.dataset.original=img.srcset;
     if(name==='Black'){
       img.srcset=img.dataset.original;

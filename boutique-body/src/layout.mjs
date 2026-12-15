@@ -16,7 +16,7 @@ const columns = {
   Legal:[['privacy.html','Privacy Policy'],['terms.html','Terms of Service'],['shipping.html','Shipping &amp; Returns'],['cookies.html','Cookies']]
 };
 const links = items=>items.map(a=>link(...a)).join('');
-const logo = link('index.html',esc(brand),'wordmark');
+const logo = link('index.html',esc(brand),'wordmark'+(brand.length>6?' long':''));
 const control = (key,title,id,extra='')=>`<button class="tool ${key}" type="button" aria-label="${title}" data-open="${id}">${icon(key)}${extra}</button>`;
 const header = `<a class="skip" href="#main">Skip to content</a>
 <div class="announcement">Free U.S. shipping ${usd(prices.freeShipping)}+ · 60-day free size exchanges</div>
@@ -40,7 +40,7 @@ const footer = `<aside class="callout"><div><p class="eyebrow">Your first pair</
 ${Object.entries(columns).map(([title,items])=>`<div><h3>${title}</h3>${links(items)}</div>`).join('')}</div>
 <div class="payment">Secure payment by Stripe <span>${cards}</span> <small>Planned at launch · Checkout is closed</small></div>
 <div class="legal"><span>© ${new Date().getUTCFullYear()} ${esc(brand)}. All rights reserved.</span><span>${esc(shop.company)||'Private store preview · No orders accepted.'}</span></div></div></footer>`;
-const data = {prices,sizes,shades,products:Object.fromEntries(keys.map(k=>[k,products[k].name]))};
+const data = {prices,sizes,shades,models:Object.fromEntries(keys.map(k=>[k,products[k].models])),products:Object.fromEntries(keys.map(k=>[k,products[k].name]))};
 export function page({title,description,content,slug,product}) {
   const fullTitle=esc(title+' | '+brand);
   const img=shop.origin+'assets/'+(product||'campaign')+'.webp';

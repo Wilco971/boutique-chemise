@@ -31,16 +31,18 @@ const benefits=[['waist','Tummy control'],['lift','Gentle lift'],['smooth','Invi
 const aims=`<section class="benefits block"><p class="eyebrow">Design goals · wear testing pending</p>
 <div class="wrap">${benefits.map(([i,t])=>`<div>${icon(i)}${t}</div>`).join('')}</div></section>`;
 
+const caption=m=>`Model wears size ${esc(m.size)} · ${esc(m.height)} · Bust / waist / hip ${esc(m.measurements)} in`;
+const modelPhoto=m=>`<img src="assets/${esc(m.file)}" width="1000" height="1250" alt="${esc(m.alt)}" loading="lazy">`;
 function gallery(k,p) {
  const low=k==='backless';
- const model=p.model;
+ const model=p.models.Black;
  const images=[
-  [p.cut,model?`Model wears size ${esc(model.size)} · ${esc(model.height)} · Bust / waist / hip ${esc(model.measurements)}`:'AI illustration · Final fit may vary',photo(k,p.name+' in Black',true),'main-shot'],
+  [p.cut,model?caption(model):'AI illustration · Final fit may vary',model?modelPhoto(model).replace('loading="lazy"','fetchpriority="high"'):photo(k,p.name+' in Black',true),'main-shot'],
   ...(p.comparison?[['Before & after','Same outfit, with and without the bodysuit',`<img loading="lazy" src="assets/${p.comparison}" alt="With and without the bodysuit" width="1000" height="1250">`,'']]:[]),
-  [low?'Under a dress':'Product photo',low?'AI styling idea · Low-back satin':'Style reference · Bra sold separately',low?photo('dress','Low-back satin styling idea'):'<img loading="lazy" width="800" height="800" src="assets/highback-reference.webp" alt="Open bust and short leg in two shades">',low?'':'reference'],
+  [low?'Under a dress':'Product photo',low?'AI styling idea · Low-back satin':'Style reference · Shown with a bra',low?photo('dress','Low-back satin styling idea'):'<img loading="lazy" width="800" height="800" src="assets/highback-reference.webp" alt="Open bust and short leg in two shades">',low?'':'reference'],
   ['01 · Fabric','01 / Seamless knit · AI detail illustration',photo(k,'Detail of the seamless fabric'),'detail fabric '+k],
   [low?'02 · Low back':'02 · Open bust',low?'02 / Slim straps and low back · AI illustration':'02 / Wear your own bra · AI illustration',photo(k,p.cut+' construction'),'detail cut '+k],
-  ['03 · Closure','03 / Closure · Sample photo pending',`<div class="pending">${icon('ruler')}<h3>Closure detail</h3><p>We’ll show the fastening here after sample review.</p></div>`,'']
+  p.closure?['03 · Closure','03 / Closure',modelPhoto(p.closure),'']:['03 · Closure','03 / Closure · Sample photo pending',`<div class="pending">${icon('ruler')}<h3>Closure detail</h3><p>We’ll show the fastening here after sample review.</p></div>`,'']
  ];
  return `<section class="gallery" aria-label="Product images">
  <div class="stage">${images.map(([,label,img,cls],i)=>`<figure class="frame ${cls}" ${i?'hidden':''}>${img}<figcaption>${label}</figcaption></figure>`).join('')}
@@ -93,6 +95,7 @@ export function product(k) {
  ${aims}
  <section class="block wrap fit-videos"><div><p class="eyebrow">How it fits</p><h2>Real women,<br><em>real fits.</em></h2><p>${p.line}</p>${link('creators.html','Join our creator program '+icon('arrow'),'under')}</div>
  <div class="screen">${p.videos.length?p.videos.map(video).join(''):'<p>Creator try-ons and before &amp; after videos are coming after wear testing.</p>'}</div></section>
+${p.fitPhotos.length?`<div class="wrap grid">${p.fitPhotos.map(m=>`<figure>${modelPhoto(m)}<figcaption>${caption(m)}</figcaption></figure>`).join('')}</div>`:''}
  ${chart}
  <div class="why"><h2>Why shop with us?</h2><div class="wrap"><p>XL–4XL with measurements by size</p><p>Black, Espresso &amp; Cappuccino</p><p>60 days to exchange or return</p></div></div>
  ${reviews(p)}${faq}

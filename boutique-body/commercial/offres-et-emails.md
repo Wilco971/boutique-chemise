@@ -32,17 +32,17 @@ Thanks for choosing {{brand}}. We’ve received your order and will email you wh
 
 {{items_with_style_shade_size_quantity_and_line_total}}
 
-Subtotal {{subtotal}} · Shipping {{shipping}} · Tax {{tax}}  
+Subtotal {{subtotal}} · Shipping {{shipping}} · Tax {{tax}}<br>
 **Total paid {{total_usd}}**
 
-Ship to {{shipping_address}}  
+Ship to {{shipping_address}}<br>
 Estimated delivery {{delivery_window}}
 
 [View order]({{order_url}})
 
 See a size or address that needs changing? Reply right away. We’ll check whether we can update it before it ships.
 
-With care,  
+With care,<br>
 The {{brand}} team
 
 ## 2. Expédition
@@ -57,8 +57,8 @@ Hi {{first_name}},
 
 {{carrier}} has your package for order #{{order_number}}.
 
-{{shipped_items}}  
-Tracking number {{tracking_number}}  
+{{shipped_items}}<br>
+Tracking number {{tracking_number}}<br>
 Estimated arrival {{carrier_estimate}}
 
 [Track my package]({{tracking_url}})

@@ -17,13 +17,13 @@ export const products = {
     name:'The Backless Bodysuit',
     description:'A seamless nylon thong bodysuit with slim straps and an open back. Smooth support at the waist keeps the focus on your dress.',
     cut:'Low back', line:'A low neckline in back and a thong cut keep edges out of sight under a slip dress.',
-    compression:null, reviews:[], videos:[], model:null, comparison:null
+    compression:null, reviews:[], videos:[], models:{}, comparison:null, fitPhotos:[], closure:null
   },
   highback:{
     name:'The High-Back Bodysuit',
     description:'A seamless, open-bust bodysuit with a higher back and a short leg. Pair it with your own bra for coverage through the waist and hips.',
     cut:'High back', line:'A higher back adds coverage under knits. The open bust leaves room for your favorite bra.',
-    compression:null, reviews:[], videos:[], model:null, comparison:null
+    compression:null, reviews:[], videos:[], models:{}, comparison:null, fitPhotos:[], closure:null
   }
 };
 export const shop = {
