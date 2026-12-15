@@ -81,7 +81,21 @@ Lis **`modeles/etude-sites-concurrents-shapewear.md`** avant de coder : c'est l'
 - `etude-marche-body-femmes.md` — le marché, les prix des leaders, le positionnement grande taille + tons peau.
 - `chiffrage-lancement-body-stock-frere.md` — l'économie du lancement (prix, marges, quantités) : contexte interne pour comprendre les choix de prix, **rien de ce fichier ne doit apparaître sur le site**.
 
-## 8. Livrable attendu
+## 8. Le nom de la boutique (mission ajoutée par le fondateur)
+
+La boutique n'a pas encore de nom : **c'est aussi toi, Astra, qui dois le trouver.** Le fondateur tranchera parmi tes propositions vérifiées — tu proposes, il décide.
+
+1. **Crée 8 à 12 noms candidats** : anglais, mémorable pour une cliente américaine, évoquant la silhouette, la confiance et les courbes — sans cliché médical ni promesse de perte de poids. Pense marque de shapewear premium accessible (registre SKIMS / Honeylove), pas marque de grossiste.
+2. **Vérifie CHAQUE nom avant de le proposer** (règle absolue du fondateur : jamais un nom sans vérification) :
+   - domaine **.com disponible** (et .fr en bonus) — vérification réelle (RDAP / registrar), pas une impression ;
+   - **marque** : pas de marque identique ou proche déposée dans l'habillement/lingerie (USPTO en priorité, EUIPO/INPI en complément) ;
+   - **société / marque commerciale existante** dans le shapewear ou la lingerie portant déjà ce nom ;
+   - poignées sociales (@ Instagram / TikTok) : disponibilité à signaler si vérifiable.
+3. **Livrable noms** : un fichier `boutique-body/nom-boutique-verifications.md` avec, pour chaque nom : le nom, le concept en une ligne, le statut exact du .com (libre/pris, avec la source), le résultat de la recherche de marque, les collisions éventuelles, et ton classement argumenté (top 3). **Écarte tout nom pris ou risqué, même s'il te plaît.**
+4. **Le site est construit avec un nom d'attente neutre** (ex. « BRAND » en variable unique dans le code, modifiable en un seul endroit) tant que le fondateur n'a pas choisi : dès qu'il validera un nom, le remplacement doit prendre quelques minutes.
+
+## 9. Livrable attendu
 
 1. Le site complet dans `boutique-body/` sur la branche `site-body-astra` : accueil + fiche produit héros complète (avec le sélecteur de tailles à mensurations dynamiques fonctionnel) + fiche produit n°2 + pages légales minimales (privacy, terms, shipping & returns cohérentes avec la garantie 60 jours).
-2. Un rapport final : ce qui est fait, ce qui reste en attente (photos grande taille, grille de mensurations définitive après échantillons), et comment le fondateur peut prévisualiser le site.
+2. Le fichier `boutique-body/nom-boutique-verifications.md` (noms proposés et vérifiés, voir §8).
+3. Un rapport final : ce qui est fait, ce qui reste en attente (photos grande taille, grille de mensurations définitive après échantillons, choix du nom par le fondateur), et comment le fondateur peut prévisualiser le site.
