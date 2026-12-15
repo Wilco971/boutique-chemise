@@ -1,0 +1,87 @@
+# PROMPT POUR CHATGPT ASTRA — Construction du site de la boutique body gainant
+
+**Instruction impérative : c'est toi, Astra, qui construis ce site.** Pas un autre modèle, pas un sous-traitant. Le fondateur veut que ce soit Astra qui le construise, pour qu'il soit le plus performant et le plus optimisé possible. Travaille jusqu'au bout, puis rapporte exactement ce qui est fait, ce qui est en attente et ce qui n'a pas pu être fait. Ne prétends jamais qu'une chose est faite si elle ne l'est pas.
+
+---
+
+## 1. Le projet
+
+Boutique e-commerce américaine (anglais, prix en USD) vendant des **bodys gainants femme grande taille**, construite autour du produit le plus vendu d'un fournisseur déjà validé par le fondateur (qualité testée par une vraie commande). Marché : **États-Unis d'abord**. Le stock sera expédié depuis les États-Unis — les textes du site parlent donc d'expédition US, jamais d'expédition depuis la Chine.
+
+**Ne jamais afficher le nom du fournisseur, ni aucun nom de fournisseur, nulle part sur le site** (ni texte, ni alt d'image, ni métadonnées visibles).
+
+## 2. Les produits
+
+### Produit héros (le n°1 des ventes du fournisseur sur 1688 : 13 000+ ventes)
+- Body dos nu (backless) seamless à bretelles fines, coupe string, nylon, maintien ventre + effet push-up fesses.
+- Référence interne fournisseur : SY11 — **ne pas afficher cette référence sur le site**.
+- Prix d'achat fournisseur : ¥10,80/pièce (≈ 1,50 $), MOQ 2 — information interne, **jamais affichée**.
+- Tailles : XS à 4XL/5XL côté fournisseur ; **la boutique met en avant XL, 2XL, 3XL, 4XL**.
+- Couleurs fournisseur (12) : noir, couleur peau, marron, rose pâle, rose, gris-bleu, bordeaux, bleu, violet pâle, rouge vif, gris, rose vif. **Couleurs de lancement sur le site : Black, Espresso, Cappuccino** (tons peau nommés comme des tons de peau, façon SKIMS).
+- Avis fournisseur : 4,4/5, taux de réachat 46,6 % — ne pas recopier ces chiffres comme avis de la boutique ; la boutique démarre sans avis inventés (voir règle §6).
+- Photo réelle récupérée (fiche Alibaba du même fournisseur, modèle string grande taille seamless de la même famille) : https://s.alicdn.com/@sc04/kf/H0d7bffc28d614e33a5a4e15a6f35fc97M.jpg_200x200.jpg (200×200 : emplacements adaptés, pas de plein écran forcé).
+
+### Produit n°2 (le plus commandé du fournisseur sur Alibaba : 1 173 commandes/30 jours)
+- Body gainant seamless dos haut, type « Fajas Colombianas », contrôle ventre + push-up, prix fournisseur Alibaba 4,00–8,20 $ (interne, jamais affiché).
+- Photo réelle : https://s.alicdn.com/@sc04/kf/H7d0d48b5e0454c5cab8b29a27941826dv.jpg_200x200.jpg
+- Même grille de prix publique que le héros.
+
+### Prix publics (les deux produits)
+- **1 pièce : 39,99 $** — prix ancré barré **54,99 $**.
+- **Bundle 2 pièces : 69,99 $** (« Save $10 », badge « Most Popular ») — c'est l'offre à pousser.
+- **Livraison US gratuite à partir de 69,99 $** (le seuil est calé exactement sur le bundle).
+
+## 3. LE détail qui fait la signature de la boutique (exigence n°1 du fondateur)
+
+Sur chaque fiche produit, **quand la cliente clique sur une taille, les mensurations de cette taille s'affichent automatiquement** juste sous le sélecteur : tour de poitrine (bust), tour de taille (waist), tour de hanches (hip), en **pouces avec bascule pouces/cm**. C'est un dispositif anti-retours : la cliente vérifie sa taille avant d'acheter. Le tableau de tailles complet (plus bas dans la page) doit afficher **exactement les mêmes chiffres** que l'affichage dynamique.
+
+Grille de mensurations de départ (pouces) — **provisoire**, elle sera remplacée par les mesures réelles des échantillons ; structure le code pour qu'elle soit modifiable en un seul endroit (un seul objet de données) :
+- L : Bust 38.5–41.5 | Waist 31.5–34.5 | Hip 41.5–44.5
+- XL : Bust 41.5–44.5 | Waist 34.5–37.5 | Hip 44.5–47.5
+- 2XL : Bust 44.5–47.5 | Waist 37.5–41 | Hip 47.5–50.5
+- 3XL : Bust 47.5–50.5 | Waist 41–44.5 | Hip 50.5–54
+- 4XL : Bust 50.5–54 | Waist 44.5–48 | Hip 54–57.5
+
+Afficher aussi « Model wears size 2XL » (avec taille et mensurations du modèle) sur les visuels portés.
+
+## 4. Les modèles à copier (étude complète des leaders fournie dans le dossier `modeles/`)
+
+Lis **`modeles/etude-sites-concurrents-shapewear.md`** avant de coder : c'est l'analyse des sites de SKIMS, Honeylove, Shapermint, SHAPERX et FeelinGirl, avec la check-list de construction ordonnée en 19 points. Applique-la. Les points non négociables :
+
+1. **Bloc achat façon Shapermint** : avis (étoiles + nombre) juste sous le titre → prix barré avec économie en dollars → sélecteur d'offre (1× / 2×) → sélecteur de taille avec mensurations dynamiques → garanties collées sous le bouton d'achat.
+2. **Garantie affichée partout près de l'achat** : « 60-Day Fit Guarantee — free size exchange » + remboursement, écrits ensemble. Barre supérieure : « Free U.S. shipping $69.99+ · 60-day free size exchanges ».
+3. **Galerie** : visuels portés par des modèles réellement grande taille, avant/après, images-détails numérotées façon Amazon (détail tissu, détail dos nu, détail fermeture).
+4. **Jauge de compression graphique** Light → Max positionnée sur le produit.
+5. **6 pictogrammes bénéfices** (tummy control, butt lift, invisible under clothes, all-day comfort, breathable, no rolling).
+6. **Tons peau nommés** et gamme XL–4XL présentée comme un fait, jamais comme une exception.
+7. **Avis filtrés par taille** (structure prête ; contenu réel uniquement, voir §6).
+8. **Section « fit » vidéo** : emplacement prévu pour des vidéos de créatrices sous le bloc achat.
+9. **FAQ** 5–6 questions : choix de taille, échange, délais US, lavage, retours.
+
+## 5. Performance et technique (le fondateur insiste : le plus optimisé possible)
+
+- **Mobile-first** : la page produit est pensée pour le téléphone (trafic TikTok Shop / réseaux), desktop ensuite.
+- Site statique léger dans ce dépôt GitHub, dossier `boutique-body/` : HTML/CSS/JS vanilla ou équivalent léger — **aucun framework lourd**, aucune librairie qui ne sert pas directement la conversion.
+- Objectifs : chargement quasi instantané, **Lighthouse mobile ≥ 90** en performance, images optimisées (WebP, lazy-loading sous la ligne de flottaison, dimensions déclarées pour éviter tout décalage de mise en page — CLS ≈ 0).
+- SEO de base propre : title/meta par produit, données structurées Product (prix, disponibilité), Open Graph.
+- Accessibilité minimale : contrastes, tailles de police lisibles, boutons tactiles ≥ 44 px.
+- Le sélecteur taille → mensurations doit fonctionner **sans rechargement** et rester fluide sur mobile bas de gamme.
+
+## 6. Règles strictes
+
+- **Rien d'inventé** : pas de faux avis, pas de faux compteurs de ventes de la boutique, pas de fausses certifications, pas de badges presse fictifs. Les zones d'avis et de preuve sociale sont construites avec des emplacements honnêtes (ex. section « Real women, real fits » prête à recevoir les vrais contenus).
+- **Aucune allégation de perte de poids** ni promesse médicale (conformité FTC) : on vend du maintien et de la silhouette, pas des kilos perdus.
+- **Aucun nom de fournisseur** affiché ou lisible, y compris dans les noms de fichiers d'images que tu crées (renomme les photos téléchargées).
+- Anglais américain partout sur le site ; aucun texte français visible.
+- **Pas de déploiement public sans validation du fondateur** : construis dans le dépôt, sur une branche dédiée `site-body-astra`, et rapporte. Ne fusionne pas dans la branche principale sans instruction explicite.
+
+## 7. Documents fournis dans `modeles/` (à lire avant de coder)
+
+- `etude-sites-concurrents-shapewear.md` — les sites des 5 leaders décortiqués + check-list de construction en 19 points.
+- `etude-marche-body-femmes.md` — le marché, les prix des leaders, le positionnement grande taille + tons peau.
+- `chiffrage-lancement-body-stock-frere.md` — l'économie du lancement (prix, marges, quantités) : contexte interne pour comprendre les choix de prix, **rien de ce fichier ne doit apparaître sur le site**.
+
+## 8. Livrable attendu
+
+1. Le site complet dans `boutique-body/` sur la branche `site-body-astra` : accueil + fiche produit héros complète (avec le sélecteur de tailles à mensurations dynamiques fonctionnel) + fiche produit n°2 + pages légales minimales (privacy, terms, shipping & returns cohérentes avec la garantie 60 jours).
+2. Un rapport final : ce qui est fait, ce qui reste en attente (photos grande taille, grille de mensurations définitive après échantillons), et comment le fondateur peut prévisualiser le site.
