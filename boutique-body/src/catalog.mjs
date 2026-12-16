@@ -1,5 +1,5 @@
 // Edit here, then run node build.mjs. Amounts are integer US cents.
-export const brand = 'BRAND';
+export const brand = 'CurveSonnet';
 export const prices = {single:3999, compare:5499, pair:6999, freeShipping:6999};
 export const usd = cents => '$' + (cents/100).toFixed(2);
 export const shades = {Black:'#211e1d', Espresso:'#59352b', Cappuccino:'#bd8869'};

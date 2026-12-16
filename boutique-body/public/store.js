@@ -23,7 +23,12 @@ const bag=read('bag',a=>a && has(products,a.id) && has(sizes,a.size) && !sizes[a
 function pressed(button,state) {button.setAttribute('aria-pressed',String(state));}
 function openDrawer(id) {
   $('#shopmenu').open=false;
-  document.getElementById(id).showModal();
+  const current=$('dialog[open]');
+  if(current && current.id!==id)current.close();
+  const next=document.getElementById(id);
+  next.showModal();
+  next.scrollTop=0;
+  if(id==='search-panel')$('#query').focus();
 }
 $$('[data-open]').forEach(b=>b.onclick=()=>openDrawer(b.dataset.open));
 $$('dialog').forEach(d=>{
@@ -72,7 +77,7 @@ function drawBag(){
       ${qty}<button data-op="plus" data-id="${i}" aria-label="Increase quantity" ${qty===99?'disabled':''}>+</button>
       <button class="under" data-op="remove" data-id="${i}">Remove</button></div>`,colors);
   }).join('');
-  $('#count').textContent=count;
+  $('#count').textContent=count||'';
   $('.bag').setAttribute('aria-label','Shopping bag, '+count+' items');
   $('#items').innerHTML=count?html+`<div class="row"><strong>Subtotal</strong><strong>${money(total)}</strong></div>
     <p>${total>=prices.freeShipping?'Your bag qualifies for free U.S. shipping.':money(prices.freeShipping-total)+' away from free U.S. shipping.'}</p>
@@ -254,3 +259,45 @@ if($('#copy'))$('#copy').onclick=async()=>{
   try{await navigator.clipboard.writeText(text.value);$('#copied').textContent='Introduction copied.';}
   catch{text.select();$('#copied').textContent='Introduction selected. Use your device’s Copy command.';}
 };
+
+// A small local search index keeps the whole collection usable offline.
+const categories=[
+ ['size-guide.html','Size guide','fit size sizing chart measurements XL 2XL 3XL 4XL inches cm'],
+ ['backless.html?pack=2','Build a bundle','duo pair 2-pack two pack savings free shipping'],
+ ['shipping.html','Shipping & returns','free exchange refund guarantee delivery returns us'],
+ ['backless.html#faq','Care & FAQs','washing wash laundry faq'],
+ ['creators.html','Creators & affiliates','join tiktok collab'],
+ ['contact.html','Contact us','support help email']
+];
+const normalize=text=>text.toLowerCase().replace(/[-&]/g,' ').replace(/\s+/g,' ').trim();
+function showResults(){
+  const q=normalize($('#query').value);
+  const color=Object.keys(shades).find(s=>q.includes(s.toLowerCase()))||'Black';
+  const results=$('#results');
+  results.replaceChildren();
+  const fits=text=>q.split(' ').every(term=>normalize(text).includes(term));
+  for (const id of Object.keys(products)){
+    const tags=id==='backless'?'open low back slim straps thong dress evening':'high back short leg open bust bra jeans';
+    if(!fits([products[id],tags,'shaping shapewear seamless bodysuits body',...Object.keys(shades)].join(' ')))continue;
+    const a=document.createElement('a');
+    a.href=id+'.html?shade='+color;
+    a.className='item';
+    const file=models[id][color]?.file||id+(color==='Black'?'-sm.webp':'-shades.webp');
+    a.innerHTML='<img width="62" height="78" src="assets/'+file+'" data-tone="'+color+'" alt="">'+
+      '<span><b>'+products[id]+'</b>'+color+' · '+money(prices.single)+'</span>';
+    results.append(a);
+  }
+  for(const [url,label,tags] of categories) {
+    if(!fits(label+' '+tags))continue;
+    const a=document.createElement('a');
+    a.href=url;
+    a.textContent=label;
+    results.append(a);
+  }
+  if(!results.childElementCount)results.textContent='No matches. Try “backless”, “espresso” or “size”.';
+}
+$('#query').oninput=showResults;
+$('#query').onkeydown=event=>{
+  if(event.key==='Enter')$('#results a')?.click();
+};
+$$('[data-open="search-panel"]').forEach(b=>b.addEventListener('click',showResults));
