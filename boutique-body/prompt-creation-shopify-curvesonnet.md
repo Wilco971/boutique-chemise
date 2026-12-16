@@ -31,13 +31,20 @@ cette étape précise et dis-lui exactement quoi cliquer — n'invente aucun ide
 4. Note l'adresse de la boutique (en *.myshopify.com) : elle doit figurer en tête du rapport
    final, c'est elle qui servira au branchement du domaine.
 
-## Étape 1 — Installer le site : conversion en thème Shopify
+## Étape 1 — Installer le site : le même site, sur Shopify
 
-1. **Convertir le site statique en thème Shopify** (Liquid) en recopiant fidèlement le design
-   livré : héros immersif façon MUTO ONE (produit en très grand, typographie géante, teinte de
-   page selon la couleur choisie, scène 3D Three.js), animations, charte et logo CurveSonnet.
-   Si un effet ne peut pas être reproduit à l'identique dans Shopify, le signaler AVANT de le
-   remplacer — jamais de dégradation silencieuse du design.
+1. **Recréer le site à l'identique sur Shopify.** Exigence du fondateur, non négociable : le
+   site Shopify doit être **exactement** celui qu'Astra a créé dans `boutique-body/public/` —
+   mêmes pages, même design, mêmes effets (héros immersif façon MUTO ONE : produit en très
+   grand, typographie géante, teinte de page selon la couleur choisie, scène 3D Three.js,
+   animations), même charte, même logo CurveSonnet. Le Liquid n'est que le contenant technique
+   imposé par Shopify pour brancher le panier, le paiement et les commandes derrière ce même
+   site : il ne doit **rien changer au rendu visible**. Interdictions : partir d'un thème
+   générique (Dawn ou autre), simplifier un effet, « adapter » le design. Si un effet semble
+   impossible à reproduire à l'identique, le signaler AVANT toute substitution — jamais de
+   dégradation silencieuse. **Preuve exigée** : captures côte à côte (site statique / site
+   Shopify) pour chaque page, jointes au rapport ; tout écart visible non résolu = travail
+   non livré.
 2. **Créer les produits** : les deux modèles livrés (dos nu, dos haut), prix 39,99 $
    (barré 54,99 $), lot de 2 à 69,99 $ « Most Popular + Free Shipping », tailles XS–5XL,
    couleurs de lancement (Black / Espresso / Cappuccino + tons peau). Préparer aussi la
