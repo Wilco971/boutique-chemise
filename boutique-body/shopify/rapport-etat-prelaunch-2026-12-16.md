@@ -64,3 +64,10 @@ Date : 16 décembre 2026
 9. Obtenir l'accord explicite du fondateur avant de publier le thème, activer les paiements ou retirer le mot de passe.
 
 Aucune de ces étapes de publication ou d'activation n'a été effectuée dans cette intervention.
+
+## Traçabilité technique
+
+- Thème Shopify importé : `CurveSonnet — Prévisualisation` (`gid://shopify/OnlineStoreTheme/214106734917`), rôle `UNPUBLISHED`.
+- Version enregistrée dans l'historique du thème : `c2282a1ae457d2997204e68cc21530107de85af2`.
+- Les corrections de code ont également été enregistrées dans la branche GitHub `site-body-astra` (routage, variantes, sac d'aperçu et contrat visuel).
+- L'archive ZIP `CurveSonnet-1.0.0.zip` reste l'archive d'import d'origine ; elle n'a pas été reconstruite après ces corrections. Le thème Shopify importé, lui, contient les corrections enregistrées ci-dessus.
