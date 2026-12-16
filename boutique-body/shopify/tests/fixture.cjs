@@ -29,6 +29,8 @@ async function render(slug,mode='preview'){
     cart:{item_count:0,currency:{iso_code:'USD'}},shop:{enabled_payment_types:[]},template:{name,suffix},product:mode==='draft'?null:all_products[slug],
     page:pages[handles[slug]],page_title:slug,page_description:'Local Liquid QA',canonical_url:links[slug],content_for_header:''};
   const engine=new Liquid({root:path.resolve(theme,'snippets'),extname:'.liquid',globals,strictFilters:true});
+  engine.registerFilter('money',c=>'$'+(c/100).toFixed(2));
+  engine.registerFilter('money_with_currency',c=>'$'+(c/100).toFixed(2)+' USD');
   engine.registerFilter('asset_url',name=>'/cdn/'+name);
   engine.registerFilter('stylesheet_tag',url=>'<link rel="stylesheet" href="'+url+'">');
   engine.registerFilter('preload_tag',url=>'<link rel="preload" href="'+url+'" as="font" type="font/woff2" crossorigin>');
