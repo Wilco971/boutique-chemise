@@ -78,8 +78,13 @@ header{position:relative;z-index:3;border-bottom:1px solid #311f190d}
 .scene-nav i{height:1px;width:clamp(40px,6vw,120px);background:#fff5;position:relative}
 .scene-nav i:after{content:'';position:absolute;width:33.333%;height:2px;top:-.5px;left:0;background:white;transform:translateX(var(--offset,0%));transition:transform .35s}
 .hero .credit{font-size:11px;background:transparent;bottom:clamp(24px,4.7svh,50px);right:3.4vw;text-shadow:0 1px 5px #180e0c}
+@media(max-width:799px){
+ .day:after{background:linear-gradient(0deg,#1d0f09d9,#24140b9e 44%,transparent 78%)}
+ .hero-copy{text-shadow:0 1px 5px #160c078c}
+ .hero-copy .btn{text-shadow:none}
+}
 @media(min-width:800px){
- .hero{min-height:0;height:clamp(470px,calc(100svh - 175px),53vw);max-height:1050px}
+ .hero{min-height:clamp(490px,40vw,684px);height:clamp(470px,calc(100svh - 175px),53vw);max-height:1050px}
  .scene{align-items:center}
  .hero .scene img{object-position:70% 0}
  .scene:after{background:linear-gradient(90deg,#2c15098c,rgba(60,31,16,.3) 36%,transparent 60%),linear-gradient(0deg,#1e0e063d,transparent 23%)}
@@ -89,10 +94,11 @@ header{position:relative;z-index:3;border-bottom:1px solid #311f190d}
  .hero-copy p:not(.eyebrow){max-width:36vw}
  .actions{margin-top:33px}
  .actions .btn{padding-inline:30px;gap:30px;min-height:58px}
+ .scene-nav{bottom:clamp(18px,min(2.4vw,3.8svh),42px)}
  .scene-nav span{margin-left:15px}
- .hero .credit{font-size:12px}
+ .hero .credit{font-size:12px;bottom:calc(10px + clamp(18px,min(2.4vw,3.8svh),42px))}
 }
-@media(min-width:620px) and (max-width:799px){.hero .campaign img{object-position:50% 18%}.hero{min-height:710px}.hero-copy{padding-bottom:105px}}
+@media(min-width:480px) and (max-width:799px){.hero .campaign img{object-position:50% 18%}.hero{min-height:max(690px,115vw)}.hero-copy{padding-bottom:105px}}
 @media(max-width:415px){
  .scene-nav{font-size:11px;gap:7px}
  .scene-nav span{margin-left:2px}
@@ -412,7 +418,7 @@ button:disabled{opacity:.5;cursor:default}
 #fit-guide #size-guide{display:flex;flex-direction:column;border:none;padding:0;width:100%}
 #fit-guide #size-guide h2{font-size:29px}
 #fit-guide #size-guide p{margin:12px 0;font-size:14px}
-#fit-guide #finder{margin:12px 0;padding:16px;order:1}
+#fit-guide #finder{margin:8px 0;padding:16px}
 #fit-guide #finder h3{display:none}
 #fit-guide .inputs{margin:0;grid-template-columns:1fr 1fr}
 #fit-guide .inputs .btn{grid-column:span 2}

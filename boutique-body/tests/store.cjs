@@ -108,6 +108,74 @@ async function run(browser){
     await p.click('[data-op=remove]');
     console.log(k+' · gallery, favorites, fit, reviews, single and bundle passed');
   }
+  for(const [width,height] of [[320,640],[390,844],[820,1180],[1280,640],[1440,900]]){
+    await p.setViewportSize({width,height});
+    await p.goto(base+'index.html');
+    await p.evaluate(()=>document.fonts.ready);
+    assert(await p.evaluate(()=>document.querySelector('.scene-nav').getBoundingClientRect().right <
+      document.querySelector('.hero .credit').getBoundingClientRect().left),'campaign controls overlap');
+    await p.click('[data-move="1"]');
+    assert.equal(await p.textContent('#look-count'),'02');
+    assert(await p.evaluate(()=>document.querySelector('.scene:not([hidden]) .actions').getBoundingClientRect().bottom <
+      document.querySelector('.scene-nav').getBoundingClientRect().top),'buttons overlap campaign controls');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.textContent('#look-count'),'03');
+    assert(await p.evaluate(()=>document.querySelector('.scene:not([hidden]) .actions').getBoundingClientRect().bottom <
+      document.querySelector('.scene-nav').getBoundingClientRect().top),'buttons overlap campaign controls');
+    await p.click('[data-move="1"]');
+    assert.equal(await p.textContent('#look-count'),'01');
+    assert(await p.evaluate(()=>document.querySelector('.scene:not([hidden]) .actions').getBoundingClientRect().bottom <
+      document.querySelector('.scene-nav').getBoundingClientRect().top),'buttons overlap campaign controls');
+    if(width<800){
+      await p.click('.menu');
+      await p.click('#navigation a[href$="#collection"]');
+      assert(!await p.isVisible('#navigation'));
+      await p.click('.menu');
+      await p.click('#navigation [data-open="search-panel"]');
+    }else await p.click('.tools .search');
+    await p.fill('#query','espresso');
+    assert.equal(await p.locator('#results .item').count(),2);
+    await p.fill('#query','espresso thong');
+    assert.equal(await p.getAttribute('#results .item','href'),'backless.html?shade=Espresso');
+    await p.click('#search-panel [data-close]');
+    await p.click('.campaign [data-open="fit-guide"]');
+    await p.fill('[name=waist]','39');
+    await p.fill('[name=hip]','49');
+    await p.click('#finder .btn');
+    await p.click('#apply');
+    assert.match(await p.textContent('[data-quick="backless"]'),/2XL/);
+    await p.click('[data-view="look"]');
+    assert.equal(await p.locator('.styled img:visible').count(),2);
+    await p.click('[data-card="backless"] [data-color="Cappuccino"]');
+    assert.equal(await p.locator('.portrait:visible').count(),2);
+    assert.match(await p.getAttribute('[data-detail]','href'),/shade=Cappuccino&size=2XL/);
+    await p.click('[data-quick="backless"]');
+    await p.click('#quick [data-open="fit-guide"]');
+    await p.keyboard.press('Escape');
+    assert(await p.isVisible('#quick'));
+    await p.click('.add');
+    assert.match(await p.textContent('#items'),/Cappuccino · 2XL/);
+    await p.click('[data-op=remove]');
+    await p.keyboard.press('Escape');
+    await p.click('[data-preview="3XL"]');
+    await p.click('.measuring [data-unit="cm"]');
+    assert.match(await p.textContent('#preview-ranges'),/cm/);
+    await p.click('[data-pair="highback"]');
+    await p.click('#build-set');
+    await p.click('#other [data-shade="Cappuccino"]');
+    await p.click('#quick-link');
+    await p.waitForURL(/highback.html/);
+    assert.equal(await p.textContent('#amount'),usd(prices.pair));
+    assert.equal(await p.getAttribute('[data-size="3XL"]','aria-pressed'),'true');
+    assert.equal(await p.textContent('#other .swatch-name'),'Cappuccino');
+    await p.click('[data-slide="0"]');
+    await p.keyboard.press('ArrowRight');
+    assert.equal(await p.getAttribute('[data-slide="1"]','aria-pressed'),'true');
+    await p.click('.add');
+    assert.match(await p.textContent('#items'),/Black \+ Cappuccino · 3XL/);
+    await p.click('[data-op=remove]');
+    console.log(width+'px · campaign, search, fit, styling, quick shop and bundle passed');
+  }
   assert.deepEqual(errors,[]);
 }
 (async()=>{

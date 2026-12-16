@@ -1,6 +1,6 @@
 import {products,prices,usd,shades} from './catalog.mjs';
 import {keys,link,photo,cta,drawer} from './layout.mjs';
-import {chart,configurator,orderSizes} from './fit.mjs';
+import {quickChart,configurator,orderSizes} from './fit.mjs';
 import {icon} from './icons.mjs';
 
 export const saveButton=k=>`<button type="button" class="tool save" aria-label="Save ${products[k].name}" data-save="${k}" aria-pressed="false">${icon('heart')}</button>`;
@@ -105,5 +105,5 @@ const quick=drawer('quick','Quick shop',`<div class="buy">
     <small class="fine">AI illustration · Final fit may vary</small>
   </div></div>
   ${configurator(true)}</div>`);
-const guide=drawer('fit-guide','Find my size',chart);
+const guide=drawer('fit-guide','Find my size',quickChart);
 export const home=hero+trust+compare+shadeEdit+how+quick+guide;

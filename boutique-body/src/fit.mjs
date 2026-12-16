@@ -7,16 +7,18 @@ const units=`<div role="group" aria-label="Measurement units" class="units"><but
 const useDress=Object.values(sizes).some(s=>s.dress);
 const interval=(pair,cm=false)=>pair.map(x=>cm?Number((x*2.54).toFixed(1)):x).join('–');
 const tableRows=Object.entries(sizes).map(([k,s])=>`<tr data-row="${k}"><th scope="row">${k}${s.guideOnly?'*':''}</th>${dims.map(d=>`<td data-in="${interval(s[d])}" data-cm="${interval(s[d],true)}">${interval(s[d])}</td>`).join('')}${useDress?`<td>${s.dress||'—'}</td>`:''}</tr>`).join('');
-export const chart=`<section class="block narrow" id="size-guide">
-<div class="row"><h2>Size <em>guide</em></h2>${units}</div>
-<p>Keep the tape level and relaxed. Measure around the fullest part of your bust and hips, and the narrowest part of your waist.</p>
-<div class="table-wrap"><table><caption>Body measurements in <span data-label>inches</span></caption>
-<thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th>${useDress?'<th>US dress</th>':''}</tr></thead><tbody>${tableRows}</tbody></table></div>
-<p class="fine">* L is for reference only. ${shop.provisional?'Preliminary size guide. Final fit testing is pending.':''} Between sizes? Size up.</p>
-<form id="finder"><h3>Find my size</h3><div class="inputs">
+const finder=`<form id="finder"><h3>Find my size</h3><div class="inputs">
 ${['Waist','Hip'].map(d=>`<label>${d} (<span data-label>inches</span>)<input type="number" name="${d.toLowerCase()}" inputmode="decimal" min="1" step="any" required></label>`).join('')}
 <button class="btn" type="submit">Check fit ${icon('arrow')}</button></div>
-<p role="status" id="advice"></p><button type="button" class="under" id="apply" hidden></button></form></section>`;
+<p role="status" id="advice"></p><button type="button" class="under" id="apply" hidden></button></form>`;
+const matrix=`<div class="table-wrap"><table><caption>Body measurements in <span data-label>inches</span></caption>
+<thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th>${useDress?'<th>US dress</th>':''}</tr></thead><tbody>${tableRows}</tbody></table></div>
+<p class="fine">* L is for reference only. ${shop.provisional?'Preliminary size guide. Final fit testing is pending.':''} Between sizes? Size up.</p>`;
+const guide=`<section class="block narrow" id="size-guide">
+<div class="row"><h2>Size <em>guide</em></h2>${units}</div>
+<p>Keep the tape level and relaxed. Measure around the fullest part of your bust and hips, and the narrowest part of your waist.</p>`;
+export const chart=guide+matrix+finder+'</section>';
+export const quickChart=guide+finder+matrix+'</section>';
 
 const colorGroup=(second=false)=>`<div class="color-group" ${second?'id="other" hidden':''}>
  <p><b>${second?'Second shade':'Shade'}</b> &nbsp; <span class="swatch-name">${second?'Espresso':'Black'}</span></p>
