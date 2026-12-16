@@ -1,6 +1,6 @@
 {% assign cs_index = routes.root_url %}
-{% capture cs_backless %}{% if all_products['backless'].url != blank %}{{ all_products['backless'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
-{% capture cs_highback %}{% if all_products['highback'].url != blank %}{{ all_products['highback'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
+{% capture cs_backless %}{% if all_products['backless-sculpt-bodysuit'].url != blank %}{{ all_products['backless-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
+{% capture cs_highback %}{% if all_products['high-back-sculpt-bodysuit'].url != blank %}{{ all_products['high-back-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
 {% capture cs_creators %}{% if pages['creators'].url != blank %}{{ pages['creators'].url }}{% else %}{{ routes.root_url }}?view=creators{% endif %}{% endcapture %}
 {% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
 {% assign cs_handle = 'highback' %}
