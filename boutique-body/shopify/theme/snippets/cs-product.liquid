@@ -1,0 +1,65 @@
+{% assign cs_product_variant = product.selected_or_first_available_variant %}
+{% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.root_url }}#collection">Shop</a> / {{ product.title | escape }}</nav>
+  <div class="product">
+    <section class="gallery" aria-label="Product images">
+      <div class="stage" data-cs-gallery>
+        {% assign cs_image_count = 0 %}
+        {% for media in product.media %}
+          {% if media.media_type == 'image' %}
+            {% assign cs_image_count = cs_image_count | plus: 1 %}
+            {% assign cs_image_alt = media.alt | default: product.title %}
+            <figure class="frame" {% if cs_image_count > 1 %}hidden{% endif %}>
+              {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: cs_image_alt }}
+              {% if media.alt != blank %}<figcaption>{{ media.alt | escape }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+        {% endfor %}
+        {% if cs_image_count == 0 %}<div class="frame pending"><h3>Product photography coming soon</h3><p>We are preparing the approved product images for this style.</p></div>{% endif %}
+        {% if cs_image_count > 1 %}<div class="arrows"><button type="button" class="tool" data-cs-step="-1" aria-label="Previous image">←</button><button type="button" class="tool" data-cs-step="1" aria-label="Next image">→</button></div>{% endif %}
+      </div>
+      {% if cs_image_count > 1 %}<div class="thumbs" role="group" aria-label="Select a product image">{% assign cs_thumb_index = 0 %}{% for media in product.media %}{% if media.media_type == 'image' %}<button type="button" data-cs-slide="{{ cs_thumb_index }}" aria-label="View image {{ cs_thumb_index | plus: 1 }}" aria-pressed="{% if cs_thumb_index == 0 %}true{% else %}false{% endif %}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>{% assign cs_thumb_index = cs_thumb_index | plus: 1 %}{% endif %}{% endfor %}</div>{% endif %}
+    </section>
+    <section class="buy" id="buy">
+      <h1>{{ product.title | escape }}</h1>
+      <a class="rating" href="#reviews">Reviews · coming soon</a>
+      {% if product.price > 0 %}<div class="price">$39.99{% if product.compare_at_price_max > product.price %}<del>$54.99</del><span>Save $15</span>{% endif %}</div>{% else %}<div class="price">Price to be confirmed</div>{% endif %}
+      {% if product.description != blank %}<div class="desc">{{ product.description }}</div>{% else %}<p class="desc">Product details are being finalized. We will add confirmed fit, fabric and care information before launch.</p>{% endif %}
+      {% if product.price > 0 %}
+        <fieldset><legend>Choose your offer</legend>
+          <label class="offer"><input type="radio" name="cs-pack-{{ product.id }}" value="1" checked><b>1 piece</b><strong>$39.99</strong></label>
+          <label class="offer"><input type="radio" name="cs-pack-{{ product.id }}" value="2"><span><b>2 pieces</b> <span class="tag">BEST SELLER</span><small>Save $9.99 · Free U.S. shipping</small></span><strong>$69.99</strong></label>
+          <small class="fine">Preview offer only. The bundle discount will be activated before checkout opens.</small>
+        </fieldset>
+      {% endif %}
+      {% unless product.has_only_default_variant %}
+        <form class="cs-dynamic-form" data-cs-product-form="{{ product.id }}">
+          {% for option in product.options_with_values %}
+            <div class="color-group"><label for="cs-option-{{ product.id }}-{{ forloop.index0 }}"><b>{{ option.name | escape }}</b></label>
+              <select id="cs-option-{{ product.id }}-{{ forloop.index0 }}" data-cs-option="{{ forloop.index0 }}">{% for value in option.values %}<option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value | escape }}</option>{% endfor %}</select>
+            </div>
+          {% endfor %}
+          <input type="hidden" name="id" value="{{ cs_product_variant.id }}" data-cs-variant-id>
+          <script type="application/json" data-cs-variants>{{ product.variants | json }}</script>
+          <p class="fine" data-cs-variant-status aria-live="polite">Choose your options.</p>
+        </form>
+      {% else %}
+        <p class="fine">Size and shade options are being finalized for this style.</p>
+      {% endunless %}
+      <div class="row"><b>Size &amp; fit</b><a class="under" href="{{ cs_size_guide }}">Size guide</a></div>
+      {% if product.handle contains 'sculpt-seamless' %}<p class="fine">Available in the sizes and shades shown above. The model-specific measurement chart is being confirmed.</p>{% else %}<p class="fine">Confirmed measurements and fit guidance will be added before launch.</p>{% endif %}
+      <button type="button" class="btn add" disabled aria-disabled="true">Preview only · Checkout closed</button>
+      <p class="notice">No orders are accepted and no stock is reserved during this preview.</p>
+      <a class="protection" href="{{ cs_shipping }}#returns"><span><b>60-Day Fit Guarantee</b> — free size exchange</span></a>
+      <p class="fine">Payment options will be displayed when checkout is activated.</p>
+    </section>
+  </div>
+  <section class="block narrow" id="benefits"><p class="eyebrow">01 / The feel</p><h2>Designed around <em>your fit.</em></h2>{% if product.description != blank %}{{ product.description }}{% else %}<p>Confirmed product benefits will be added before launch.</p>{% endif %}</section>
+  <section class="block narrow" id="details"><p class="eyebrow">02 / Product details</p><h2>Details &amp; <em>composition</em></h2>{% if product.description contains '%' %}{{ product.description }}{% else %}<p>Fabric composition and care details will be shown here once confirmed for this style.</p>{% endif %}</section>
+  <section class="block narrow" id="size-guide"><p class="eyebrow">03 / Size &amp; fit</p><h2>Find your <em>fit.</em></h2><p>Choose only from the sizes listed in the product selector. Model-specific measurements are being verified and will be added before launch.</p><a class="under" href="{{ cs_size_guide }}">Open the size guide</a></section>
+  <section class="block narrow" id="delivery"><p class="eyebrow">04 / Delivery &amp; returns</p><h2>Considered from <em>first wear.</em></h2><p>Free size exchange within 60 days. Shipping methods, delivery estimates and full return conditions will be confirmed before orders open.</p><a class="under" href="{{ cs_shipping }}">Shipping &amp; returns details</a></section>
+  <section class="block narrow" id="faq"><p class="eyebrow">05 / Questions</p><h2>Good to <em>know.</em></h2><details><summary>Which size should I choose?</summary><p>Use only the sizes available in this product's selector. Product-specific measurements will be published when confirmed.</p></details><details><summary>How should I care for my bodysuit?</summary><p>Follow the garment care label. Confirmed care instructions will be added before launch.</p></details><details><summary>Can I exchange my size?</summary><p>Free size exchange within 60 days, subject to the final published return conditions.</p></details></section>
+  <section class="block narrow" id="reviews"><p class="eyebrow">06 / Community</p><h2>Reviews</h2><p>No customer reviews yet. Verified reviews will appear here after launch.</p></section>
+</div>
