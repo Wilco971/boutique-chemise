@@ -16,7 +16,7 @@ Boutique e-commerce américaine (anglais, prix en USD) vendant des **bodys gaina
 - Body dos nu (backless) seamless à bretelles fines, coupe string, nylon, maintien ventre + effet push-up fesses.
 - Référence interne fournisseur : SY11 — **ne pas afficher cette référence sur le site**.
 - Prix d'achat fournisseur : ¥10,80/pièce (≈ 1,50 $), MOQ 2 — information interne, **jamais affichée**.
-- Tailles : XS à 4XL/5XL côté fournisseur ; **la boutique met en avant XL, 2XL, 3XL, 4XL**.
+- Tailles : **la boutique propose TOUTES les tailles, de XS à 5XL** (correction du fondateur le 2026-12-16 : toutes les tailles doivent être proposées et achetables, pas seulement les grandes). La grande taille reste un point fort visuel de la marque (modèles grande taille dans la galerie, « Model wears size 2XL »), mais le sélecteur, la grille de mensurations et les stocks couvrent toute la gamme XS–5XL.
 - Couleurs fournisseur (12) : noir, couleur peau, marron, rose pâle, rose, gris-bleu, bordeaux, bleu, violet pâle, rouge vif, gris, rose vif. **Couleurs de lancement sur le site : Black, Espresso, Cappuccino** (tons peau nommés comme des tons de peau, façon SKIMS).
 - Avis fournisseur : 4,4/5, taux de réachat 46,6 % — ne pas recopier ces chiffres comme avis de la boutique ; la boutique démarre sans avis inventés (voir règle §6).
 - Photo réelle récupérée (fiche Alibaba du même fournisseur, modèle string grande taille seamless de la même famille) : https://s.alicdn.com/@sc04/kf/H0d7bffc28d614e33a5a4e15a6f35fc97M.jpg_200x200.jpg (200×200 : emplacements adaptés, pas de plein écran forcé).
@@ -35,12 +35,16 @@ Boutique e-commerce américaine (anglais, prix en USD) vendant des **bodys gaina
 
 Sur chaque fiche produit, **quand la cliente clique sur une taille, les mensurations de cette taille s'affichent automatiquement** juste sous le sélecteur : tour de poitrine (bust), tour de taille (waist), tour de hanches (hip), en **pouces avec bascule pouces/cm**. C'est un dispositif anti-retours : la cliente vérifie sa taille avant d'acheter. Le tableau de tailles complet (plus bas dans la page) doit afficher **exactement les mêmes chiffres** que l'affichage dynamique.
 
-Grille de mensurations de départ (pouces) — **provisoire**, elle sera remplacée par les mesures réelles des échantillons ; structure le code pour qu'elle soit modifiable en un seul endroit (un seul objet de données) :
+Grille de mensurations de départ (pouces) — **provisoire**, elle sera remplacée par les mesures réelles des échantillons ; structure le code pour qu'elle soit modifiable en un seul endroit (un seul objet de données). **La grille couvre TOUTES les tailles proposées, XS à 5XL**, et l'affichage dynamique au clic fonctionne pour chacune :
+- XS : Bust 31.5–33.5 | Waist 24–26 | Hip 34.5–36.5
+- S : Bust 33.5–35.5 | Waist 26–28 | Hip 36.5–38.5
+- M : Bust 35.5–38.5 | Waist 28–31.5 | Hip 38.5–41.5
 - L : Bust 38.5–41.5 | Waist 31.5–34.5 | Hip 41.5–44.5
 - XL : Bust 41.5–44.5 | Waist 34.5–37.5 | Hip 44.5–47.5
 - 2XL : Bust 44.5–47.5 | Waist 37.5–41 | Hip 47.5–50.5
 - 3XL : Bust 47.5–50.5 | Waist 41–44.5 | Hip 50.5–54
 - 4XL : Bust 50.5–54 | Waist 44.5–48 | Hip 54–57.5
+- 5XL : Bust 54–57.5 | Waist 48–51.5 | Hip 57.5–61
 
 Afficher aussi « Model wears size 2XL » (avec taille et mensurations du modèle) sur les visuels portés.
 
@@ -53,7 +57,7 @@ Lis **`modeles/etude-sites-concurrents-shapewear.md`** avant de coder : c'est l'
 3. **Galerie** : visuels portés par des modèles réellement grande taille, avant/après, images-détails numérotées façon Amazon (détail tissu, détail dos nu, détail fermeture).
 4. **Jauge de compression graphique** Light → Max positionnée sur le produit.
 5. **6 pictogrammes bénéfices** (tummy control, butt lift, invisible under clothes, all-day comfort, breathable, no rolling).
-6. **Tons peau nommés** et gamme XL–4XL présentée comme un fait, jamais comme une exception.
+6. **Tons peau nommés** et gamme complète XS–5XL présentée comme un fait, jamais comme une exception.
 7. **Avis filtrés par taille** (structure prête ; contenu réel uniquement, voir §6).
 8. **Section « fit » vidéo** : emplacement prévu pour des vidéos de créatrices sous le bloc achat.
 9. **FAQ** 5–6 questions : choix de taille, échange, délais US, lavage, retours.
@@ -99,7 +103,7 @@ La boutique n'a pas encore de nom : **c'est aussi toi, Astra, qui dois le trouve
 Le fondateur veut que tu prépares **tout** : pas seulement le site. Une fois le nom choisi par le fondateur parmi tes propositions vérifiées (§8) :
 
 ### Branding
-- **Logo de la boutique** : crée le logo de la marque (déclinaisons clair/sombre, favicon, version réseaux sociaux), simple, premium, lisible en petit sur mobile.
+- **Logo de la boutique** : crée un **vrai logo** — un symbole graphique propre à la marque PLUS le logotype — pas seulement le nom écrit dans une police (le fondateur a rejeté le nom simplement tapé en texte). Déclinaisons clair/sombre, favicon, version réseaux sociaux ; simple, premium, lisible en petit sur mobile.
 - **Création de la marque** : positionnement en une phrase, promesse cliente, ton de voix (exemples de phrases à utiliser / à éviter), univers visuel complet : palette (cohérente avec les tons peau du produit), typographies, style photo.
 - Livrable : `boutique-body/branding/charte-marque.md` + les fichiers du logo.
 
@@ -132,7 +136,16 @@ Le fondateur a vu la première vitrine et l'a jugée « pas assez poussée, pas 
 
 C'est un standard permanent : même structure sur toutes ses boutiques, seuls le nom, les liens et la langue changent.
 
-## 12. Travail enregistré dans GitHub (exigence du fondateur)
+## 12. Différenciation : animations et 3D (exigence du fondateur, 2026-12-16)
+
+Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a accès aux mêmes IA, on doit se démarquer avec des modèles de sites que personne ne peut recopier facilement — avec de la 3D. »** Le site ne doit donc pas être une fiche produit statique de plus :
+
+- **Couche immersive** : au moins un élément 3D/animé signature que les concurrents shapewear n'ont pas — par exemple un héros avec profondeur et parallaxe avancée, une silhouette 3D interactive (Three.js/WebGL) qui réagit au toucher/à la souris et montre les zones sculptées, des transitions de sections cinématiques, un avant/après manipulable au doigt.
+- **LE MODÈLE IMPOSÉ pour la forme immersive : le site « MUTO ONE »** — un modèle que le fondateur a lui-même repéré, partagé et validé (produit en très grand au centre, nom de marque en énorme typographie derrière le produit, défilement cinématique, sections révélées comme un film ; c'est le même langage déjà appliqué à sa boutique GUMBOUM). **Copie fidèlement sa composition et son rythme**, en l'adaptant au produit : la silhouette et le body à la place du casque, la marque de la boutique en typographie géante derrière. Les autres références du fondateur (interfaces animées façon Awwwards, 3D temps réel Three.js dans une page) servent à égaler le niveau, pas à changer de modèle.
+- **Garde-fou performance** : la 3D ne doit pas tuer la conversion mobile — chargement progressif, repli statique élégant si WebGL indisponible, Lighthouse mobile ≥ 90 maintenu sur la fiche produit. L'effet « waouh » sert la vente, jamais l'inverse.
+- Le fichier `boutique-body/modeles/references-3d-animations.md` (déposé par le coordinateur) détaille les références et ce qu'il faut en retenir.
+
+## 13. Travail enregistré dans GitHub (exigence du fondateur)
 
 **Tout ton travail doit être enregistré dans GitHub** (dépôt `boutique-chemise`, dossier `boutique-body/`, branche `site-body-astra`) au fur et à mesure, pas seulement à la fin :
 
