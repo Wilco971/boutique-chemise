@@ -39,7 +39,7 @@ Traduction fidèle :
 > 2. L'IA écrit le script complet
 > 3. La voix off est générée automatiquement
 > 4. Les sous-titres sont générés
-> 5. Les素材 (images/vidéos d'illustration) sont trouvés et placés automatiquement
+> 5. Les images et vidéos d'illustration sont trouvées et placées automatiquement
 > 6. Tout est monté, le produit fini t'est livré directement
 > Une seule chaîne de production, bouclée en quelques minutes.
 > Avant, il fallait ouvrir cinq ou six outils, chacun payant, et ça prenait du temps. Maintenant tout est intégré au même endroit, gratuit, sans limite.
@@ -73,12 +73,12 @@ Enregistrement d'écran de 41 secondes (images extraites archivées) :
 ## 4. Ce que l'outil fait VRAIMENT — d'après son README GitHub [GitHub]
 
 ### Le pipeline
-Entrée : un **thème ou un mot-clé** (ou un script personnalisé). L'outil enchaîne automatiquement : génération du script par un LLM → recherche et téléchargement de素材 → voix off → sous-titres → musique de fond → montage et rendu final. Génération **par lots** possible (plusieurs vidéos d'un coup), historique des tâches et progression par étape. Quatre modes d'usage : **interface web (WebUI), API, CLI et « AI Agent »**.
+Entrée : un **thème ou un mot-clé** (ou un script personnalisé). L'outil enchaîne automatiquement : génération du script par un LLM → recherche et téléchargement des images/vidéos d'illustration → voix off → sous-titres → musique de fond → montage et rendu final. Génération **par lots** possible (plusieurs vidéos d'un coup), historique des tâches et progression par étape. Quatre modes d'usage : **interface web (WebUI), API, CLI et « AI Agent »**.
 
 ### Les modèles (script)
 Le script est écrit par un LLM au choix de l'utilisateur, via sa propre clé API : OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Kimi/Moonshot, Qwen (Alibaba), Azure OpenAI, xAI Grok, MiniMax, Ollama en local, plus une longue liste de passerelles compatibles OpenAI (OpenRouter, LiteLLM, OneAPI, etc.). **L'outil lui-même est gratuit, mais les appels LLM passent par les clés de l'utilisateur** — coût réel selon le fournisseur choisi.
 
-### Les素材 (images et vidéos d'illustration)
+### Les images et vidéos d'illustration (素材)
 - Banques libres via API : **Pexels (gratuit), Pixabay (gratuit), Coverr**, et une plateforme chinoise (Aigei).
 - Fichiers **locaux** de l'utilisateur (ses propres images/vidéos).
 - Génération d'images : services compatibles OpenAI, ou un service local SDXL fourni avec le projet.
@@ -115,11 +115,11 @@ Figélia vend des **vidéos UGC photoréalistes produites par une figure IA** (l
 **Ce que ce pipeline peut apporter ou inspirer à Figélia :**
 - **Le schéma d'usine complète en open source** : un seul enchaînement thème → script LLM → voix →素材 → sous-titres → musique → rendu → **publication automatique TikTok/Instagram/YouTube Shorts**. C'est exactement le type de chaîne que Figélia doit industrialiser ; ici elle existe, gratuite, sous licence MIT (réutilisable même commercialement), en Python, avec API et CLI — donc pilotable par les agents de Wilco.
 - **La génération par lots et l'historique des tâches** : modèle à copier pour produire les vidéos quotidiennes des abonnés en série, avec suivi d'avancement par étape.
-- **Les briques gratuites ou quasi gratuites** : Edge TTS (voix off sans clé), Whisper local (sous-titres), Pexels/Pixabay (素材 d'appoint), FFmpeg (montage) — utiles pour les vidéos d'ambiance, les B-rolls et les contenus secondaires de Figélia, à coût marginal nul.
+- **Les briques gratuites ou quasi gratuites** : Edge TTS (voix off sans clé), Whisper local (sous-titres), Pexels/Pixabay (illustrations d'appoint), FFmpeg (montage) — utiles pour les vidéos d'ambiance, les B-rolls et les contenus secondaires de Figélia, à coût marginal nul.
 - **La publication automatique multi-plateformes** avec titres/hashtags générés par LLM : brique directement transposable à la distribution Figélia et aux réseaux de Skyvant.
 
 **Ses limites évidentes face à Figélia :**
-- **Aucun avatar UGC** : l'outil assemble des素材 de banques d'images avec une voix off ; il n'y a **personne qui parle face caméra**, pas de visage récurrent, pas de synchronisation labiale d'un personnage. Or c'est précisément le produit Figélia (une figure photoréaliste qui présente et vend). MoneyPrinterTurbo ne remplace ni HeyGen, ni Arcads, ni la génération d'avatars.
+- **Aucun avatar UGC** : l'outil assemble des images de banques d'images avec une voix off ; il n'y a **personne qui parle face caméra**, pas de visage récurrent, pas de synchronisation labiale d'un personnage. Or c'est précisément le produit Figélia (une figure photoréaliste qui présente et vend). MoneyPrinterTurbo ne remplace ni HeyGen, ni Arcads, ni la génération d'avatars.
 - **Rendu générique** : les vidéos produites se ressemblent toutes (stock + voix de synthèse + gros sous-titres) — le format saturé des chaînes « faceless » automatisées, à l'opposé du positionnement premium et personnalisé de Figélia.
 - **Coûts cachés** : hors Edge TTS, chaque maillon de qualité (LLM, voix premium type ElevenLabs, génération vidéo Kling/Veo) passe par les clés et abonnements de l'utilisateur.
 - **Publication pensée Chine d'abord** dans le post (Douyin, Kuaishou, WeChat) ; le dépôt couvre TikTok/Instagram/Shorts, mais la conformité (droits des素材, règles des plateformes sur le contenu automatisé de masse) reste à la charge de l'exploitant.
