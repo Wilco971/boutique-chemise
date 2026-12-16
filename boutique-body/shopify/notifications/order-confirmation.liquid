@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We received your order {{ order_name | escape }}</title></head>
+<body style="margin:0;background:#f5eee7;color:#311f19;font:16px/1.6 Arial,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden">Check your styles, shades, sizes and delivery address.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
+<table role="presentation" width="100%" style="max-width:580px;background:#fffdf9" cellspacing="0" cellpadding="0">
+<tr><td style="padding:32px 28px 20px;text-align:center;border-bottom:1px solid #dacdc2">
+{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url | escape }}" width="235" alt="CurveSonnet" style="max-width:100%;height:auto">
+{% else %}<span style="font:30px Georgia,serif;letter-spacing:1px">CURVESONNET</span>{% endif %}
+</td></tr>
+<tr><td style="padding:12px 28px 36px">
+<h1 style="font:34px/1.15 Georgia,serif;letter-spacing:-1px">We received your order {{ order_name | escape }}</h1>
+<p>Hi{% if customer.first_name != blank %} {{ customer.first_name | escape }}{% endif %},</p>
+<p>Thanks for choosing CurveSonnet. We’ll send you a tracking update when your order ships.</p>
+{% if has_pending_payment %}<p><strong>Payment is pending.</strong> Check the order details for the next step.</p>{% endif %}
+<table width="100%" cellspacing="0" cellpadding="0">
+{% for line in subtotal_line_items %}
+<tr><td style="padding:12px 0;border-bottom:1px solid #dacdc2">{{ line.title | escape }} × {{ line.quantity }}
+{% if line.variant.title != blank and line.variant.title != 'Default Title' %}<br><small>{{ line.variant.title | escape }}</small>{% endif %}</td>
+<td align="right" style="border-bottom:1px solid #dacdc2">{{ line.final_line_price | money }}</td></tr>
+{% endfor %}
+<tr><td>Subtotal</td><td align="right">{{ subtotal_price | money }}</td></tr>
+{% if requires_shipping %}<tr><td>Shipping</td><td align="right">{{ shipping_price | money }}</td></tr>{% endif %}
+<tr><td>Tax</td><td align="right">{{ tax_price | money }}</td></tr>
+<tr><td><strong>Order total</strong></td><td align="right"><strong>{{ total_price | money_with_currency }}</strong></td></tr>
+</table>
+{% if shipping_address %}<h2 style="font:22px Georgia,serif">Shipping address</h2>{{ shipping_address | format_address }}{% endif %}
+{% if order_status_url %}<a href="{{ order_status_url | escape }}" style="display:inline-block;background:#311f19;color:#fffdf9;text-decoration:none;padding:12px 20px;border-radius:26px">View order details</a>{% endif %}
+</td></tr>
+<tr><td style="padding:24px 28px;background:#ebd6c6">
+<strong>60-Day Fit Guarantee</strong>
+<p style="margin:6px 0">Try your bodysuit on over underwear with the tags and hygiene seal intact. Request a free size exchange or a refund on an eligible return within 60 days of delivery.</p>
+{% if shop.email %}<p>Questions? <a style="color:#311f19" href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a></p>{% endif %}
+</td></tr>
+</table></td></tr></table></body></html>

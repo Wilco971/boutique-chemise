@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-US"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your shipment for {{ order_name | escape }}</title></head>
+<body style="margin:0;background:#f5eee7;color:#311f19;font:16px/1.6 Arial,sans-serif">
+<div style="display:none;max-height:0;overflow:hidden">See the items in your shipment and available tracking information.</div>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center">
+<table role="presentation" width="100%" style="max-width:580px;background:#fffdf9" cellspacing="0" cellpadding="0">
+<tr><td style="padding:32px 28px 20px;text-align:center;border-bottom:1px solid #dacdc2">
+{% if shop.email_logo_url %}<img src="{{ shop.email_logo_url | escape }}" width="235" alt="CurveSonnet" style="max-width:100%;height:auto">
+{% else %}<span style="font:30px Georgia,serif;letter-spacing:1px">CURVESONNET</span>{% endif %}
+</td></tr>
+<tr><td style="padding:12px 28px 36px">
+<h1 style="font:34px/1.15 Georgia,serif;letter-spacing:-1px">Your shipment for {{ order_name | escape }}</h1>
+<p>Hi{% if customer.first_name != blank %} {{ customer.first_name | escape }}{% endif %},</p>
+<p>Here’s what’s in this shipment.</p>
+<ul>
+{% for part in fulfillment.fulfillment_line_items %}
+<li>{{ part.line_item.title | escape }}{% if part.line_item.variant.title != blank and part.line_item.variant.title != 'Default Title' %} · {{ part.line_item.variant.title | escape }}{% endif %} × {{ part.quantity }}</li>
+{% endfor %}
+</ul>
+{% if fulfillment.tracking_company != blank %}<p>Carrier · {{ fulfillment.tracking_company | escape }}</p>{% endif %}
+{% for number in fulfillment.tracking_numbers %}
+{% assign link = fulfillment.tracking_urls[forloop.index0] %}
+<p>{% if link != blank %}<a style="color:#713723" href="{{ link | escape }}">Track package {{ number | escape }}</a>{% else %}Tracking number · {{ number | escape }}{% endif %}</p>
+{% endfor %}
+{% if fulfillment.estimated_delivery_at %}<p>Estimated delivery · {{ fulfillment.estimated_delivery_at | date: "%B %d, %Y" }}</p>{% endif %}
+{% if order_status_url %}<a href="{{ order_status_url | escape }}" style="display:inline-block;background:#311f19;color:#fffdf9;text-decoration:none;padding:12px 20px;border-radius:26px">View order details</a>{% endif %}
+</td></tr>
+<tr><td style="padding:24px 28px;background:#ebd6c6">
+<strong>60-Day Fit Guarantee</strong>
+<p style="margin:6px 0">Try your bodysuit on over underwear with the tags and hygiene seal intact. Request a free size exchange or a refund on an eligible return within 60 days of delivery.</p>
+{% if shop.email %}<p>Questions? <a style="color:#311f19" href="mailto:{{ shop.email | escape }}">{{ shop.email | escape }}</a></p>{% endif %}
+</td></tr>
+</table></td></tr></table></body></html>
