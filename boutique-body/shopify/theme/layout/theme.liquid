@@ -2,11 +2,11 @@
 <html lang="en-US"><head>
 {% assign cs_slug = template.name %}
 {% if template.name == 'index' and template.suffix != blank %}{% assign cs_slug = template.suffix %}
-{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}
+{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}{% if product.handle == 'backless-sculpt-bodysuit' %}{% assign cs_slug = 'backless' %}{% elsif product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_slug = 'highback' %}{% endif %}
 {% elsif template.name == 'page' %}{% assign cs_slug = page.handle %}{% endif %}
 {% assign cs_index = routes.root_url %}
-{% capture cs_backless %}{% if all_products['backless'].url != blank %}{{ all_products['backless'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
-{% capture cs_highback %}{% if all_products['highback'].url != blank %}{{ all_products['highback'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
+{% capture cs_backless %}{% if all_products['backless-sculpt-bodysuit'].url != blank %}{{ all_products['backless-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
+{% capture cs_highback %}{% if all_products['high-back-sculpt-bodysuit'].url != blank %}{{ all_products['high-back-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
 {% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
 {% capture cs_story %}{% if pages['story'].url != blank %}{{ pages['story'].url }}{% else %}{{ routes.root_url }}?view=story{% endif %}{% endcapture %}
 {% capture cs_creators %}{% if pages['creators'].url != blank %}{{ pages['creators'].url }}{% else %}{{ routes.root_url }}?view=creators{% endif %}{% endcapture %}
@@ -91,7 +91,7 @@
 "live":{% if settings.prelaunch == false %}true{% else %}false{% endif %},
 "currency":{{ cart.currency.iso_code | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},
 "pair":{{ settings.pair_ready | json }},"three":{{ settings.use_three | json }},"tints":{{ settings.tints | json }},
-"variants":{"backless":[{% for v in all_products['backless'].variants %}{"id":{{ v.id | json }},"size":{{ v.option2 | escape | json }},"color":{{ v.option1 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"highback":[{% for v in all_products['highback'].variants %}{"id":{{ v.id | json }},"size":{{ v.option2 | escape | json }},"color":{{ v.option1 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+"variants":{"backless":[{% for v in all_products['backless-sculpt-bodysuit'].variants %}{"id":{{ v.id | json }},"size":{{ v.option1 | escape | json }},"color":{{ v.option2 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"highback":[{% for v in all_products['high-back-sculpt-bodysuit'].variants %}{"id":{{ v.id | json }},"size":{{ v.option2 | escape | json }},"color":{{ v.option1 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
 </script>
 <script>window.Curve=JSON.parse(document.getElementById('cs-config').textContent);</script>
 <script src="{{ 'store.js' | asset_url }}" defer></script>
