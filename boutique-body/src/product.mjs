@@ -26,14 +26,17 @@ function gallery(k,p) {
   [p.cut,model?caption(model):'AI illustration · Final fit may vary',model?modelPhoto(model).replace('loading="lazy"','fetchpriority="high"'):photo(k,p.name+' in Black',true),'main-shot'],
   ...(p.comparison?[['Before & after','Same outfit, with and without the bodysuit',`<img loading="lazy" src="assets/${p.comparison}" alt="With and without the bodysuit" width="1000" height="1250">`,'']]:[]),
   [low?'Under a dress':'Product photo',low?'AI styling idea · Low-back satin':'Style reference · Shown with a bra',low?photo('dress','Low-back satin styling idea'):'<img loading="lazy" width="800" height="800" src="assets/highback-reference.webp" alt="Open bust and short leg in two shades">',low?'':'reference'],
-  ['01 · Fabric','01 / Seamless knit · AI detail illustration',photo(k,'Detail of the seamless fabric'),'detail fabric '+k],
+  ['01 · Fabric','01 / Fabric shades · AI illustration',photo('fabric','Illustration of the three fabric shades'),'fabric'],
   [low?'02 · Low back':'02 · Open bust',low?'02 / Slim straps and low back · AI illustration':'02 / Wear your own bra · AI illustration',photo(k,p.cut+' construction'),'detail cut '+k],
   p.closure?['03 · Closure','03 / Closure',modelPhoto(p.closure),'']:['03 · Closure','03 / Closure · Sample photo pending',`<div class="pending">${icon('ruler')}<h3>Closure detail</h3><p>We’ll show the fastening here after sample review.</p></div>`,'']
  ];
  return `<section class="gallery" aria-label="Product images">
  <div class="stage">${images.map(([,label,img,cls],i)=>`<figure class="frame ${cls}" ${i?'hidden':''}>${img}<figcaption>${label}</figcaption></figure>`).join('')}
  ${saveButton(k)}<div class="arrows"><button type="button" data-step="-1" class="tool" aria-label="Previous image">${icon('left')}</button><button type="button" data-step="1" class="tool" aria-label="Next image">${icon('arrow')}</button></div></div>
- <div class="thumbs">${images.map(([t],i)=>`<button type="button" data-slide="${i}" aria-pressed="${i===0}">${t}</button>`).join('')}</div></section>`;
+ <div class="thumbs" role="group" aria-label="Select an image">${images.map(([t,,img,cls],i)=>{
+    const preview=img.startsWith('<img')?img.replace(/alt="[^"]*"/,'alt=""').replace(/sizes="[^"]*"/,'sizes="80px"').replace('fetchpriority="high"','loading="lazy"'):icon('ruler');
+    return `<button type="button" aria-label="${t}" title="${t}" data-slide="${i}" aria-pressed="${i===0}"><span class="${cls==='main-shot'?'cover':cls}" aria-hidden="true">${preview}</span></button>`;
+  }).join('')}</div></section>`;
 }
 function buying(k,p) {
  const count=p.reviews.length;
@@ -61,8 +64,14 @@ export function product(k) {
  return `<div class="wrap"><nav class="crumb" aria-label="Breadcrumb">${link('index.html','Home')} / ${link('index.html#collection','Bodysuits')} / ${p.cut}</nav>
  <div class="product">${gallery(k,p)}${buying(k,p)}</div></div>
  ${aims}
- <section class="block wrap fit-videos"><div><p class="eyebrow">How it fits</p><h2>Real women,<br><em>real fits.</em></h2><p>${p.line}</p>${link('creators.html','Join our creator program '+icon('arrow'),'under')}</div>
- <div class="screen">${p.videos.length?p.videos.map(video).join(''):'<p>Creator try-ons and before &amp; after videos are coming after wear testing.</p>'}</div></section>
+ <section class="block wrap fit-videos"><div><p class="eyebrow">How it fits</p>
+ <h2>${p.videos.length?'Real women,<br><em>real fits.</em>':k==='backless'?'For low-back<br><em>dresses.</em>':'For jeans<br><em>and knits.</em>'}</h2>
+ <p>${p.line}</p>
+ ${p.videos.length?'':'<p class="fine">Creator try-ons and before &amp; after videos will follow wear testing.</p>'}
+ ${link('creators.html','Join our creator program '+icon('arrow'),'under')}</div>
+ ${p.videos.length?`<div class="screen">${p.videos.map(video).join('')}</div>`:
+ `<div class="outfit">${k==='backless'?photo('evening','Low-back evening dress'):photo('day','Tank top and jeans')}<small class="credit">AI styling illustration</small></div>`}
+ </section>
 ${p.fitPhotos.length?`<div class="wrap grid">${p.fitPhotos.map(m=>`<figure>${modelPhoto(m)}<figcaption>${caption(m)}</figcaption></figure>`).join('')}</div>`:''}
  ${chart}
  <div class="why"><h2>Why shop with us?</h2><div class="wrap"><p>XL–4XL with measurements by size</p><p>Black, Espresso &amp; Cappuccino</p><p>60 days to exchange or return</p></div></div>

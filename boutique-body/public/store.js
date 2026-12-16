@@ -93,6 +93,7 @@ function drawBag(){
   $('.bag').setAttribute('aria-label','Shopping bag, '+count+' items');
   $('#items').innerHTML=count?html+`<div class="row"><strong>Subtotal</strong><strong>${money(total)}</strong></div>
     <p>${total>=prices.freeShipping?'Your bag qualifies for free U.S. shipping.':money(prices.freeShipping-total)+' away from free U.S. shipping.'}</p>
+    <div class="shipping-meter" aria-hidden="true"><span style="width:${Math.min(100,total*100/prices.freeShipping)}%"></span></div>
     <p class="fine">60-Day Fit Guarantee — free size exchange or refund</p>
     <p class="notice">Preview only. Checkout is closed and no stock is reserved.</p>
     <button class="btn" id="continue">Continue shopping</button>`:'<p>Your bag is empty.</p>'+keepShopping;
@@ -208,6 +209,12 @@ if($('.buy')){
   }
   slides.forEach((b,i)=>b.onclick=()=>show(i));
   $$('[data-step]').forEach(b=>b.onclick=()=>show(current+Number(b.dataset.step)));
+  $('.gallery')?.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();
+    show(current+(e.key==='ArrowRight'?1:-1));
+    if(e.target.closest('.thumbs'))slides[current].focus({preventScroll:true});
+  });
   let x=0,y=0;
   $('.stage')?.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});
   $('.stage')?.addEventListener('touchend',e=>{
@@ -225,6 +232,10 @@ if($('.buy')){
     if(home){refreshQuick();return;}
     const figure=$('.main-shot'),img=$('img',figure);
     const model=models[key][name];
+    const thumb=$('.thumbs .cover img');
+    thumb.removeAttribute('srcset');
+    thumb.src='assets/'+(model?.file||(key+(name==='Black'?'-sm.webp':'-shades.webp')));
+    thumb.dataset.tone=model?'Black':name;
     $('figcaption',figure).textContent=model?
       'Model wears size '+model.size+' · '+model.height+' · Bust / waist / hip '+model.measurements+' in':
       name+' · AI illustration · Final fit may vary';
