@@ -12,15 +12,15 @@ const {writeFileSync}=require('node:fs');
      c.width=680;c.height=880;
      const render=createGarment(c);
      if(!render)throw Error('WebGL is required to generate the static illustrations.');
-     window.drawPoster=(tone,angle)=>{
-       render(...window.cutViews[angle],window.cutShades[tone]);
+     window.drawPoster=(style,tone,angle)=>{
+       render(...window.cutViews[style][angle],window.cutShades[tone],style);
        return c.toDataURL('image/webp',.91).split(',')[1];
      };
    });
-   for(const tone of ['Black','Cappuccino','Espresso']){
+   for(const style of ['backless','highback'])for(const tone of ['Black','Cappuccino','Espresso']){
      for(let angle=0;angle<4;angle++){
-       const data=await p.evaluate(([t,a])=>drawPoster(t,a),[tone,angle]);
-       writeFileSync(`public/assets/form-${tone.toLowerCase()}-${angle}.webp`,Buffer.from(data,'base64'));
+       const data=await p.evaluate(([s,t,a])=>drawPoster(s,t,a),[style,tone,angle]);
+       writeFileSync(`public/assets/form-${style==='backless'?'':'highback-'}${tone.toLowerCase()}-${angle}.webp`,Buffer.from(data,'base64'));
      }
    }
  }finally{await b.close()}

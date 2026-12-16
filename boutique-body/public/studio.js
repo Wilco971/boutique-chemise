@@ -41,7 +41,7 @@
     if(!paint){showStill();return;}
     cancelAnimationFrame(frame);
     const start=performance.now(),from=view.slice(),dye=material.slice();
-    const to=window.cutViews[angle].slice();
+    const to=window.cutViews.backless[angle].slice();
     to[0]=from[0]+shortest(to[0]-from[0]);
     function step(now){
       const t=reduced.matches?1:clamp((now-start)/duration);
@@ -113,7 +113,7 @@
   canvas.addEventListener('pointermove',e=>{
     if(grab?.id!==e.pointerId)return;
     view[0]=grab.from+(e.clientX-grab.x)*twoPi/canvas.clientWidth;
-    const distances=window.cutViews.map(v=>Math.abs(shortest(v[0]-view[0])));
+    const distances=window.cutViews.backless.map(v=>Math.abs(shortest(v[0]-view[0])));
     const index=distances.indexOf(Math.min(...distances));
     if(index!==angle)select(index);
     cancelAnimationFrame(frame);
@@ -129,7 +129,7 @@
       canvas.height=narrow?660:880;
       paint=window.createGarment(canvas);
       if(!paint)return fallback();
-      view=window.cutViews[angle].slice();
+      view=window.cutViews.backless[angle].slice();
       material=window.cutShades[tone].slice();
       draw();
       poster.hidden=true;
@@ -185,7 +185,7 @@
       const r=studio.getBoundingClientRect();
       const p=clamp((innerHeight-r.top)/Math.min(innerHeight*.68,r.height*.84));
       if(p!==studioY){
-        view[0]=window.cutViews[0][0]+2.88*(1-p)*(1-p);
+        view[0]=window.cutViews.backless[0][0]+2.88*(1-p)*(1-p);
         draw();
         studioY=p;
         if(p===1)seen=true;
