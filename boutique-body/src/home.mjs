@@ -51,6 +51,10 @@ function card(k) {
         <div class="portrait">${photo(k,p.cut+' silhouette in Black, AI illustration')}</div>
         <div class="styled" hidden>${photo(low?'dress':'day',low?'Styling with a low-back satin dress':'Styling with denim and a tank top')}</div>
       </a>
+      <label class="compare-handle" hidden>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal ${p.name} under the styling illustration">
+        <span aria-hidden="true">${icon('left')}${icon('arrow')}</span>
+      </label>
       <button class="shop-fast" data-quick="${k}" aria-label="Quick shop ${p.name}">${icon('plus')} Quick shop</button>
     </div>
     <div class="row"><a href="${k}.html" data-detail><h3>${p.name}</h3></a><b>${usd(prices.single)}</b></div>
@@ -64,7 +68,7 @@ function card(k) {
 const compare=`<section id="collection" class="wrap block">
   <div class="row"><div><p class="eyebrow">The collection</p><h2>Choose your <em>cut.</em></h2></div>
     <div class="switch" role="group" aria-label="Collection view">
-      <button data-view="cut" aria-pressed="true">Bodysuits</button><button data-view="look" aria-pressed="false">Styled</button>
+      <button data-view="cut" aria-pressed="true">Bodysuits</button><button data-view="look" aria-pressed="false">Styled</button><button data-view="compare" aria-pressed="false">Compare</button>
     </div>
   </div>
   <div class="grid">${keys.map(card).join('')}</div>
@@ -110,4 +114,4 @@ const quick=drawer('quick','Quick shop',`<div class="buy">
   </div></div>
   ${configurator(true)}</div>`);
 const guide=drawer('fit-guide','Find my size',quickChart);
-export const home=hero+trust+compare+studio(true)+shadeEdit+how+quick+guide;
+export const home=hero+trust+studio(true)+compare+shadeEdit+how+quick+guide;

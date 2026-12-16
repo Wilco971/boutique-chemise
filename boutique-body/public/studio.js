@@ -13,7 +13,7 @@
   const shortest=a=>a-twoPi*Math.round(a/twoPi);
   const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t);
   let frame=0,paint=null,grab=null,seen=false,ready=false;
-  let tone='Black',angle=0,view,material,studioY=0;
+  let tone='Black',angle=0,view,material,studioY=-1;
   let pending=false,mx=0,my=0,tx=0,ty=0;
   const label=studio.querySelector('.tone-label');
   const shop=studio.querySelector('#studio-shop');
@@ -70,7 +70,16 @@
     tone=next;
     label.textContent=tone;
     tones.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fabric===tone)));
-    moveTo(380);
+    if(!paint){showStill();return;}
+    cancelAnimationFrame(frame);
+    const start=performance.now(),from=material.slice();
+    function dye(now){
+      const t=reduced.matches?1:clamp((now-start)/360);
+      material=mix(from,window.cutShades[tone],t);
+      draw();
+      if(t<1)frame=requestAnimationFrame(dye);
+    }
+    dye(start);
   }
   function syncShade(){
     const b=shadePicker.querySelector('[aria-pressed=true]:is([data-shade],[data-color])');
@@ -97,6 +106,7 @@
     if(!paint||!e.isPrimary||e.button!==0)return;
     seen=true;
     cancelAnimationFrame(frame);
+    material=window.cutShades[tone].slice();
     canvas.setPointerCapture(e.pointerId);
     grab={x:e.clientX,from:view[0],id:e.pointerId};
   });
@@ -171,7 +181,7 @@
     if(!seen&&paint&&!grab){
       const r=studio.getBoundingClientRect();
       const p=clamp((innerHeight-r.top)/Math.min(innerHeight*.68,r.height*.84));
-      if(p!==studioY||p===0){
+      if(p!==studioY){
         view[0]=window.cutViews[0][0]+2.88*(1-p)*(1-p);
         draw();
         studioY=p;

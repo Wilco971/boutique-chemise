@@ -89,7 +89,10 @@ function drawBag(){
       ${qty}<button data-op="plus" data-id="${i}" aria-label="Increase quantity" ${qty===99?'disabled':''}>+</button>
       <button class="under" data-op="remove" data-id="${i}">Remove</button></div>`,colors);
   }).join('');
-  $('#count').textContent=count||'';
+  const badge=$('#count');
+  badge.textContent=count||'';
+  if(count&&!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    badge.animate?.([{transform:'scale(.7)'},{transform:'scale(1.3)'},{transform:'scale(1)'}],{duration:320});
   $('.bag').setAttribute('aria-label','Shopping bag, '+count+' items');
   $('#items').innerHTML=count?html+`<div class="row"><strong>Subtotal</strong><strong>${money(total)}</strong></div>
     <p>${total>=prices.freeShipping?'Your bag qualifies for free U.S. shipping.':money(prices.freeShipping-total)+' away from free U.S. shipping.'}</p>
@@ -260,6 +263,7 @@ if($('.buy')){
   const pair=$('[name=pack][value="2"]');
   function packChanged(){
     $('#other').hidden=!pair.checked;
+    $('.buy').classList.toggle('pair',pair.checked);
     $('#amount').textContent=money(pair.checked?prices.pair:prices.single);
     if(home)refreshQuick();
     else if(!pair.checked)chooseShade(0,colors[0]);
@@ -404,6 +408,8 @@ function setupShowcase(shop){
   function setView(look){
     $$('[data-view]').forEach(b=>pressed(b,b.dataset.view===look));
     cards.forEach(card=>{
+      card.classList.toggle('comparing',look==='compare');
+      $('.compare-handle',card).hidden=look!=='compare';
       $('.portrait',card).hidden=look==='look';
       $('.styled',card).hidden=look!=='look';
     });
@@ -411,6 +417,12 @@ function setupShowcase(shop){
   $$('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
   for (const card of cards){
     const id=card.dataset.card;
+    const reveal=$('.compare-handle input',card);
+    reveal.oninput=()=>{
+      card.style.setProperty('--divide',reveal.value+'%');
+      reveal.setAttribute('aria-valuetext',reveal.value+'% bodysuit, '+(100-reveal.value)+'% styled');
+    };
+    reveal.oninput();
     const img=$('.portrait img',card),original=img.srcset;
     const buttons=$$('[data-color]',card);
     for(const button of buttons)button.onclick=()=>{
