@@ -124,6 +124,9 @@
   canvas.addEventListener('webglcontextrestored',start);
   function start(){
     try{
+      const narrow=studio.querySelector('.viewport').clientWidth<330;
+      canvas.width=narrow?510:680;
+      canvas.height=narrow?660:880;
       paint=window.createGarment(canvas);
       if(!paint)return fallback();
       view=window.cutViews[angle].slice();
@@ -157,9 +160,9 @@
       if(!entries.some(x=>x.isIntersecting))return;
       lazy.disconnect();
       load();
-    },{rootMargin:'380px 0px'});
-    lazy.observe(studio);
-  }else load();
+    },{rootMargin:'64px 0px'});
+    lazy.observe(studio.querySelector('.viewport'));
+  }else studio.addEventListener('pointerenter',load,{once:true});
   document.querySelectorAll('.view-3d').forEach(a=>a.addEventListener('click',load));
   function compose(){
     pending=false;

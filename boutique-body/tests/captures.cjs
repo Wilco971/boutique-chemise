@@ -16,6 +16,11 @@ async function shot(p,name){
     const wide=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
     await wide.goto(base);
     await shot(wide,'desktop');
+    await wide.click('.campaign .view-3d');
+    await wide.waitForSelector('#studio[data-mode]');
+    await wide.click('[data-fabric="Espresso"]');
+    await wide.click('[data-angle="2"]');
+    await shot(wide,'studio');
     await wide.goto(base+'backless.html');
     await shot(wide,'dos-nu');
     const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});
@@ -25,6 +30,9 @@ async function shot(p,name){
     await shot(p,'soiree');
     await p.tap('[data-move="1"]');
     await shot(p,'jour');
+    await p.click('[data-view="compare"]');
+    await p.evaluate(()=>document.querySelector('#collection').scrollIntoView());
+    await shot(p,'comparer');
     await p.goto(base+'backless.html?pack=2&shade=Cappuccino&second=Espresso&size=2XL');
     await p.tap('.live [data-unit="cm"]');
     await p.evaluate(()=>window.scrollTo(0,document.querySelector('fieldset').getBoundingClientRect().top+scrollY-20));

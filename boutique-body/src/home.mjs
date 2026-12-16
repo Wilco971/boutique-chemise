@@ -23,7 +23,7 @@ const hero=`<section class="hero" aria-label="Collection highlights" aria-rolede
     return `<div class="scene ${image}" aria-label="${i+1} of ${campaign.length}" role="group" aria-roledescription="slide" ${i?'hidden':''}>
     ${i?photo(image,alt+' · AI campaign illustration',false,'(max-width:799px) 170vw, 100vw'):
     `<div class="billboard" aria-hidden="true"><img src="assets/lettering.svg" alt="" width="1014" height="110"></div>
-    <img class="hero-model" width="1024" height="1536" src="assets/muse.webp" srcset="assets/muse-sm.webp 660w, assets/muse.webp 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="${alt} · AI illustration" fetchpriority="high">
+    <picture><source media="(max-width:480px)" srcset="assets/muse-sm.webp" width="660" height="990"><img class="hero-model" width="1024" height="1536" src="assets/muse.webp" srcset="assets/muse-sm.webp 660w, assets/muse.webp 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="${alt} · AI illustration" fetchpriority="high"></picture>
     ${studioLaunch}`}
     <div class="hero-copy"><p class="eyebrow">${label} <span></span> XS–5XL</p>
     <${h}>${heading}</${h}>

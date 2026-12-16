@@ -74,12 +74,15 @@ window.createGarment=function(canvas){
   const cross=([x,y,z],[a,b,c])=>unit(y*c-z*b,z*a-x*c,x*b-y*a);
   function patch(cols,rows,surface,flip=false){
     const base=vertices.length/8;
+    // Cache the grid once. Central differences reuse adjacent vertices.
+    const grid=Array.from({length:rows+1},(_,j)=>
+      Array.from({length:cols+1},(_,i)=>surface(i/cols,j/rows)));
     for(let j=0;j<=rows;j++){
+      const row=grid[j];
       for(let i=0;i<=cols;i++){
-        const u=i/cols,v=j/rows,h=.00025;
-        const a=surface(u,v);
-        const du=delta(surface(min(1,u+h),v),surface(max(0,u-h),v));
-        const dv=delta(surface(u,min(1,v+h)),surface(u,max(0,v-h)));
+        const a=row[i];
+        const du=delta(row[min(cols,i+1)],row[max(0,i-1)]);
+        const dv=delta(grid[min(rows,j+1)][i],grid[max(0,j-1)][i]);
         const normal=flip?cross(dv,du):cross(du,dv);
         vertices.push(...a.slice(0,3),...normal,a[3],a[4]||0);
         const id=base+j*(cols+1)+i,next=id+cols+1;

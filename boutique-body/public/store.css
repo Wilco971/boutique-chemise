@@ -465,7 +465,7 @@ button:disabled{opacity:.5;cursor:default}
  .campaign .actions{margin-top:24px;gap:24px}
  .campaign .actions .btn{min-height:54px;padding-inline:24px;gap:20px}
  .hero:has(.campaign:not([hidden])) .scene-nav{left:5.2vw}
- .hero .campaign:after{background:linear-gradient(0deg,#32180dd6,transparent 36%),linear-gradient(34deg,#3b2114a3,transparent 41%),linear-gradient(310deg,#4b291894,transparent 32%)}
+ .hero .campaign:after{background:linear-gradient(0deg,#32180dd6,transparent 36%),linear-gradient(34deg,#3b2114ce,transparent 49%),linear-gradient(310deg,#4b291894,transparent 32%)}
 }
 @media(min-width:800px) and (max-width:1080px){
  .campaign .actions{gap:16px}
@@ -550,7 +550,7 @@ button:disabled{opacity:.5;cursor:default}
  .hero .campaign h1{font-size:clamp(40px,7.6svh,51px);margin-bottom:10px}
  .hero .campaign .eyebrow{margin-bottom:8px;font-size:10px}
  .hero .campaign .actions{margin-top:12px}
- .hero .campaign .hero-copy{padding-bottom:80px}
+ .hero .campaign .hero-copy{padding-bottom:82px}
  .hero .campaign .hero-copy>p:not(.eyebrow){font-size:14px;max-width:100%}
  .campaign .view-3d{top:18%}
  .campaign .view-3d span{width:46px;height:46px}
@@ -574,7 +574,7 @@ button:disabled{opacity:.5;cursor:default}
  @keyframes settle{0%{transform:scale(.86)}60%{transform:scale(1.08)}}
  @keyframes measure{from{opacity:.42;transform:translateY(4px)}}
  @keyframes fill{from{transform:scaleX(0)}}
- @keyframes uncover{from{opacity:.35;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes uncover{from{transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
  @keyframes curtain{from{clip-path:inset(6% 3% 0)}to{clip-path:inset(0)}}
  @supports (animation-timeline:view()){
    :is(.studio-copy,.studio-notes,.palette .copy,.size-intro>div,.benefits .wrap>div,.fit-videos>div,.rotation>div,.callout>div){
@@ -585,4 +585,13 @@ button:disabled{opacity:.5;cursor:default}
    }
    .levels span{animation:uncover linear both;animation-timeline:view();animation-range:entry 0% cover 13%}
  }
+}
+
+@media(min-width:800px) and (min-aspect-ratio:19/10) and (max-height:800px){
+ .hero{min-height:clamp(496px,40.5vw,826px);height:calc(100svh - 112px)}
+ .campaign .actions{margin-top:16px}
+ .campaign .hero-copy{padding-bottom:82px}
+ .hero .campaign h1{margin-bottom:13px;font-size:min(5.1vw,8.7svh)}
+ .campaign .eyebrow{margin-bottom:12px}
+ .hero .billboard{top:3.2%}
 }
