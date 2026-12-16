@@ -28,7 +28,7 @@ ${logo}
 <div class="tools">${control('search','Search the store','search-panel')}${control('heart','Saved styles','saved')}${control('bag','Shopping bag','cart','<span id="count">0</span>')}</div>
 </div></header>`;
 export const drawer = (id,title,body)=>`<dialog class="drawer" id="${id}" aria-labelledby="${id}-title"><div class="row"><h2 id="${id}-title">${title}</h2><button class="tool" aria-label="Close" data-close>${icon('close')}</button></div>${body}</dialog>`;
-const drawers = drawer('navigation','Menu',`<nav>${links([...columns.Shop,...columns.About,...columns.Help])}</nav>`)+
+const drawers = drawer('navigation','Menu',`<button class="under" data-open="search-panel">${icon('search')} Search the store</button><nav>${links([...columns.Shop,...columns.About,...columns.Help])}</nav>`)+
   drawer('saved','Saved styles','<div id="wishlist"></div>')+
   drawer('cart','Your bag','<div id="items"></div>')+
   drawer('search-panel','Search',`<label class="search-input">${icon('search')}<input type="search" autocomplete="off" id="query" aria-label="Search styles and help" placeholder="Search styles, shades or help"></label>

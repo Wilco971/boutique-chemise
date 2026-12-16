@@ -15,7 +15,7 @@ for(const key of keys) {
   pages[key]={title:products[key].name+' · XL–4XL', description:products[key].description, product:key,content:product(key)};
 }
 for (const [slug,info] of Object.entries(pages)) {
-  const html=page({...info,slug}).replaceAll('&amp;amp;','&amp;');
+  const html=page({...info,slug}).replaceAll('&amp;amp;','&amp;').replace(/[ \t]+$/gm,'');
   writeFileSync(new URL('./public/'+slug+'.html',import.meta.url),html);
 }
 console.log('Built '+Object.keys(pages).length+' static pages.');
