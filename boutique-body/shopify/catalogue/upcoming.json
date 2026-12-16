@@ -1,0 +1,218 @@
+{
+  "source": "prompt-arguments-modeles.md, ordre du brief 9a7733b. Les numéros correspondent aux lignes 1 à 13. Ce document de travail ne doit pas être importé dans Shopify.",
+  "releaseRules": [
+    "Confirm the size chart and full shade range for the style.",
+    "Obtain HD front, back and construction images and the right to use them.",
+    "Approve prices and SKUs before creating a draft. Verify materials, support, 3D geometry and inventory before listing."
+  ],
+  "pending": [
+    {
+      "line": 1,
+      "style": "Seamless Sculpt Mid-Thigh Bodysuit",
+      "status": "hold",
+      "sizeRange": null,
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 2,
+      "style": "Seamless Sculpt Brief Bodysuit",
+      "status": "hold",
+      "sizeRange": null,
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 3,
+      "style": "Seamless Sculpt Thong Bodysuit",
+      "status": "hold",
+      "sizeRange": null,
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 4,
+      "style": "Unlined Plunge Thong Bodysuit",
+      "status": "hold",
+      "sizeRange": "2XS–3XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 5,
+      "style": "Mid-Thigh Bodysuit",
+      "status": "hold",
+      "sizeRange": "XS–2XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 6,
+      "style": "Zip-Front Brief Bodysuit",
+      "status": "hold",
+      "sizeRange": "S–2XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 7,
+      "style": "Boyshort Bodysuit",
+      "status": "hold",
+      "sizeRange": "XS–L",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 8,
+      "style": "Mid-Thigh Shaper",
+      "status": "hold",
+      "sizeRange": "S–6XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 9,
+      "style": "Shaping Shorts",
+      "status": "hold",
+      "sizeRange": "S–6XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 10,
+      "style": "Tank Bodysuit",
+      "status": "hold",
+      "sizeRange": "XS–3XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 11,
+      "style": "Short-Sleeve Bodysuit",
+      "status": "hold",
+      "sizeRange": "XS–3XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 12,
+      "style": "Square-Neck Thong Bodysuit",
+      "status": "hold",
+      "sizeRange": "XS–3XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    },
+    {
+      "line": 13,
+      "style": "Core Sculpt Waist Cincher",
+      "status": "hold",
+      "sizeRange": "2XS–2XL",
+      "measurements": null,
+      "priceUSD": null,
+      "shades": null,
+      "images": {
+        "front": null,
+        "back": null,
+        "detail": null
+      },
+      "mesh": null,
+      "verifiedStock": null
+    }
+  ]
+}
