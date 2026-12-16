@@ -4,7 +4,7 @@ import {icon} from './icons.mjs';
 export const orbit=`<svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
 <path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg>`;
-export const studioLaunch=(model,compact=false)=>`<a href="#studio" class="view-3d" data-model-link="${model}" aria-label="Explore ${products[model].name} in 3D">${compact?orbit+'3D':`<span>${orbit}</span>Explore in 3D`}</a>`;
+export const studioLaunch=(model,compact=false)=>`<a href="#studio" class="view-3d" data-model-link="${model}" aria-label="Explore in 3D · ${products[model].name}">${compact?orbit+'3D':`<span>${orbit}</span>Explore in 3D`}</a>`;
 
 const studies={
   backless:{
