@@ -476,7 +476,13 @@ function initCommerce(){
   const cfg=window.Curve;
   const add=$('.add'),bump=$('[data-bump]');
   if(!add)return;
-  if(!cfg.live&&!bump)add.disabled=false;
+  if(!cfg.live){
+    add.disabled=false;
+    add.textContent='Add to preview bag';
+    const status=$('[data-stock]');
+    if(status)status.textContent='Preview only. This bag does not create an order or reserve stock.';
+    return;
+  }
   const other=()=>key==='backless'?'highback':'backless';
   const lines=()=>{
     const pick=idx=>$$('.color-group')[idx].querySelector('[aria-pressed=true]').dataset.shade;
