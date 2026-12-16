@@ -1,6 +1,6 @@
 {% assign cs_slug = template.name %}
 {% if template.name == 'index' and template.suffix != blank %}{% assign cs_slug = template.suffix %}
-{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}
+{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}{% if product.handle == 'backless-sculpt-bodysuit' %}{% assign cs_slug = 'backless' %}{% elsif product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_slug = 'highback' %}{% endif %}
 {% elsif template.name == 'page' %}{% assign cs_slug = page.handle %}{% endif %}
 {% case cs_slug %}
 {% when 'index' %}{% render 'cs-index' %}
