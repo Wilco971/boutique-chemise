@@ -10,7 +10,7 @@ export const photo = (name,alt,eager=false,span='(min-width:800px) 48vw, 100vw')
 export const keys=Object.keys(products);
 const productLinks=keys.map(k=>[k+'.html',products[k].name]);
 const columns = {
-  Shop:[["index.html#collection","All bodysuits"],...productLinks,['size-guide.html','Size guide'],['backless.html?pack=2','Build a bundle']],
+  Shop:[["index.html#collection","All bodysuits"],...productLinks,['size-guide.html','Size guide'],['backless.html?pack=2','Build a bundle'],['index.html#studio','Explore in 3D']],
   Help:[['contact.html','Contact us'],['shipping.html','Shipping'],['shipping.html#returns','Returns &amp; exchanges'],['backless.html#faq','FAQs']],
   About:[['story.html','Our story'],['creators.html','Creators &amp; affiliates']],
   Legal:[['privacy.html','Privacy Policy'],['terms.html','Terms of Service'],['shipping.html','Shipping &amp; Returns'],['cookies.html','Cookies']]
@@ -67,6 +67,7 @@ export function page({title,description,content,slug,product}) {
 ${schema?`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`:''}
 <script type="application/json" id="catalog">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
 <script defer src="store.js"></script>
+${['index','backless'].includes(slug)?'<script defer src="studio.js"></script>':''}
 </head><body data-page="${slug}">
 ${header}
 <main id="main">${content}</main>

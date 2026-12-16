@@ -1,3 +1,4 @@
+import {studio,studioLaunch} from './studio.mjs';
 import {products,prices,usd} from './catalog.mjs';
 import {keys,link,photo,esc,cta} from './layout.mjs';
 import {saveButton} from './home.mjs';
@@ -32,7 +33,7 @@ function gallery(k,p) {
  ];
  return `<section class="gallery" aria-label="Product images">
  <div class="stage">${images.map(([,label,img,cls],i)=>`<figure class="frame ${cls}" ${i?'hidden':''}>${img}<figcaption>${label}</figcaption></figure>`).join('')}
- ${saveButton(k)}<div class="arrows"><button type="button" data-step="-1" class="tool" aria-label="Previous image">${icon('left')}</button><button type="button" data-step="1" class="tool" aria-label="Next image">${icon('arrow')}</button></div></div>
+ ${saveButton(k)}${low?studioLaunch:''}<div class="arrows"><button type="button" data-step="-1" class="tool" aria-label="Previous image">${icon('left')}</button><button type="button" data-step="1" class="tool" aria-label="Next image">${icon('arrow')}</button></div></div>
  <div class="thumbs" role="group" aria-label="Select an image">${images.map(([t,,img,cls],i)=>{
     const preview=img.startsWith('<img')?img.replace(/alt="[^"]*"/,'alt=""').replace(/sizes="[^"]*"/,'sizes="80px"').replace('fetchpriority="high"','loading="lazy"'):icon('ruler');
     return `<button type="button" aria-label="${t}" title="${t}" data-slide="${i}" aria-pressed="${i===0}"><span class="${cls==='main-shot'?'cover':cls}" aria-hidden="true">${preview}</span></button>`;
@@ -64,6 +65,7 @@ export function product(k) {
  return `<div class="wrap"><nav class="crumb" aria-label="Breadcrumb">${link('index.html','Home')} / ${link('index.html#collection','Bodysuits')} / ${p.cut}</nav>
  <div class="product">${gallery(k,p)}${buying(k,p)}</div></div>
  ${aims}
+ ${k==='backless'?studio():''}
  <section class="block wrap fit-videos"><div><p class="eyebrow">How it fits</p>
  <h2>${p.videos.length?'Real women,<br><em>real fits.</em>':k==='backless'?'For low-back<br><em>dresses.</em>':'For jeans<br><em>and knits.</em>'}</h2>
  <p>${p.line}</p>

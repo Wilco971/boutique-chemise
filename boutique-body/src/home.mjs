@@ -1,3 +1,4 @@
+import {studio,studioLaunch} from './studio.mjs';
 import {products,prices,usd,shades} from './catalog.mjs';
 import {keys,link,photo,cta,drawer} from './layout.mjs';
 import {quickChart,configurator,orderSizes} from './fit.mjs';
@@ -7,7 +8,7 @@ export const saveButton=k=>`<button type="button" class="tool save" aria-label="
 const findFit=`<button type="button" class="under" data-open="fit-guide">${icon('ruler')} Find my size</button>`;
 const campaign=[
   {image:'campaign',label:'Seamless shapewear',heading:'Made for<br><em>your curves.</em>',
-   alt:'Two women wearing Espresso and Black bodysuits',
+   alt:'The low scoop back and thin straps of the Black bodysuit',
    text:`Two cuts. Three shades. From ${usd(prices.single)}.`,cta:'Shop bodysuits',url:'#collection'},
   {image:'evening',label:'The backless edit',heading:'Go low<br><em>in the back.</em>',
    alt:'A champagne satin dress with a low, draped back',
@@ -20,7 +21,10 @@ const hero=`<section class="hero" aria-label="Collection highlights" aria-rolede
   ${campaign.map(({image,label,heading,alt,text,cta:button,url},i)=>{
     const h=i?'h2':'h1';
     return `<div class="scene ${image}" aria-label="${i+1} of ${campaign.length}" role="group" aria-roledescription="slide" ${i?'hidden':''}>
-    <picture>${i?'':'<source media="(max-width:799px)" srcset="assets/mobile.webp" width="941" height="1672">'}${photo(image,alt+' · AI campaign illustration',!i,i?'(max-width:799px) 170vw, 100vw':'100vw')}</picture>
+    ${i?photo(image,alt+' · AI campaign illustration',false,'(max-width:799px) 170vw, 100vw'):
+    `<div class="billboard" aria-hidden="true"><img src="assets/lettering.svg" alt="" width="1014" height="110"></div>
+    <img class="hero-model" width="1024" height="1536" src="assets/muse.webp" srcset="assets/muse-sm.webp 660w, assets/muse.webp 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="${alt} · AI illustration" fetchpriority="high">
+    ${studioLaunch}`}
     <div class="hero-copy"><p class="eyebrow">${label} <span></span> XS–5XL</p>
     <${h}>${heading}</${h}>
     <p>${text}</p>
@@ -106,4 +110,4 @@ const quick=drawer('quick','Quick shop',`<div class="buy">
   </div></div>
   ${configurator(true)}</div>`);
 const guide=drawer('fit-guide','Find my size',quickChart);
-export const home=hero+trust+compare+shadeEdit+how+quick+guide;
+export const home=hero+trust+compare+studio(true)+shadeEdit+how+quick+guide;
