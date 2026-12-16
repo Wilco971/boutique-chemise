@@ -136,7 +136,11 @@ Le fondateur a vu la première vitrine et l'a jugée « pas assez poussée, pas 
 
 C'est un standard permanent : même structure sur toutes ses boutiques, seuls le nom, les liens et la langue changent.
 
-## 12. Différenciation : animations et 3D (exigence du fondateur, 2026-12-16)
+## 12. Le niveau exigé : un site d'agence à 100 000–200 000 € (exigence du fondateur, 2026-12-16)
+
+Le fondateur l'a dit mot pour mot : **« Il faut pousser au maximum. Au maximum de les faire wow. Aujourd'hui on ne peut plus se permettre de ne pas faire un site professionnel. Un site expert. Un site qui vaut au moins 100 000, 200 000 euros. »** C'est le standard de livraison de TOUT ce prompt : finition experte dans chaque détail (typographie, espacements, alignements, états de survol, micro-interactions), aucun élément approximatif ou générique, aucune section « correcte mais plate ». À chaque écran, pose-toi la question : « est-ce qu'une agence à 200 000 € livrerait ça ? » Si non, refais.
+
+## 13. Différenciation : animations et 3D (exigence du fondateur, 2026-12-16)
 
 Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a accès aux mêmes IA, on doit se démarquer avec des modèles de sites que personne ne peut recopier facilement — avec de la 3D. »** Le site ne doit donc pas être une fiche produit statique de plus :
 
@@ -145,7 +149,9 @@ Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a acc�
 - **Garde-fou performance** : la 3D ne doit pas tuer la conversion mobile — chargement progressif, repli statique élégant si WebGL indisponible, Lighthouse mobile ≥ 90 maintenu sur la fiche produit. L'effet « waouh » sert la vente, jamais l'inverse.
 - Le fichier `boutique-body/modeles/references-3d-animations.md` (déposé par le coordinateur) détaille les références et ce qu'il faut en retenir.
 
-## 13. Travail enregistré dans GitHub (exigence du fondateur)
+## 14. Travail enregistré dans GitHub (exigence du fondateur)
+
+**Vérification du coordinateur le 2026-12-16 : la branche `site-body-astra` ne contenait encore aucun fichier du site. Pousse immédiatement tout le travail déjà réalisé avant de continuer, puis un commit par étape : tout travail non poussé est considéré comme non fait, et le coordinateur vérifie la branche fichier par fichier.**
 
 **Tout ton travail doit être enregistré dans GitHub** (dépôt `boutique-chemise`, dossier `boutique-body/`, branche `site-body-astra`) au fur et à mesure, pas seulement à la fin :
 
@@ -153,7 +159,7 @@ Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a acc�
 - Un fichier `boutique-body/README.md` qui explique : l'arborescence, comment prévisualiser le site, où modifier les prix, la grille de mensurations, le nom de marque (variable unique) et les textes — pour que le fondateur et son coordinateur puissent reprendre et modifier ton travail ensemble, facilement, après toi.
 - Aucun fichier utile laissé uniquement en local : si ce n'est pas poussé sur GitHub, ce n'est pas livré.
 
-## 13. Livrable attendu
+## 15. Livrable attendu
 
 1. Le site complet dans `boutique-body/` sur la branche `site-body-astra` : accueil + fiche produit héros complète (avec le sélecteur de tailles à mensurations dynamiques fonctionnel) + fiche produit n°2 + pages légales minimales (privacy, terms, shipping & returns cohérentes avec la garantie 60 jours).
 2. Le fichier `boutique-body/nom-boutique-verifications.md` (noms proposés et vérifiés, voir §8).
