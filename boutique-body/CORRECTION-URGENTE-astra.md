@@ -13,6 +13,10 @@ Le fondateur a relu le brief et ordonne deux corrections. Elles **remplacent** l
 - Le nom simplement tapé dans une police de caractères **n'est pas un logo** — le fondateur l'a rejeté.
 - Déclinaisons : clair, sombre, favicon, réseaux sociaux. Le logo est utilisé dans l'en-tête, le pied de page et les e-mails.
 
+## Ajout du fondateur (2026-12-16, à appliquer dès maintenant)
+
+**Le niveau exigé : un site d'agence à 100 000–200 000 €.** Mot pour mot du fondateur : « Il faut pousser au maximum. Au maximum de les faire wow. Aujourd'hui on ne peut plus se permettre de ne pas faire un site professionnel. Un site expert. Un site qui vaut au moins 100 000, 200 000 euros. » Finition experte dans chaque détail, forme immersive sur le modèle **MUTO ONE** (voir §12 et §13 du prompt mis à jour), aucun élément approximatif ou générique. À chaque écran : « est-ce qu'une agence à 200 000 € livrerait ça ? » Si non, refais.
+
 ## Rappel
 - Enregistre ces corrections dans GitHub au fur et à mesure (commits clairs sur la branche `site-body-astra`), pour que le fondateur et son coordinateur puissent reprendre le travail.
 - Rapporte dans ton rapport final comment chaque correction a été appliquée.
