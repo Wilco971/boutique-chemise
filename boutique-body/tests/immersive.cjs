@@ -91,6 +91,16 @@ async function interaction(b,mode){
   await p.tap('[data-view="compare"]');
   const range=p.locator('.compare-handle input').first();
   assert(await range.isVisible());
+  for(const name of ['backless','highback']){
+    const card=p.locator('[data-card="'+name+'"]');
+    const cut=card.locator('.portrait img'),styled=card.locator('.styled img');
+    assert(await cut.isVisible() && await styled.isVisible());
+    assert.notEqual(await cut.getAttribute('src'),await styled.getAttribute('src'));
+    await styled.evaluate(el=>el.decode());
+    const split=await card.locator('.styled').boundingBox();
+    const area=await card.locator('.card-img').boundingBox();
+    assert(Math.abs(split.width/area.width-.5)<.01,'both images must share the frame');
+  }
   await range.focus();
   await p.keyboard.press('End');
   assert.equal(await range.inputValue(),'100');

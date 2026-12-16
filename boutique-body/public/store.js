@@ -411,7 +411,7 @@ function setupShowcase(shop){
       card.classList.toggle('comparing',look==='compare');
       $('.compare-handle',card).hidden=look!=='compare';
       $('.portrait',card).hidden=look==='look';
-      $('.styled',card).hidden=look!=='look';
+      $('.styled',card).hidden=look==='cut';
     });
   }
   $$('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));

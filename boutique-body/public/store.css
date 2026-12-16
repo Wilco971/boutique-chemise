@@ -533,7 +533,9 @@ button:disabled{opacity:.5;cursor:default}
 }
 /* Touch comparison, available only when both illustrations are present. */
 .card-img .styled{position:absolute;inset:0}
-.comparing .styled{clip-path:inset(0 0 0 var(--divide))}
+.comparing .portrait{transform:translateX(calc((var(--divide) - 100%)*.5))}
+.comparing .styled{left:var(--divide);overflow:hidden}
+.comparing[data-card=highback] .styled img{object-position:82% top}
 .compare-handle{position:absolute;inset:0;cursor:ew-resize}
 .compare-handle input{appearance:none;display:block;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .compare-handle input::-webkit-slider-thumb{appearance:none;width:2px;height:110px}
