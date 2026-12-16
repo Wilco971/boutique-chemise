@@ -1,4 +1,4 @@
-# Offres et e-mails de la boutique US
+# CurveSonnet · offres et e-mails US
 
 Version de travail. Aucun envoi, achat ou encaissement. Les gabarits ci-dessous sont en anglais américain. Les valeurs entre doubles accolades proviennent de la future plateforme de commerce.
 
@@ -28,7 +28,7 @@ Déclencheur unique après validation effective de la commande et du paiement. D
 
 Hi {{first_name}},
 
-Thanks for choosing {{brand}}. We’ve received your order and will email you when it ships.
+Thanks for choosing CurveSonnet. We’ve received your order and will email you when it ships.
 
 {{items_with_style_shade_size_quantity_and_line_total}}
 
@@ -43,13 +43,13 @@ Estimated delivery {{delivery_window}}
 See a size or address that needs changing? Reply right away. We’ll check whether we can update it before it ships.
 
 With care,<br>
-The {{brand}} team
+The CurveSonnet team
 
 ## 2. Expédition
 
 Déclencher après remise effective du colis au transporteur. Répéter uniquement pour les expéditions distinctes.
 
-**Subject** — Your {{brand}} order is on its way
+**Subject** — Your CurveSonnet order is on its way
 
 **Preview** — Track package {{package_number}} from our U.S. shipping location.
 
@@ -67,7 +67,7 @@ When it arrives, try your bodysuit on over underwear. Leave the tags and hygiene
 
 [Read the fit guarantee]({{returns_url}}) · Reply here if you need help.
 
-The {{brand}} team
+The CurveSonnet team
 
 ## 3. Demande d’avis
 
@@ -87,7 +87,7 @@ All feedback is welcome. Photos and fit details are optional. We’ll ask before
 
 If you need a different size or want to request a refund, [get help here]({{returns_url}}).
 
-The {{brand}} team
+The CurveSonnet team
 
 {{business_name_and_postal_address}} · [Email preferences]({{preferences_url}}) · [Unsubscribe]({{unsubscribe_url}})
 
@@ -107,7 +107,7 @@ You were looking at {{style}} in {{shade}}. If you’re between sizes, go up. Yo
 
 Your bag doesn’t reserve stock. Eligible orders include our 60-Day Fit Guarantee with a free size exchange or a refund.
 
-The {{brand}} team
+The CurveSonnet team
 
 This is a promotional email from {{business_name_and_postal_address}}. [Unsubscribe]({{unsubscribe_url}})
 

@@ -1,8 +1,10 @@
-# Lancement US · version préparatoire
+# CurveSonnet · lancement US en préparation
 
-Aucune campagne, prise de contact ni publication effectuée. Finaliser le nom, les accords, les contenus réels et les conditions commerciales avant activation. Les textes entre guillemets sont destinés à une audience américaine.
+Aucune campagne, prise de contact ni publication effectuée. Confirmer l’usage commercial de CurveSonnet, les accords, les contenus réels et les conditions avant activation. Les textes entre guillemets sont destinés à une audience américaine.
 
 ## Message central
+
+La campagne « Made for your curves. » s’ouvre sur les deux coupes. Le deuxième visuel oriente les robes échancrées vers The Backless Bodysuit. Le troisième propose The High-Back Bodysuit sous un jean, avec son propre soutien-gorge. Refaire ces trois plans sur échantillons avant la première publication.
 
 **“Your outfit picks the cut. Your measurements pick the size.”** Un vêtement du quotidien ouvre la vidéo. La cliente voit le dos, la matière en mouvement puis les trois plages de mensurations au clic. L’appel à l’action mène à la bonne coupe.
 
@@ -21,14 +23,14 @@ Format 9:16, son clair, sous-titres relus, texte central hors de l’interface d
 
 ### 1 · The size tap · 22 secondes
 
-- 0–5 s. Mention de partenariat visible et parlée. Écran du guide. “What does 2XL mean on this chart?”
+- 0–5 s. Mention de partenariat visible et parlée. Écran du guide. “What does 2XL mean at CurveSonnet?”
 - 5–11 s. Toucher 2XL puis cm. “Here are the bust, waist and hip ranges. You can switch units right here.”
 - 11–17 s. Plan du ruban sur une tenue et tableau côte à côte. “I check my waist and hips first, then compare the bust.”
 - 17–22 s. “Between sizes? Go up. Tap the size guide before you choose.” Montrer aussi le délai de 60 jours.
 
 ### 2 · The dinner dress · 25 secondes
 
-- 0–5 s. Mention et détail du dos de la robe. “Will the back show?”
+- 0–5 s. Mention et détail du dos de la robe. “Will this CurveSonnet bodysuit show under my dress?”
 - 5–13 s. Même robe sans puis avec le body, caméra fixe, texte “Dress only” puis “With the Backless”. “Same dress, same light. Here’s the seam from the side.”
 - 13–20 s. Lever les bras, marcher puis s’asseoir. Décrire ce qui se voit, sans retouche ni pose différente.
 - 20–25 s. “Check your neckline against this cut.” Lien direct vers le dos nu.
@@ -36,14 +38,14 @@ Format 9:16, son clair, sous-titres relus, texte central hors de l’interface d
 ### 3 · A day in my clothes · 20 secondes
 
 - 0–5 s. Mention, chemise ouverte sur le dos haut, tenue complète. “I’m choosing what fits today.”
-- 5–13 s. “I’m pairing the high back with my own bra.” Montrer le profil et l’aisance assise. Dire ce que l’on ressent réellement.
+- 5–13 s. “I’m wearing the CurveSonnet High-Back with my own bra.” Montrer le profil et l’aisance assise. Dire ce que l’on ressent réellement.
 - 13–20 s. “If the size is off, I can ask for a free size exchange or a refund within 60 days.” Lien vers les conditions.
 
 ### 4 · Two shades · 18 secondes
 
 - 0–5 s. Mention, les deux teintes réelles tenues côte à côte. “Which would you wear under this top?”
 - 5–12 s. Filmer chaque teinte sous le même haut. Verrouiller exposition et balance des blancs. Afficher les noms, annoncer sa préférence.
-- 12–18 s. “Pick two shades of one style for $69.99 with free U.S. shipping.” Afficher la sélection et le total véritable du panier.
+- 12–18 s. “Pick two shades of one CurveSonnet style for $69.99 with free U.S. shipping.” Afficher la sélection et le total véritable du panier.
 
 ## Calendrier proposé
 

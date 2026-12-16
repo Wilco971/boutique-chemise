@@ -1,6 +1,8 @@
 # Nom de boutique · vérifications et décision
 
-Contrôles du 15 décembre 2026 UTC, le 16 décembre à Paris. Douze dossiers ci-dessous. Trois pistes à départager par le fondateur, neuf écartées. Aucun achat, dépôt, compte créé ou changement du nom sur le site.
+Contrôles du 15 décembre 2026 UTC, le 16 décembre à Paris. Douze dossiers examinés, trois pistes retenues et neuf écartées.
+
+**Mise à jour de la vitrine** — Le fondateur a exprimé sa préférence pour CurveSonnet. La prévisualisation privée reprend ce nom et le monogramme CS. Aucun domaine acheté, dépôt de marque effectué ou compte créé. Les contrôles ci-dessous restent datés du premier examen.
 
 ## Mon classement
 

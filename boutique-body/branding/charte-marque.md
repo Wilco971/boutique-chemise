@@ -1,6 +1,8 @@
-# Charte provisoire · collection de lancement
+# CurveSonnet · charte de la collection de lancement
 
-Cette direction peut être utilisée pour les essais privés. Le choix du nom, la recherche d’antériorité approfondie et l’approbation du dessin précèdent toute impression et diffusion.
+![CurveSonnet et son monogramme CS](logo-light.svg)
+
+CurveSonnet est le nom utilisé pour les essais privés. Confirmer le nom, les antériorités et le dessin avant impression et diffusion. La vitrine ouvre sur « Made for your curves. » puis montre deux silhouettes sous une robe et avec un jean.
 
 ## Positionnement
 
@@ -22,7 +24,7 @@ S’adresser directement à la cliente. Une phrase par geste, des détails préc
 
 ## Identité visuelle
 
-Le signe s’inspire du trajet d’un ruban de mesure formant deux boucles. L’icône fonctionne seule dans un carré. En en-tête, garder le nom seul, centré. Les logos horizontaux conviennent aux courriels et aux cartes du colis. Préserver un espace libre au moins égal à la hauteur du petit ovale. Tester au format réel après choix du nom.
+Deux traits entrelacés dessinent le C et le S de CurveSonnet. Le monogramme se lit sur un fond encre dans le favicon, le pied de page et l’avatar. Centrer CURVESONNET en capitales dans l’en-tête. Écrire CurveSonnet dans un texte courant. Utiliser les logos horizontaux pour les courriels et les cartes du colis. Conserver un espace libre d’au moins un quart de la hauteur du signe.
 
 | Usage | Valeur |
 |---|---|
@@ -36,7 +38,7 @@ Le signe s’inspire du trajet d’un ruban de mesure formant deux boucles. L’
 Baskervville 400, romain et italique, pour le nom et les titres. DM Sans 400 à 650 pour les textes, mesures et commandes. Polices latines locales, licences OFL dans `public/assets/`. Texte courant à 16 px. Vérifier le contraste sur chaque recadrage et conserver le nom écrit des couleurs.
 
 - [Fond clair](logo-light.svg) · [fond sombre](logo-dark.svg) · [avatar SVG 1080](social.svg) · [favicon](../public/assets/mark.svg).
-- Modifier `brand` dans `src/catalog.mjs`, puis exécuter `node build.mjs`. Contrôler la largeur du nom aux formats téléphone et avatar. Les SVG de logo contiennent la police. Pour l’impression, faire valider un export vectorisé et les couleurs sur le support réel.
+- Modifier `brand` dans `src/catalog.mjs`, puis exécuter `node build.mjs`. En cas de changement de nom, redessiner aussi les initiales dans `src/brand.mjs`. Contrôler le mot sur téléphone et l’icône au format avatar. Les SVG de logo contiennent la police. Pour l’impression, faire valider un export vectorisé et les couleurs sur le support réel.
 
 ## Cahier photo pour remplacer les illustrations
 
