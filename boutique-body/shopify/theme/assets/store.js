@@ -205,7 +205,7 @@ if(form) {
   };
 }
 
-if($('.buy')){
+if($('.buy') && ['backless','highback'].includes(document.body.dataset.page)){
   const params=new URLSearchParams(location.search);
   const frames=$$('.frame'),slides=$$('[data-slide]');
   let current=0;
