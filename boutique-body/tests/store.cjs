@@ -7,6 +7,13 @@ const pages=fs.readdirSync('public').filter(path=>path.endsWith('.html'));
 const errors=[];
 async function run(browser){
   const {sizes,prices,usd,products}=await import('../src/catalog.mjs');
+  const chart=fs.readFileSync('prompt-astra-site-body.md','utf8').split('\n').filter(l=>l.includes(' : Bust '));
+  assert.equal(chart.length,9);
+  assert.deepEqual(Object.keys(sizes),chart.map(l=>l.split(' ')[1]));
+  for(const row of chart){
+    const s=sizes[row.split(' ')[1]];
+    assert.deepEqual([s.bust,s.waist,s.hip].flat(),row.split(' : ')[1].match(/[\d.]+/g).map(Number));
+  }
   const p=await browser.newPage({reducedMotion:'reduce'});
   p.setDefaultTimeout(4500);
   p.on('pageerror',err=>errors.push(err.message));
@@ -58,6 +65,15 @@ async function run(browser){
   for(const k of Object.keys(products)){
     await p.goto(base+k+'.html');
     const schema=JSON.parse(await p.locator('[type="application/ld+json"]').textContent());
+    assert.deepEqual(schema.size,Object.keys(sizes));
+    for (const size of Object.keys(sizes)){
+      await p.click('[data-size="'+size+'"]');
+      await p.click('.add');
+      assert((await p.textContent('#items')).includes(' · '+size));
+      await p.click('[data-op=remove]');
+      await p.keyboard.press('Escape');
+    }
+    await p.reload();
     assert.equal(schema.offers[1].price,usd(prices.pair).slice(1));
     await p.click('.add');
     assert.match(await p.textContent('#error'),/size/);
@@ -71,7 +87,7 @@ async function run(browser){
       for(const [s,v] of Object.entries(sizes)){
         const expected=['bust','waist','hip'].map(d=>v[d].map(x=>unit==='cm'?+(x*2.54).toFixed(1):x).join('–'));
         assert.deepEqual((await p.locator('[data-row="'+s+'"] td').allTextContents()).slice(0,3),expected);
-        if(v.guideOnly)continue;
+        assert.equal(await p.getAttribute('[data-size="'+s+'"]','disabled'),null);
         await p.click('[data-size="'+s+'"]');
         assert.deepEqual((await p.locator('#ranges b').allTextContents()).slice(0,3),expected.map(x=>x+' '+unit));
       }

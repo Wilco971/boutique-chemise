@@ -186,8 +186,15 @@ fieldset{min-width:0}
 .swatches button{width:44px;height:44px;display:grid;place-items:center}
 .swatches i{width:34px;height:34px}
 .buy .under{font-size:14px;gap:6px}
-.sizes{gap:8px}
-.sizes button{flex:1;border:1px solid #bcaea4;border-radius:7px;min-height:48px;font-weight:500}
+.buy,.measuring{container-type:inline-size}
+.sizes,.preview-sizes{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:7px}
+@container(min-width:460px){
+ .sizes,.preview-sizes{grid-template-columns:repeat(9,minmax(44px,1fr))}
+}
+@container(max-width:255px){
+ .sizes,.preview-sizes{grid-template-columns:repeat(3,minmax(44px,1fr))}
+}
+.sizes button{border:1px solid #bcaea4;border-radius:7px;min-height:48px;font-weight:500}
 .sizes [aria-pressed=true],.units [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
 .live{margin-top:12px;padding:10px 12px 14px;background:var(--sand);border-radius:8px;font-size:14px}
 .units{border:1px solid #c3b4a8;border-radius:40px;font-size:14px}
@@ -398,8 +405,8 @@ button:disabled{opacity:.5;cursor:default}
 .size-intro{display:grid;align-items:center;gap:28px}
 .size-intro p:not(.eyebrow){max-width:400px;margin:22px 0 8px}
 .measuring{padding:clamp(20px,4vw,56px);background:var(--sand)}
-.preview-sizes{display:flex;gap:8px}
-.preview-sizes button{flex:1;font-weight:500;border:1px solid #a69284;border-radius:50px}
+
+.preview-sizes button{font-weight:500;border:1px solid #a69284;border-radius:50px}
 #preview-ranges{margin:20px 0}
 #preview-ranges .row{padding-block:16px;border-bottom:1px solid var(--line)}
 #preview-ranges b{font:400 clamp(22px,2.15vw,36px)/1.2 var(--serif);letter-spacing:-.05em}

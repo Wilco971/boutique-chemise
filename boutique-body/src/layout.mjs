@@ -37,7 +37,7 @@ const cards = `<svg width="42" height="26" viewBox="0 0 42 26" role="img" aria-l
 <svg width="42" height="26" role="img" aria-label="Mastercard"><rect width="42" height="26" rx="4" fill="white"/><circle cx="16" cy="13" r="9" fill="#ed001b"/><circle cx="26" cy="13" r="9" fill="#f79e1b"/><path d="M21 5.51a9 9 0 0 0 0 14.98 9 9 0 0 0 0-14.98" fill="#ff5f00"/></svg>
 <svg width="42" height="26" role="img" aria-label="American Express"><rect width="42" height="26" rx="4" fill="#1966AD"/><text x="3" y="17" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="white">AMEX</text></svg>`;
 const footer = `<aside class="callout"><div><p class="eyebrow">Your first pair</p><h2>Two shades, <em>one fit.</em></h2><p>Choose two for ${usd(prices.pair)} with free U.S. shipping.</p></div>${cta('backless.html?pack=2','Build my bundle')}</aside>
-<footer><div class="wrap"><div class="footgrid"><div class="intro"><img class="seal" width="70" height="70" src="assets/mark.svg" loading="lazy" alt="">${logo}<p>Seamless shapewear for your curves, in sizes XL–4XL.</p>
+<footer><div class="wrap"><div class="footgrid"><div class="intro"><img class="seal" width="70" height="70" src="assets/mark.svg" loading="lazy" alt="">${logo}<p>Seamless shapewear for your curves, in sizes XS–5XL.</p>
 <small>${icon('guarantee')} 60-Day Fit Guarantee</small><small>${icon('exchange')} Free size exchange or refund</small></div>
 ${Object.entries(columns).map(([title,items])=>`<div><h3>${title}</h3>${links(items)}</div>`).join('')}</div>
 <div class="payment">Secure payment by Stripe <span>${cards}</span> <small>Planned at launch · Checkout is closed</small></div>
@@ -50,7 +50,7 @@ export function page({title,description,content,slug,product}) {
   const schema=product?{
     '@context':'https://schema.org','@type':'Product',name:products[product].name,description,image:img,
     brand:{'@type':'Brand',name:brand},color:Object.keys(shades),
-    size:Object.keys(sizes).filter(k=>!sizes[k].guideOnly),
+    size:Object.keys(sizes),
     offers:[prices.single,prices.pair].map((p,i)=>({'@type':'Offer',name:i?'Two bodysuits':'One bodysuit',
       url:url+(i?'?pack=2':''),price:(p/100).toFixed(2),priceCurrency:'USD',availability:'https://schema.org/OutOfStock'}))
   }:null;

@@ -21,7 +21,7 @@ const hero=`<section class="hero" aria-label="Collection highlights" aria-rolede
     const h=i?'h2':'h1';
     return `<div class="scene ${image}" aria-label="${i+1} of ${campaign.length}" role="group" aria-roledescription="slide" ${i?'hidden':''}>
     <picture>${i?'':'<source media="(max-width:799px)" srcset="assets/mobile.webp" width="941" height="1672">'}${photo(image,alt+' · AI campaign illustration',!i,i?'(max-width:799px) 170vw, 100vw':'100vw')}</picture>
-    <div class="hero-copy"><p class="eyebrow">${label} <span></span> XL–4XL</p>
+    <div class="hero-copy"><p class="eyebrow">${label} <span></span> XS–5XL</p>
     <${h}>${heading}</${h}>
     <p>${text}</p>
     <div class="actions">${cta(url,button,'light')}${findFit}</div></div></div>`;

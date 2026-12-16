@@ -6,11 +6,15 @@ export const shades = {Black:'#211e1d', Espresso:'#59352b', Cappuccino:'#bd8869'
 
 // Body measurements in inches. Leave dress=null until verified on samples.
 export const sizes = {
-  L:   {bust:[38.5,41.5], waist:[31.5,34.5], hip:[41.5,44.5], dress:null, guideOnly:true},
+  XS:  {bust:[31.5,33.5], waist:[24,26], hip:[34.5,36.5], dress:null},
+  S:   {bust:[33.5,35.5], waist:[26,28], hip:[36.5,38.5], dress:null},
+  M:   {bust:[35.5,38.5], waist:[28,31.5], hip:[38.5,41.5], dress:null},
+  L:   {bust:[38.5,41.5], waist:[31.5,34.5], hip:[41.5,44.5], dress:null},
   XL:  {bust:[41.5,44.5], waist:[34.5,37.5], hip:[44.5,47.5], dress:null},
   '2XL':{bust:[44.5,47.5], waist:[37.5,41], hip:[47.5,50.5], dress:null},
   '3XL':{bust:[47.5,50.5], waist:[41,44.5], hip:[50.5,54], dress:null},
-  '4XL':{bust:[50.5,54], waist:[44.5,48], hip:[54,57.5], dress:null}
+  '4XL':{bust:[50.5,54], waist:[44.5,48], hip:[54,57.5], dress:null},
+  '5XL':{bust:[54,57.5], waist:[48,51.5], hip:[57.5,61], dress:null}
 };
 export const products = {
   backless:{

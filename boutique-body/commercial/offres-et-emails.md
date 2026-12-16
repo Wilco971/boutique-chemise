@@ -4,6 +4,8 @@ Version de travail. Aucun envoi, achat ou encaissement. Les gabarits ci-dessous 
 
 ## Catalogue et règles
 
+La [matrice de stock](variantes.csv) réunit les 54 variantes, soit deux coupes, trois teintes et neuf tailles du XS au 5XL. Les quantités restent vides tant que le stock physique n’a pas été vérifié. Utiliser cet export comme modèle d’import. Le générateur le reconstruit à chaque exécution, conserver les quantités réelles dans le système de gestion du stock.
+
 | Offre | Prix US avant taxes | Présentation |
 |---|---:|---|
 | The Backless Bodysuit | $39.99 | Produit d’entrée. Bretelles fines, dos échancré et coupe string. À montrer sous une robe dos nu. |

@@ -6,7 +6,7 @@ CurveSonnet est le nom utilisé pour les essais privés. Confirmer le nom, les a
 
 ## Positionnement
 
-**“Seamless bodysuits in XL–4XL, chosen by your measurements and the way you dress.”**
+**“Seamless bodysuits in XS–5XL, chosen by your measurements and the way you dress.”**
 
 La promesse est d’aider à choisir une première couche adaptée à la tenue. On la rend vérifiable dès la fiche avec trois mesures, deux coupes et la possibilité de demander un échange gratuit de taille ou un remboursement sous 60 jours.
 
@@ -42,7 +42,7 @@ Baskervville 400, romain et italique, pour le nom et les titres. DM Sans 400 à 
 
 ## Cahier photo pour remplacer les illustrations
 
-1. Obtenir les accords des participantes adultes pour les supports, territoires et durées convenus. Photographier les deux coupes sur plusieurs morphologies XL à 4XL et plusieurs carnations. Pour les photos produit, lumière naturelle diffuse et balance des blancs fixe. Photographier un repère de couleur pour reproduire les teintes des échantillons.
+1. Obtenir les accords des participantes adultes pour les supports, territoires et durées convenus. Photographier les deux coupes sur plusieurs morphologies XS à 5XL, en gardant les grandes tailles au premier plan et plusieurs carnations. Pour les photos produit, lumière naturelle diffuse et balance des blancs fixe. Photographier un repère de couleur pour reproduire les teintes des échantillons.
 2. Prévoir un horizontal 2:1, espace à gauche pour le texte, et un vertical 9:16, visages en haut. Portraits produit 4:5 de face, profil, dos, en mouvement et assise. Montrer la bretelle, le tricot et l’ouverture réelle. Une robe satinée et une tenue de jour par coupe.
 3. Relever avec accord la taille portée, la stature et les trois tours. Gabarit de légende en anglais **“Model wears size {{size}} · {{height}} · Bust / waist / hip {{measurements}} in.”** N’écrire « Model wears size 2XL » que pour une photo documentée en 2XL.
 4. Filmer la même tenue avec et sans le body, cadrage, distance, lumière et posture constants. Aucun remodelage, faux avis, compteur, effet médical ou changement de poids. Conserver les originaux et autorisations hors du répertoire servi.

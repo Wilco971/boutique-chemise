@@ -18,7 +18,7 @@ function write(k,data) {
   try {localStorage.setItem('fit.'+k,JSON.stringify(data));} catch { /* In-memory only */ }
 }
 const saved=read('saved',id=>has(products,id));
-const bag=read('bag',a=>a && has(products,a.id) && has(sizes,a.size) && !sizes[a.size].guideOnly &&
+const bag=read('bag',a=>a && has(products,a.id) && has(sizes,a.size) &&
   Array.isArray(a.colors) && [1,2].includes(a.colors.length) && a.colors.every(c=>has(shades,c)) &&
   Number.isSafeInteger(a.qty) && a.qty>0 && a.qty<=99);
 
@@ -170,13 +170,10 @@ if(form) {
     let text='One or both measurements fall outside this chart. Please check the units and your measurements.';
     if(!matches.includes(-1)){
       const s=keys[Math.max(...matches)];
-      if(sizes[s].guideOnly)text=s+' is a reference size and isn’t offered at launch.';
-      else{
-        text='Start with '+s+'. '+(matches[0]!==matches[1]?'We used the larger of your two sizes. ':'')+'Check the bust range before choosing.';
-        suggestion=s;
-        $('#apply').hidden=false;
-        $('#apply').textContent=home&&!fitFromQuick?'See both styles in '+s:$('.buy')?'Select '+s:'Shop the backless in '+s;
-      }
+      text='Start with '+s+'. '+(matches[0]!==matches[1]?'We used the larger of your two sizes. ':'')+'Check the bust range before choosing.';
+      suggestion=s;
+      $('#apply').hidden=false;
+      $('#apply').textContent=home&&!fitFromQuick?'See both styles in '+s:$('.buy')?'Select '+s:'Shop the backless in '+s;
     }
     $('#advice').textContent=text;
     (suggestion?$('#apply'):$('#advice')).scrollIntoView({block:'nearest'});
@@ -287,7 +284,7 @@ if($('.buy')){
     if(home){previewSize(selection);refreshQuick();}
   });
   const initial=params.get('size');
-  if(has(sizes,initial)&&!sizes[initial].guideOnly){selection=initial;fitDisplay();}
+  if(has(sizes,initial)){selection=initial;fitDisplay();}
   $('.add').onclick=()=>{
     if(!selection){$('#error').textContent='Choose your size before adding to your bag.';$('[data-size]').focus();return;}
     const choice=colors.slice(0,pair.checked?2:1);
@@ -334,7 +331,7 @@ if($('#copy'))$('#copy').onclick=async()=>{
 
 // A small local search index keeps the whole collection usable offline.
 const categories=[
- ['size-guide.html','Size guide','fit size sizing chart measurements XL 2XL 3XL 4XL inches cm'],
+ ['size-guide.html','Size guide','fit size sizing chart measurements '+Object.keys(sizes).join(' ')+' inches cm'],
  ['backless.html?pack=2','Build a bundle','duo pair 2-pack two pack savings free shipping'],
  ['shipping.html','Shipping & returns','free exchange refund guarantee delivery returns us'],
  ['backless.html#faq','Care & FAQs','washing wash laundry faq'],

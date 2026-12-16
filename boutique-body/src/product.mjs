@@ -74,7 +74,7 @@ export function product(k) {
  </section>
 ${p.fitPhotos.length?`<div class="wrap grid">${p.fitPhotos.map(m=>`<figure>${modelPhoto(m)}<figcaption>${caption(m)}</figcaption></figure>`).join('')}</div>`:''}
  ${chart}
- <div class="why"><h2>Why shop with us?</h2><div class="wrap"><p>XL–4XL with measurements by size</p><p>Black, Espresso &amp; Cappuccino</p><p>60 days to exchange or return</p></div></div>
+ <div class="why"><h2>Why shop with us?</h2><div class="wrap"><p>XS–5XL with measurements by size</p><p>Black, Espresso &amp; Cappuccino</p><p>60 days to exchange or return</p></div></div>
  ${reviews(p)}${faq}
  <section class="wrap rotation block">${photo(other,products[other].name+' AI illustration')}
  <div><p class="eyebrow">Complete your rotation</p><h2>Try a different <em>cut.</em></h2>${cta(other+'.html','Shop '+products[other].name.replace('The ','the '))}<br>${link('?pack=2#buy','Or add a second shade to this style','under')}</div></section>`;

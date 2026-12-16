@@ -10,7 +10,7 @@ La campagne « Made for your curves. » s’ouvre sur les deux coupes. Le deuxi�
 
 | Public et situation | Question à traiter | Accroche US et démonstration | Destination |
 |---|---|---|---|
-| XL–4XL, achat en ligne | Comment choisir sans essayer deux tailles ? | “What does 3XL mean here?” Mesurer au ruban, toucher une taille, basculer en cm, montrer le tableau et l’échange. | `size-guide.html` |
+| XS–5XL, achat en ligne | Comment choisir sans essayer deux tailles ? | “What does 3XL mean here?” Mesurer au ruban, toucher une taille, basculer en cm, montrer le tableau et l’échange. | `size-guide.html` |
 | Après une grossesse, si la créatrice souhaite en parler | Comment choisir selon mes mesures actuelles ? | “I’m dressing for the measurements I have today.” Montrer une tenue quotidienne, le mouvement et les préférences personnelles. | `highback.html` |
 | Mariage, soirée ou robe dos nu | Où la bretelle et le dos s’arrêtent-ils ? | “Let’s check the back of this dress in daylight.” Montrer la robe et le bord du body au même angle, y compris si le bord se voit. | `backless.html` |
 | Deux tenues récurrentes | Quelles teintes sous ces vêtements ? | “One cut, two shades. Let’s try both under this fabric.” Comparer en lumière fixe puis sélectionner les deux couleurs. | `backless.html?pack=2` |
@@ -51,7 +51,7 @@ Format 9:16, son clair, sous-titres relus, texte central hors de l’interface d
 
 | Moment | Organique | Affiliation TikTok Shop US | Condition pour avancer |
 |---|---|---|---|
-| J−21 à J−15 | Tourner les deux coupes et les trois tons validés avec des adultes consentantes. | Vérifier l’éligibilité du vendeur, des produits et des créatrices. Préparer une liste courte d’environ dix profils XL–4XL. | Identité, autorisations, échantillons, grille et allégations vérifiés. |
+| J−21 à J−15 | Tourner les deux coupes et les trois tons validés avec des adultes consentantes. | Vérifier l’éligibilité du vendeur, des produits et des créatrices. Préparer une liste courte d’environ dix profils XS–5XL. | Identité, autorisations, échantillons, grille et allégations vérifiés. |
 | J−14 à J−8 | Monter deux accroches par angle. Tester sous-titres et lecture mobile. | Après accord du fondateur, inviter individuellement les profils pertinents. Négocier droits, délai et commission avant envoi. | Tarifs, accords écrits, droits organiques et publicitaires séparés. |
 | J−7 à J−1 | Finaliser fiches, FAQ et dix vidéos courtes. Faire tester le guide et le retour. | Paramétrer les variantes réelles, les liens produit natifs et les commissions approuvées. Vérifier la concordance prix et stock. | Commande test, échange et remboursement validés, aucune maquette publique, feu vert explicite. |
 | J0 à J+3 | J0 guide, J1 robe, J2 dos haut, J3 duo. Répondre aux questions de taille sans recueillir de mesures privées en commentaire. | Espacer les premiers posts. Sur TikTok Shop, utiliser la fiche native conformément aux règles en vigueur. | Suspendre immédiatement si le prix, le stock ou la description divergent. |
@@ -62,7 +62,7 @@ Format 9:16, son clair, sous-titres relus, texte central hors de l’interface d
 
 Critères de présélection : audience adulte US pertinente, diversité de morphologies, précision des essais, commentaires utiles, transparence sur les liens affiliés et respect de la vie privée. Proposer un test sur un petit groupe. Le taux de commission doit être approuvé après calcul sur ventes nettes. Convenir du traitement des annulations et remboursements conformément aux règles TikTok Shop. Ne demander aucune note positive. Prévoir durée, territoire, supports, droit de montage et rémunération pour chaque réutilisation.
 
-> Hi {{first_name}}, I liked how you showed {{specific_detail}} in your try-on. We’re preparing a U.S. collection of seamless bodysuits in XL–4XL. Would you be interested in sharing an honest, disclosed fit test? We’d agree on the sample, affiliate terms and usage rights in writing before you decide. If you’re interested, I can send the brief.
+> Hi {{first_name}}, I liked how you showed {{specific_detail}} in your try-on. We’re preparing a U.S. collection of seamless bodysuits in XS–5XL. Would you be interested in sharing an honest, disclosed fit test? We’d agree on the sample, affiliate terms and usage rights in writing before you decide. If you’re interested, I can send the brief.
 
 La page [Creators](../public/creators.html) permet de préparer une introduction sans l’envoyer. Ajouter le canal vérifié de candidature avant les invitations. Ne pas solliciter d’adresse privée en commentaire.
 
