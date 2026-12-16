@@ -1,10 +1,24 @@
-# Boutique body · prévisualisation privée
+# CurveSonnet · vitrine privée
+
+[**Télécharger la vitrine**](controle/CurveSonnet.zip) · [Voir la fiche produit](controle/dos-nu.jpg) · [Voir le panier](controle/panier.jpg)
+
+![Accueil de CurveSonnet sur ordinateur avec les deux coupes proposées](controle/desktop.jpg)
+
+| Collection sur mobile | Robe de soirée | Denim |
+|---|---|---|
+| ![Collection](controle/accueil.jpg) | ![Dos nu](controle/soiree.jpg) | ![Dos haut](controle/jour.jpg) |
+
+**Pour la parcourir sans installation**, ouvrir la [fiche de l’archive ZIP](controle/CurveSonnet.zip), cliquer sur le bouton de téléchargement de GitHub, extraire tout le dossier puis ouvrir `index.html` dans un navigateur. Les captures ci-dessus montrent le site, avec des illustrations IA de travail. Le stockage du panier entre pages peut varier selon le navigateur en ouverture locale. Utiliser le serveur ci-dessous pour vérifier la persistance.
+
+**À essayer** — Sur l’accueil, toucher « Find my size », saisir 39 et 49 en pouces et choisir « See both styles in 2XL ». Comparer les coupes avec « Styled ». Toucher une teinte, puis « Quick shop ». Choisir deux pièces et vérifier la livraison US offerte à 69,99 $. [Voir les mensurations en cm](controle/mensurations.jpg).
+
+## Dossier de travail
 
 Branche **`site-body-astra`** du dépôt `Wilco971/boutique-chemise`. Aucun déploiement public ni paiement actif. La vitrine est en anglais américain, les montants en dollars US.
 
 [Rapport de livraison](rapport-livraison.md) · [Vérifications des noms](nom-boutique-verifications.md) · [Charte](branding/charte-marque.md) · [Offres et e-mails](commercial/offres-et-emails.md) · [Marketing](marketing/plan-marketing.md)
 
-## Voir le site
+## Lancer le serveur local
 
 Les onze pages sont déjà construites dans `public/`. Depuis un nouveau dossier de travail, utiliser ces commandes.
 
@@ -22,12 +36,12 @@ Ouvrir [l’accueil local](http://127.0.0.1:3000/), [le dos nu](http://127.0.0.1
 
 | Élément | Emplacement |
 |---|---|
-| Marque d’attente | [src/catalog.mjs](src/catalog.mjs), variable `brand` unique. La reconstruction met à jour les pages, titres et fichiers de logo. |
+| Nom de la vitrine | [src/catalog.mjs](src/catalog.mjs), variable `brand` unique. La reconstruction actualise les pages, titres et logos. En cas de changement, adapter aussi le monogramme CS dans `src/brand.mjs`, les supports commerciaux et le nom de l’archive. |
 | Prix | `prices` dans le même fichier, en cents. `single` pour la pièce, `compare` pour le prix de référence, `pair` pour le lot, `freeShipping` pour le seuil. Maintenir le seuil égal au lot si cette offre reste inchangée. Mettre aussi à jour les documents commerciaux hors site. |
 | Mensurations | `sizes` dans le même fichier. Chaque paire indique les deux bornes en pouces. Le générateur calcule les cm à une décimale. Le sélecteur lit les cellules du tableau. Les bornes communes vont à la taille supérieure dans le conseil automatique. `guideOnly` réserve L au tableau. `dress` reste vide tant qu’une correspondance US n’a pas été vérifiée. |
 | Produits et teintes | `products` et `shades` dans le même fichier. Conserver les identifiants `backless` et `highback` pour garder les liens et le panier. |
 | Paramètres commerciaux | `shop.email`, `company`, `origin` (URL absolue avec barre finale quand le domaine sera validé), `popularPair` et `provisional`. Aucune activation automatique de vente ou de publication. |
-| Textes | [Accueil](src/home.mjs), [fiches, FAQ et guide](src/product.mjs), [pages de service](src/pages.mjs), [navigation, pied de page et métadonnées](src/layout.mjs). |
+| Textes | [Accueil](src/home.mjs), [fiches et FAQ](src/product.mjs), [guide et sélecteur](src/fit.mjs), [pages de service](src/pages.mjs), [navigation, pied de page et métadonnées](src/layout.mjs). |
 | Logos et pictogrammes | [Générateur de marque](src/brand.mjs) et [icônes](src/icons.mjs). SVG clair, sombre et avatar dans `branding/`. Favicon dans `public/assets/`. |
 | Styles et interactions | [public/store.css](public/store.css) et [public/store.js](public/store.js), éditables directement. Aucun composant tiers dans le navigateur. |
 | Images et polices | `public/assets/`, fichiers WebP et WOFF2 locaux avec licences. Les études de `modeles/` restent internes. |
@@ -62,6 +76,13 @@ TOOLS=$(mktemp -d)
 npm install --prefix "$TOOLS" playwright lighthouse@13.8.0
 NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/store.cjs
 "$TOOLS/node_modules/.bin/lighthouse" http://127.0.0.1:3000/backless.html --chrome-flags="--headless" --output=html --output-path="$TOOLS/audit.html"
+```
+
+Pour mettre à jour les [captures](tests/captures.cjs) et l’[archive](tests/archive.py), exécuter les deux commandes suivantes après reconstruction et contrôle du site. L’archive ne contient que les fichiers du répertoire `public/`.
+
+```sh
+NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/captures.cjs
+python3 tests/archive.py
 ```
 
 Adapter le chemin de Chromium à l’installation locale. Répéter l’audit pour `index.html` et `highback.html`. Les tests sont calibrés sur l’offre et le lancement sans avis. Les maintenir à jour en cas de changement de catalogue.
