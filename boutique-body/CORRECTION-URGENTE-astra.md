@@ -1,5 +1,13 @@
 # CORRECTION À APPLIQUER — À LIRE AVANT TOUT, Astra
 
+## ORDRE IMMÉDIAT — SAUVEGARDE (vérifié par le coordinateur le 2026-12-16)
+
+Le coordinateur vient de vérifier le dépôt : **la branche `site-body-astra` ne contient encore AUCUN fichier du site** — seulement le prompt, cette correction et les modèles. Tout travail non poussé est considéré comme NON FAIT.
+
+- **Pousse maintenant, avant toute autre chose, tout le travail déjà réalisé** sur la branche `site-body-astra` du dépôt `boutique-chemise` (pages, visuels, logo, branding, marketing : tout).
+- **Continue ensuite d'enregistrer chaque étape au fur et à mesure** : un commit clair par étape terminée. Ne garde rien en local.
+- Dans ton rapport, liste les commits poussés pour que le coordinateur puisse vérifier fichier par fichier.
+
 Le fondateur a relu le brief et ordonne deux corrections. Elles **remplacent** les passages correspondants du fichier `boutique-body/prompt-astra-site-body.md` (déjà mis à jour en conséquence). Applique-les directement dans ton travail sur ce dépôt, branche `site-body-astra`.
 
 ## Correction 1 — TOUTES les tailles, pas seulement les grandes

@@ -151,6 +151,8 @@ Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a acc�
 
 ## 14. Travail enregistré dans GitHub (exigence du fondateur)
 
+**Vérification du coordinateur le 2026-12-16 : la branche `site-body-astra` ne contenait encore aucun fichier du site. Pousse immédiatement tout le travail déjà réalisé avant de continuer, puis un commit par étape : tout travail non poussé est considéré comme non fait, et le coordinateur vérifie la branche fichier par fichier.**
+
 **Tout ton travail doit être enregistré dans GitHub** (dépôt `boutique-chemise`, dossier `boutique-body/`, branche `site-body-astra`) au fur et à mesure, pas seulement à la fin :
 
 - Commits réguliers et messages de commit clairs décrivant chaque étape (structure, fiche produit, branding, marketing…).
