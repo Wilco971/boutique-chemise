@@ -1,16 +1,22 @@
-# CurveSonnet · vitrine privée
+# CurveSonnet · vitrine XS–5XL
 
-[**Télécharger la vitrine**](controle/CurveSonnet.zip) · [Voir la fiche produit](controle/dos-nu.jpg) · [Voir le panier](controle/panier.jpg)
+[**Télécharger la vitrine**](controle/CurveSonnet.zip) · [Voir le studio 3D](controle/studio.jpg) · [Voir la fiche produit](controle/dos-nu.jpg) · [Voir le panier](controle/panier.jpg)
 
-![Accueil de CurveSonnet sur ordinateur avec les deux coupes proposées](controle/desktop.jpg)
+![Affiche de lancement de CurveSonnet sur ordinateur](controle/desktop.jpg)
 
 | Collection sur mobile | Robe de soirée | Denim |
 |---|---|---|
 | ![Collection](controle/accueil.jpg) | ![Dos nu](controle/soiree.jpg) | ![Dos haut](controle/jour.jpg) |
 
+[![Vue de dos du modèle 3D dans la teinte Espresso](controle/studio.jpg)](controle/studio.jpg)
+
+**Contrôle du dépôt** — La branche de travail est [site-body-astra](https://github.com/Wilco971/boutique-chemise/tree/site-body-astra/boutique-body). Les onze pages construites se trouvent dans [public](public), dont [l’accueil](public/index.html). Les fichiers sources se trouvent dans [src](src). Voir le [journal des commits](rapport-livraison.md#journal-des-livraisons) et les [empreintes SHA-256](controle/SHA256SUMS).
+
 **Pour la parcourir sans installation**, ouvrir la [fiche de l’archive ZIP](controle/CurveSonnet.zip), cliquer sur le bouton de téléchargement de GitHub, extraire tout le dossier puis ouvrir `index.html` dans un navigateur. Les captures ci-dessus montrent le site, avec des illustrations IA de travail. Le stockage du panier entre pages peut varier selon le navigateur en ouverture locale. Utiliser le serveur ci-dessous pour vérifier la persistance.
 
-**À essayer** — Sur l’accueil, toucher « Find my size », saisir 39 et 49 en pouces et choisir « See both styles in 2XL ». Comparer les coupes avec « Styled ». Toucher une teinte, puis « Quick shop ». Choisir deux pièces et vérifier la livraison US offerte à 69,99 $. [Voir les mensurations en cm](controle/mensurations.jpg).
+**À essayer** — Sur l’accueil, toucher « Find my size », saisir 39 et 49 en pouces et choisir « See both styles in 2XL ». Comparer les coupes avec « Styled », puis déplacer le curseur de la vue [« Compare »](controle/comparer.jpg). Toucher une teinte, puis « Quick shop ». Choisir deux pièces et vérifier la livraison US offerte à 69,99 $. [Voir les mensurations en cm](controle/mensurations.jpg).
+
+**Pour découvrir le studio**, choisir « Explore in 3D » sur l’accueil ou la fiche dos nu. Faire glisser le body horizontalement, utiliser les flèches du clavier ou choisir un détail. La teinte sélectionnée se retrouve sur la fiche. Sans WebGL, quatre vues fixes par teinte restent accessibles. Le modèle présente une intention de coupe. Les mensurations de la cliente ne lui sont jamais appliquées.
 
 ## Dossier de travail
 
@@ -36,7 +42,7 @@ Ouvrir [l’accueil local](http://127.0.0.1:3000/), [le dos nu](http://127.0.0.1
 
 | Élément | Emplacement |
 |---|---|
-| Nom de la vitrine | [src/catalog.mjs](src/catalog.mjs), variable `brand` unique. La reconstruction actualise les pages, titres et logos. En cas de changement, adapter aussi le monogramme CS dans `src/brand.mjs`, les supports commerciaux et le nom de l’archive. |
+| Nom de la vitrine | [src/catalog.mjs](src/catalog.mjs), variable `brand` unique. La reconstruction actualise les textes, titres et noms accessibles. En cas de changement, adapter aussi le [lettrage dessiné](src/lettering.mjs), le monogramme CS dans `src/brand.mjs`, les supports commerciaux et le nom de l’archive. |
 | Prix | `prices` dans le même fichier, en cents. `single` pour la pièce, `compare` pour le prix de référence, `pair` pour le lot, `freeShipping` pour le seuil. Maintenir le seuil égal au lot si cette offre reste inchangée. Mettre aussi à jour les documents commerciaux hors site. |
 | Mensurations | `sizes` dans le même fichier. Chaque paire indique les deux bornes en pouces. Le générateur calcule les cm à une décimale. Le sélecteur lit les cellules du tableau. Les bornes communes vont à la taille supérieure dans le conseil automatique. Neuf tailles sont proposées du XS au 5XL, L comprise. `dress` reste vide tant qu’une correspondance US n’a pas été vérifiée. |
 | Produits et teintes | `products` et `shades` dans le même fichier. Conserver les identifiants `backless` et `highback` pour garder les liens et le panier. |
@@ -44,8 +50,10 @@ Ouvrir [l’accueil local](http://127.0.0.1:3000/), [le dos nu](http://127.0.0.1
 | Textes | [Accueil](src/home.mjs), [fiches et FAQ](src/product.mjs), [guide et sélecteur](src/fit.mjs), [pages de service](src/pages.mjs), [navigation, pied de page et métadonnées](src/layout.mjs). |
 | Logos et pictogrammes | [Générateur de marque](src/brand.mjs) et [icônes](src/icons.mjs). SVG clair, sombre et avatar dans `branding/`. Favicon dans `public/assets/`. |
 | Styles et interactions | [public/store.css](public/store.css) et [public/store.js](public/store.js), éditables directement. Aucun composant tiers dans le navigateur. |
-| Images et polices | `public/assets/`, fichiers WebP et WOFF2 locaux avec licences. Les études de `modeles/` restent internes. |
-| Vérifications | [Tests Playwright](tests/store.cjs), [extraits des recherches](verification-noms.json), [rapport](rapport-livraison.md). |
+| Images et polices | `public/assets/`, fichiers WebP et WOFF2 locaux avec licences. Les études de `modeles/` sont hors de la racine du site. Le dépôt GitHub est public. |
+| Studio et mouvement | [Contenu](src/studio.mjs), [déclenchement et interactions](public/studio.js), [maillage, matières et caméras](public/form.js). Les vues statiques proviennent du même modèle. |
+| Variantes et e-mails | [54 références](commercial/variantes.csv) générées sans quantités et [quatre gabarits](commercial/emails) issus du [document commercial](commercial/offres-et-emails.md). Le [générateur](src/mail.mjs) attend les quatre rubriques actuelles dans le même ordre. |
+| Vérifications | [Parcours](tests/store.cjs), [vues et interaction 3D](tests/immersive.cjs), [extraits des recherches](verification-noms.json), [rapport](rapport-livraison.md). |
 
 ## Reconstruire sans dépendances
 
@@ -56,6 +64,8 @@ node build.mjs
 git diff --check
 git status --short
 ```
+
+Le lettrage et le monogramme sont tracés en SVG. Après modification graphique, reconvertir le logo destiné aux e-mails avec `inkscape branding/logo-light.svg --export-width=720 --export-filename=branding/logo-email.png`. Le joindre aux messages avec l’identifiant `curvesonnet-logo`. Aucun envoi automatique.
 
 Contrôler le rendu. Versionner ensemble les sources et les fichiers générés sur la branche dédiée. Les nouveaux médias doivent être enregistrés dans le dépôt. Ne placer aucune donnée privée, liste de clientes ou autorisation signée dans `public/`.
 
@@ -75,8 +85,11 @@ Laisser tourner le serveur de prévisualisation. Dans un autre terminal depuis `
 TOOLS=$(mktemp -d)
 npm install --prefix "$TOOLS" playwright lighthouse@13.8.0
 NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/store.cjs
+NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/immersive.cjs
 "$TOOLS/node_modules/.bin/lighthouse" http://127.0.0.1:3000/backless.html --chrome-flags="--headless" --output=html --output-path="$TOOLS/audit.html"
 ```
+
+Après modification de la géométrie, des teintes ou des angles de caméra, lancer `NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/render.cjs` avec WebGL disponible. Vérifier les douze WebP obtenus. Sur une copie fraîche du dépôt, `sha256sum -c controle/SHA256SUMS` vérifie tous les fichiers livrés dans `public/`. Après une évolution validée, actualiser la liste avec `find public -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > controle/SHA256SUMS`.
 
 Pour mettre à jour les [captures](tests/captures.cjs) et l’[archive](tests/archive.py), exécuter les deux commandes suivantes après reconstruction et contrôle du site. L’archive ne contient que les fichiers du répertoire `public/`.
 
