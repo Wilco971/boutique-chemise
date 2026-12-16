@@ -16,7 +16,7 @@ Le lot est affiché dans le thème mais la remise n'est pas active. Mets en plac
 
 ## 4. Code promo WELCOME10
 
-Crée le code **WELCOME10** : −10 %, **utilisable par tous les clients, une seule utilisation par client, sans montant minimum, sans date de fin**. (Réglage validé par Wilco.)
+Le code est créé par Jean dans l'admin : **vérifie sa présence dans Réductions** (WELCOME10, −10 %, tous les clients, une seule utilisation par client, sans montant minimum, sans date de fin). S'il est présent et conforme, ne crée aucun doublon et note-le dans ton rapport. S'il est absent, crée-le avec exactement ces réglages.
 
 ## 5. Pied de page : vérification bloc par bloc
 
@@ -26,9 +26,13 @@ Dans le thème de prévisualisation, vérifie le pied de page contre le modèle 
 
 Crée la zone d'expédition « United States » et le profil de livraison par défaut pour les produits CurveSonnet. Pour les tarifs : reprends ceux affichés sur le site de la branche `site-body-astra` s'ils y figurent ; sinon, laisse les tarifs à zéro et signale-le comme point bloquant dans ton rapport (ne fixe aucun tarif au hasard).
 
+## 7. Favicon de la boutique
+
+Le favicon n'est pas encore posé. Prends le logo CurveSonnet de la branche `site-body-astra` (les vrais logos y sont), génère un favicon propre et lisible en petit format (carré, fond et monogramme de la marque), et pose-le dans les réglages du thème de prévisualisation. Signale-le dans ton rapport.
+
 ## À NE PAS faire dans cette mission
 
-- Les 3 articles shaper (Mid-Thigh Shaper, Shaping Shorts, Core Sculpt Waist Cincher) restent à 0,00 $ : leur prix n'est pas encore tranché par Wilco. Ne les modifie pas.
+- Les 3 articles shaper (Mid-Thigh Shaper, Shaping Shorts, Core Sculpt Waist Cincher) sont déjà à 39,99 $ / 54,99 $ (fixés par Jean) : ne modifie pas leurs prix.
 - Les stocks restent à 0 (aucun stock réel n'existe encore).
 - Aucune activation de paiement, aucun DNS, aucune publication.
 
