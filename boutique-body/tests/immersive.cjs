@@ -94,10 +94,19 @@ async function interaction(b,mode){
     await p.tap('[data-angle="3"]');
     backs.push(await preview.screenshot());
     if(mode==='webgl'){
+      // Stop on the next front view, even on a slow software GL device where
+      // sending another click over the test protocol may take an entire turn.
+      await p.evaluate(()=>{
+        const front=document.querySelector('[data-angle="0"]');
+        const watch=new MutationObserver(()=>{
+          if(front.getAttribute('aria-pressed')!=='true')return;
+          watch.disconnect();
+          document.querySelector('.spin-toggle').click();
+        });
+        watch.observe(front,{attributes:true,attributeFilter:['aria-pressed']});
+      });
       await p.tap('.spin-toggle');
-      await p.waitForSelector('.spin-toggle[data-running]');
-      await p.waitForSelector('[data-angle="0"][aria-pressed=true]');
-      await p.tap('.spin-toggle');
+      await p.waitForSelector('[data-angle="0"][aria-pressed=true]',{timeout:15000});
       assert.equal(await p.getAttribute('.spin-toggle','data-running'),null);
       await p.tap('[data-angle="3"]');
     }
@@ -162,8 +171,34 @@ async function interaction(b,mode){
   console.log(mode+' · two shapes, four views, three shades, comparison, product links and bag passed');
   await p.close();
 }
+async function tablet(b){
+  const p=await b.newPage({viewport:{width:1180,height:820},hasTouch:true,isMobile:true});
+  checkPage(p);
+  await p.goto(base+'highback.html?shade=Espresso#studio');
+  await p.waitForSelector('#studio[data-model="highback"][data-mode="webgl"]');
+  await p.evaluate(()=>{
+    const angles=document.querySelector('.angles');
+    const chosen=()=>angles.querySelector('[aria-pressed=true]').dataset.angle;
+    const visited=new Set([chosen()]);
+    window.rotationCheck=()=>[...visited];
+    new MutationObserver(()=>{
+      const i=chosen();
+      if(visited.has(i))return;
+      visited.add(i);
+      if(i==='1')document.querySelector('[data-model-choice=backless]').click();
+    }).observe(angles,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+  });
+  await p.tap('.spin-toggle');
+  await p.waitForSelector('#studio[data-model="backless"] .spin-toggle:not([data-running])',{timeout:20000});
+  assert.deepEqual(await p.evaluate(()=>rotationCheck()),['0','1','2','3']);
+  assert.equal(await p.getAttribute('[data-angle="0"]','aria-pressed'),'true');
+  assert.equal(await p.textContent('.tone-label'),'Espresso');
+  assert.equal(await p.getAttribute('#studio-shop','href'),'backless.html?shade=Espresso');
+  console.log('Tablet 1180 × 820 · direct link, full spin and live switch passed');
+  await p.close();
+}
 (async()=>{
   const b=await chromium.launch({executablePath:process.env.CHROMIUM || undefined});
-  try{await layouts(b);await interaction(b,'webgl');await interaction(b,'still');assert.deepEqual(errors,[]);}
+  try{await layouts(b);await interaction(b,'webgl');await interaction(b,'still');await tablet(b);assert.deepEqual(errors,[]);}
   finally{await b.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
