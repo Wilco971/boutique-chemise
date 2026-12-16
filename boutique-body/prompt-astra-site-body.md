@@ -136,7 +136,16 @@ Le fondateur a vu la première vitrine et l'a jugée « pas assez poussée, pas 
 
 C'est un standard permanent : même structure sur toutes ses boutiques, seuls le nom, les liens et la langue changent.
 
-## 12. Travail enregistré dans GitHub (exigence du fondateur)
+## 12. Différenciation : animations et 3D (exigence du fondateur, 2026-12-16)
+
+Le fondateur l'exige : **« on n'a plus droit à l'erreur ; tout le monde a accès aux mêmes IA, on doit se démarquer avec des modèles de sites que personne ne peut recopier facilement — avec de la 3D. »** Le site ne doit donc pas être une fiche produit statique de plus :
+
+- **Couche immersive** : au moins un élément 3D/animé signature que les concurrents shapewear n'ont pas — par exemple un héros avec profondeur et parallaxe avancée, une silhouette 3D interactive (Three.js/WebGL) qui réagit au toucher/à la souris et montre les zones sculptées, des transitions de sections cinématiques, un avant/après manipulable au doigt.
+- **Références du fondateur** (modèles qu'il a lui-même repérés et validés, à étudier et égaler en niveau, pas à copier servilement) : le site immersif casque « MUTO ONE » (défilement cinématique, produit en très grand, typographie énorme), les interfaces animées façon Awwwards, la 3D temps réel Three.js dans une seule page.
+- **Garde-fou performance** : la 3D ne doit pas tuer la conversion mobile — chargement progressif, repli statique élégant si WebGL indisponible, Lighthouse mobile ≥ 90 maintenu sur la fiche produit. L'effet « waouh » sert la vente, jamais l'inverse.
+- Le fichier `boutique-body/modeles/references-3d-animations.md` (déposé par le coordinateur) détaille les références et ce qu'il faut en retenir.
+
+## 13. Travail enregistré dans GitHub (exigence du fondateur)
 
 **Tout ton travail doit être enregistré dans GitHub** (dépôt `boutique-chemise`, dossier `boutique-body/`, branche `site-body-astra`) au fur et à mesure, pas seulement à la fin :
 
