@@ -20,6 +20,8 @@ Le seuil de gratuité s’applique après remise, avant taxes. Le panier conserv
 
 **Avant ouverture.** Confirmer les délais de préparation et de transit, zones et frais sous le seuil, frais de retour pour remboursement, traitement des frais initiaux, délai du remboursement, adresse de retour, forme de la protection hygiénique et procédure SAV. Aligner la [page client](../public/shipping.html), le paiement et les réponses support.
 
+Les [quatre gabarits HTML](emails) utilisent le [logo pour courriel](../branding/logo-email.png) à 240 px de large. Joindre ce PNG en ligne avec l’identifiant de contenu `curvesonnet-logo` à chaque message avant l’envoi. Les variables doivent être échappées par la plateforme, les URL validées et les conditions de déclenchement testées.
+
 ## 1. Confirmation de commande
 
 Déclencheur unique après validation effective de la commande et du paiement. Dédupliquer par identifiant de commande.
@@ -27,6 +29,8 @@ Déclencheur unique après validation effective de la commande et du paiement. D
 **Subject** — We’ve received your order #{{order_number}}
 
 **Preview** — Check your shades, sizes and delivery address.
+
+![CurveSonnet](../branding/logo-email.png)
 
 Hi {{first_name}},
 
@@ -55,6 +59,8 @@ Déclencher après remise effective du colis au transporteur. Répéter uniqueme
 
 **Preview** — Track package {{package_number}} from our U.S. shipping location.
 
+![CurveSonnet](../branding/logo-email.png)
+
 Hi {{first_name}},
 
 {{carrier}} has your package for order #{{order_number}}.
@@ -79,6 +85,8 @@ Proposition à J+10 après livraison confirmée. Uniquement pour de vraies comma
 
 **Preview** — Your sizing notes can help the next person choose.
 
+![CurveSonnet](../branding/logo-email.png)
+
 Hi {{first_name}},
 
 Did you reach for your bodysuit under jeans, a dress or something else? Tell us how it felt standing, sitting and moving. Would you choose the same size again?
@@ -100,6 +108,8 @@ Une seule relance proposée, quatre heures après abandon. Nécessite une adress
 **Subject** — Still deciding on a size?
 
 **Preview** — Compare your waist and hip measurements before you choose.
+
+![CurveSonnet](../branding/logo-email.png)
 
 Hi {{first_name}},
 

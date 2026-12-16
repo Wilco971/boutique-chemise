@@ -1,3 +1,4 @@
+import {makeMail} from './src/mail.mjs';
 import {makeBrand} from './src/brand.mjs';
 import {writeFileSync} from 'node:fs';
 import {products,sizes,shades} from './src/catalog.mjs';
@@ -21,6 +22,7 @@ for (const [slug,info] of Object.entries(pages)) {
 console.log('Built '+Object.keys(pages).length+' static pages.');
 
 makeBrand();
+makeMail();
 // Empty inventory template. This is separate from any live stock ledger.
 const variants=keys.flatMap(k=>Object.keys(shades).flatMap(shade=>Object.keys(sizes).map(size=>
   [k.toUpperCase()+'-'+shade.toUpperCase()+'-'+size,products[k].name,shade,size,''].join(',')

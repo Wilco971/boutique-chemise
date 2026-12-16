@@ -16,7 +16,7 @@ const columns = {
   Legal:[['privacy.html','Privacy Policy'],['terms.html','Terms of Service'],['shipping.html','Shipping &amp; Returns'],['cookies.html','Cookies']]
 };
 const links = items=>items.map(a=>link(...a)).join('');
-const logo = link('index.html',esc(brand),'wordmark');
+const logo = variant=>link('index.html',`<img width="1210" height="190" src="assets/logo-${variant}.svg" alt="${esc(brand)}">`,'wordmark');
 const control = (key,title,id,extra='')=>`<button class="tool ${key}" type="button" aria-label="${title}" data-open="${id}">${icon(key)}${extra}</button>`;
 const header = `<a class="skip" href="#main">Skip to content</a>
 <div class="announcement">Free U.S. shipping ${usd(prices.freeShipping)}+ · 60-day free size exchanges</div>
@@ -24,7 +24,7 @@ const header = `<a class="skip" href="#main">Skip to content</a>
 <div class="mobile-tools">${control('menu','Open menu','navigation')}${control('search','Search the store','search-panel')}</div>
 <nav aria-label="Main"><details id="shopmenu"><summary>Shop ${icon('down')}</summary><div>${links(columns.Shop)}</div></details>
 ${link('size-guide.html','Size guide')}${link('story.html','Our story')}</nav>
-${logo}
+${logo('light')}
 <div class="tools">${control('search','Search the store','search-panel')}${control('heart','Saved styles','saved')}${control('bag','Shopping bag','cart','<span id="count">0</span>')}</div>
 </div></header>`;
 export const drawer = (id,title,body)=>`<dialog class="drawer" id="${id}" aria-labelledby="${id}-title"><div class="row"><h2 id="${id}-title">${title}</h2><button class="tool" aria-label="Close" data-close>${icon('close')}</button></div>${body}</dialog>`;
@@ -37,7 +37,7 @@ const cards = `<svg width="42" height="26" viewBox="0 0 42 26" role="img" aria-l
 <svg width="42" height="26" role="img" aria-label="Mastercard"><rect width="42" height="26" rx="4" fill="white"/><circle cx="16" cy="13" r="9" fill="#ed001b"/><circle cx="26" cy="13" r="9" fill="#f79e1b"/><path d="M21 5.51a9 9 0 0 0 0 14.98 9 9 0 0 0 0-14.98" fill="#ff5f00"/></svg>
 <svg width="42" height="26" role="img" aria-label="American Express"><rect width="42" height="26" rx="4" fill="#1966AD"/><text x="3" y="17" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="white">AMEX</text></svg>`;
 const footer = `<aside class="callout"><div><p class="eyebrow">Your first pair</p><h2>Two shades, <em>one fit.</em></h2><p>Choose two for ${usd(prices.pair)} with free U.S. shipping.</p></div>${cta('backless.html?pack=2','Build my bundle')}</aside>
-<footer><div class="wrap"><div class="footgrid"><div class="intro"><img class="seal" width="70" height="70" src="assets/mark.svg" loading="lazy" alt="">${logo}<p>Seamless shapewear for your curves, in sizes XS–5XL.</p>
+<footer><div class="wrap"><div class="footgrid"><div class="intro">${logo('dark')}<p>Seamless shapewear for your curves, in sizes XS–5XL.</p>
 <small>${icon('guarantee')} 60-Day Fit Guarantee</small><small>${icon('exchange')} Free size exchange or refund</small></div>
 ${Object.entries(columns).map(([title,items])=>`<div><h3>${title}</h3>${links(items)}</div>`).join('')}</div>
 <div class="payment">Secure payment by Stripe <span>${cards}</span> <small>Planned at launch · Checkout is closed</small></div>
