@@ -1,0 +1,119 @@
+{
+  "status": "prepared-offline",
+  "shop": {
+    "name": "CurveSonnet",
+    "myshopifyDomain": null,
+    "country": "FR",
+    "planRequested": "Basic",
+    "currency": "USD",
+    "language": "en",
+    "primaryMarket": "US",
+    "timezone": "Europe/Paris",
+    "subscriptionConfirmed": false,
+    "trialConfirmed": false
+  },
+  "guardrails": {
+    "passwordRequired": true,
+    "searchIndexing": false,
+    "publicLaunchApproved": false,
+    "acceptOrders": false,
+    "paymentAuthorized": false,
+    "inventoryTracking": "shopify",
+    "allowOverselling": false
+  },
+  "shipping": {
+    "zone": "US",
+    "originAddress": null,
+    "processingBusinessDays": [
+      1,
+      2
+    ],
+    "transitBusinessDays": [
+      3,
+      6
+    ],
+    "currency": "USD",
+    "standardCents": 499,
+    "freeFromCents": 6999
+  },
+  "tax": {
+    "collectOnlyWhereRegistered": true,
+    "verifiedRegistrations": null
+  },
+  "products": [
+    "backless",
+    "highback"
+  ],
+  "pair": {
+    "sameHandle": true,
+    "quantity": 2,
+    "allowDifferentShades": true,
+    "unitPriceCents": 3999,
+    "compareAtCents": 5499,
+    "discountCents": 999,
+    "targetCents": 6999,
+    "verifiedInCheckout": false
+  },
+  "pages": [
+    {
+      "handle": "size-guide",
+      "title": "Size guide",
+      "source": "Liquid",
+      "ready": true
+    },
+    {
+      "handle": "story",
+      "title": "Our story",
+      "source": "Liquid",
+      "ready": true
+    },
+    {
+      "handle": "creators",
+      "title": "Creators & affiliates",
+      "source": "Liquid",
+      "ready": true
+    },
+    {
+      "handle": "contact",
+      "title": "Contact us",
+      "source": "Liquid",
+      "ready": true
+    },
+    {
+      "handle": "shipping-and-returns",
+      "title": "Shipping & Returns",
+      "source": "curvesonnet-legal/shipping-and-returns",
+      "ready": false
+    },
+    {
+      "handle": "privacy-policy",
+      "title": "Privacy Policy",
+      "source": "curvesonnet-legal/privacy-policy",
+      "ready": false
+    },
+    {
+      "handle": "terms-of-service",
+      "title": "Terms of Service",
+      "source": "curvesonnet-legal/terms-of-service",
+      "ready": false
+    },
+    {
+      "handle": "cookie-policy",
+      "title": "Cookie Policy",
+      "source": "curvesonnet-legal/cookie-policy",
+      "ready": false
+    },
+    {
+      "handle": "legal-notice",
+      "title": "Legal notice",
+      "source": "curvesonnet-legal/legal-notice",
+      "ready": false
+    }
+  ],
+  "dns": {
+    "domain": "curvesonnet.com",
+    "registrar": "IONOS",
+    "verified": false,
+    "shopifyRecords": null
+  }
+}
