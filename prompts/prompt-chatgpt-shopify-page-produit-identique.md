@@ -16,8 +16,20 @@ La branche **`site-body-astra`** du dépôt contient le site HTML livré par Ast
 - Garantie **60 jours, échange gratuit**, affichée près du bouton d'achat ; icônes de paiement sous le bouton.
 - Bouton d'ajout au panier bien visible, prix rappelé.
 - Sections de la fiche Astra dans le même ordre (bénéfices, détails/composition, guide des tailles, livraison et retours, FAQ, avis).
-- **Pied de page standard des boutiques de Wilco** (modèle Skyvant / Cute Beauty) : bloc marque (logo + positionnement + badges de confiance), colonnes de liens, bloc d'appel à l'action, colonne Légal, ligne « Paiement sécurisé par Stripe » + cartes, barre © + ligne légale.
 - Langue de la boutique : **anglais (US)**, devise **USD**.
+
+## Pied de page : IDENTIQUE à celui de Skyvant (exigence ferme de Wilco)
+
+Le pied de page de la boutique Shopify doit être **identique, dans sa structure et son enchaînement de blocs, à celui du site Skyvant (skyvant.fr)** — c'est le modèle de pied de page standard de TOUTES les boutiques de Wilco (modèle Skyvant / Cute Beauty). Ne crée pas un pied de page « inspiration Shopify » ni celui du thème Horizon : recopie le modèle Skyvant, bloc par bloc, dans cet ordre :
+
+1. **Bloc marque** : logo CurveSonnet + phrase de positionnement de la marque + **badges de confiance** (paiement sécurisé, garantie 60 jours, échanges gratuits).
+2. **Colonnes de liens** : navigation boutique (Accueil, Catalogue/Collection, Guide des tailles, FAQ, Contact) et aide cliente (Livraison, Retours et échanges, Suivi de commande).
+3. **Bloc d'appel à l'action** : inscription à la newsletter avec le champ e-mail et le bouton, comme sur Skyvant.
+4. **Colonne Légal** : liens vers les 5 pages légales déjà créées en brouillon dans la boutique (Terms of Service, Shipping & Returns, Privacy Policy, Cookie Policy, Legal Notice).
+5. **Ligne paiement** : « Paiement sécurisé par Stripe » accompagnée des icônes de cartes et moyens de paiement acceptés.
+6. **Barre du bas** : ligne « © 2026 CurveSonnet » + la ligne légale de l'entreprise (même formulation que le modèle, adaptée à CurveSonnet).
+
+Seuls le nom de la marque, les liens et la langue (anglais) changent par rapport à Skyvant ; **la structure, l'ordre des blocs et l'esprit visuel restent identiques**. Si un bloc du modèle Skyvant ne peut pas être reproduit tel quel dans Shopify, signale-le dans ton rapport en expliquant l'écart — ne le remplace pas silencieusement par autre chose.
 
 ## Produits : compléter l'existant, ne rien recréer
 
