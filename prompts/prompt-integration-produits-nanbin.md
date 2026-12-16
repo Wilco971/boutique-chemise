@@ -32,6 +32,7 @@ et `fournisseur-nanbin/README.md` décrit le contenu.
   sur le site Astra (les mensurations s'affichent au clic sur la taille).
 - Prix : 39,99 $ l'unité, prix barré 54,99 $ ; lot de 2 à 69,99 $.
 - Garantie mise en avant : échange gratuit sous 60 jours.
+- Arguments de vente : utilise ceux du fichier `fournisseur-nanbin/argumentaires-produits.md` du dépôt (arguments vérifiés sur les visuels officiels du fournisseur ; composition 77 % polyamide / 23 % élasthanne confirmée pour le Mid-Thigh).
 - Photos portées : utiliser à la fois les photos modèle mince et modèle
   grande taille (la marque s'adresse à toutes les silhouettes).
 - Pied de page : le pied de page standard de la marque, identique aux autres
