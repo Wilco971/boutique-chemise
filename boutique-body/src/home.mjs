@@ -24,7 +24,7 @@ const hero=`<section class="hero" aria-label="Collection highlights" aria-rolede
     ${i?photo(image,alt+' · AI campaign illustration',false,'(max-width:799px) 170vw, 100vw'):
     `<div class="billboard" aria-hidden="true"><img src="assets/lettering.svg" alt="" width="1014" height="110"></div>
     <picture><source media="(max-width:480px)" srcset="assets/muse-sm.webp" width="660" height="990"><img class="hero-model" width="1024" height="1536" src="assets/muse.webp" srcset="assets/muse-sm.webp 660w, assets/muse.webp 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="${alt} · AI illustration" fetchpriority="high"></picture>
-    ${studioLaunch}`}
+    ${studioLaunch('backless')}`}
     <div class="hero-copy"><p class="eyebrow">${label} <span></span> XS–5XL</p>
     <${h}>${heading}</${h}>
     <p>${text}</p>
@@ -61,7 +61,7 @@ function card(k) {
     <p>${low?'Low back · Slim straps · Thong':'High back · Open bust · Short leg'}</p>
     <div class="minis" role="group" aria-label="Preview shades for ${p.name}">
       ${Object.entries(shades).map(([name,value],i)=>`<button type="button" data-color="${name}" aria-label="${name}" aria-pressed="${i===0}" style="--swatch:${value}"><i></i></button>`).join('')}
-      <span aria-live="polite">Black</span>
+      <span aria-live="polite">Black</span>${studioLaunch(k,true)}
     </div>
   </article>`;
 }
@@ -114,4 +114,4 @@ const quick=drawer('quick','Quick shop',`<div class="buy">
   </div></div>
   ${configurator(true)}</div>`);
 const guide=drawer('fit-guide','Find my size',quickChart);
-export const home=hero+trust+studio(true)+compare+shadeEdit+how+quick+guide;
+export const home=hero+trust+studio()+compare+shadeEdit+how+quick+guide;

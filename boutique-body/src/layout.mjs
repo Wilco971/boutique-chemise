@@ -67,7 +67,7 @@ export function page({title,description,content,slug,product}) {
 ${schema?`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>`:''}
 <script type="application/json" id="catalog">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
 <script defer src="store.js"></script>
-${['index','backless'].includes(slug)?'<script defer src="studio.js"></script>':''}
+${(slug==='index'||product)?'<script defer src="studio.js"></script>':''}
 </head><body data-page="${slug}">
 ${header}
 <main id="main">${content}</main>

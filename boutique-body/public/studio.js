@@ -17,15 +17,55 @@
   let pending=false,mx=0,my=0,tx=0,ty=0;
   const label=studio.querySelector('.tone-label');
   const shop=studio.querySelector('#studio-shop');
-  const primary=document.querySelector('.color-group');
-  const cover=document.querySelector('[data-card="backless"]');
-  const shadePicker=cover||primary;
+  const page=document.body.dataset.page;
+  const studies=JSON.parse(document.querySelector('#study-data').textContent);
+  const choices=[...studio.querySelectorAll('[data-model-choice]')];
+  let model=studio.dataset.model;
+  const spin=studio.querySelector('.spin-toggle');
+  let orbitFrame=0,dyeFrame=0;
+  function detectAngle(){
+    const distances=window.cutViews[model].map(v=>Math.abs(shortest(v[0]-view[0])));
+    const index=distances.indexOf(Math.min(...distances));
+    if(index!==angle)select(index);
+  }
+  function stopSpin(){
+    if(!orbitFrame)return;
+    cancelAnimationFrame(orbitFrame);
+    orbitFrame=0;
+    spin.removeAttribute('data-running');
+    spin.textContent='Play 360°';
+    studio.querySelector('.angle-detail').setAttribute('aria-live','polite');
+  }
+  // One complete revolution on request, with no background animation.
+  spin.onclick=()=>{
+    if(!paint||orbitFrame)return stopSpin();
+    seen=true;
+    cancelAnimationFrame(frame);
+    spin.dataset.running='';
+    spin.textContent='Stop';
+    studio.querySelector('.angle-detail').setAttribute('aria-live','off');
+    const start=performance.now(),heading=view[0];
+    function rotate(now){
+      const t=clamp((now-start)/8200);
+      view[0]=heading+twoPi*t-Math.sin(twoPi*t)*.38;
+      detectAngle();
+      draw();
+      if(t<1)orbitFrame=requestAnimationFrame(rotate);
+      else stopSpin();
+    }
+    orbitFrame=requestAnimationFrame(rotate);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin();});
   function showStill(){
-    poster.src='assets/form-'+tone.toLowerCase()+'-'+angle+'.webp';
-    poster.alt=tone+' bodysuit, '+angles[angle].textContent.toLowerCase()+' design illustration';
+    const {prefix,title}=studies[model];
+    poster.src='assets/'+prefix+tone.toLowerCase()+'-'+angle+'.webp';
+    poster.alt=title+' Bodysuit in '+tone+', '+angles[angle].textContent.toLowerCase()+' design illustration';
   }
   function fallback(){
+    stopSpin();
+    cancelAnimationFrame(dyeFrame);
     cancelAnimationFrame(frame);
+    spin.hidden=true;
     paint=null;
     canvas.hidden=true;
     canvas.removeAttribute('tabindex');
@@ -35,19 +75,18 @@
     studio.dataset.mode='still';
   }
   function draw(){
-    paint?.(...view,material);
+    paint?.(...view,material,model);
   }
   function moveTo(duration=690){
     if(!paint){showStill();return;}
     cancelAnimationFrame(frame);
-    const start=performance.now(),from=view.slice(),dye=material.slice();
-    const to=window.cutViews.backless[angle].slice();
+    const start=performance.now(),from=view.slice();
+    const to=window.cutViews[model][angle].slice();
     to[0]=from[0]+shortest(to[0]-from[0]);
     function step(now){
       const t=reduced.matches?1:clamp((now-start)/duration);
       const ease=t*t*(3-2*t);
       view=mix(from,to,ease);
-      material=mix(dye,window.cutShades[tone],ease);
       draw();
       if(t<1)frame=requestAnimationFrame(step);
     }
@@ -56,11 +95,12 @@
   function select(index){
     angle=index;
     angles.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    studio.querySelectorAll('.angle-detail p').forEach((p,i)=>p.hidden=i!==index);
+    studio.querySelector('.angle-detail p').textContent=studies[model].views[index][1];
     canvas.setAttribute('aria-valuetext',angles[angle].textContent);
     canvas.setAttribute('aria-valuenow',angle);
   }
   function turn(index){
+    stopSpin();
     seen=true;
     select((index+angles.length)%angles.length);
     moveTo();
@@ -71,29 +111,84 @@
     label.textContent=tone;
     tones.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fabric===tone)));
     if(!paint){showStill();return;}
-    cancelAnimationFrame(frame);
+    cancelAnimationFrame(dyeFrame);
     const start=performance.now(),from=material.slice();
     function dye(now){
       const t=reduced.matches?1:clamp((now-start)/360);
       material=mix(from,window.cutShades[tone],t);
       draw();
-      if(t<1)frame=requestAnimationFrame(dye);
+      if(t<1)dyeFrame=requestAnimationFrame(dye);
     }
     dye(start);
   }
-  function syncShade(){
-    const b=shadePicker.querySelector('[aria-pressed=true]:is([data-shade],[data-color])');
-    updateShade(b?.dataset.shade||b?.dataset.color||'Black');
-    if(cover)shop.href=cover.querySelector('[data-detail]').href;
+  function picker(){
+    if(page==='index')return document.querySelector('[data-card="'+model+'"]');
+    if(page===model)return document.querySelector('.color-group');
+    return null;
   }
+  function linkProduct(){
+    shop.querySelector('span').textContent=page===model?'Choose my size':studies[model].shop;
+    if(page===model){shop.href='#buy';return;}
+    const params=new URLSearchParams({shade:tone});
+    const size=document.querySelector('[data-size][aria-pressed=true]');
+    if(size)params.set('size',size.dataset.size);
+    if(page!=='index'&&document.querySelector('[name=pack]:checked')?.value==='2'){
+      params.set('pack','2');
+      params.set('second',document.querySelector('#other [data-shade][aria-pressed=true]').dataset.shade);
+    }
+    shop.href=model+'.html?'+params;
+  }
+  function syncShade(){
+    const b=picker()?.querySelector('[aria-pressed=true]:is([data-shade],[data-color])');
+    updateShade(b?.dataset.shade||b?.dataset.color||tone);
+    linkProduct();
+  }
+  function chooseFabric(next){
+    const attr=page==='index'?'data-color':'data-shade';
+    const b=picker()?.querySelector('['+attr+'="'+next+'"]');
+    if(b&&b.getAttribute('aria-pressed')!=='true')b.click();
+    updateShade(next);
+    linkProduct();
+  }
+  function switchModel(next,fromGallery=false){
+    if(next===model){syncShade();return;}
+    cancelAnimationFrame(frame);
+    grab=null;
+    model=studio.dataset.model=next;
+    const {title,views}=studies[model];
+    choices.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.modelChoice===model)));
+    studio.querySelector('#study-title span').textContent=title;
+    canvas.setAttribute('aria-label','Rotate '+title+' Bodysuit with the left and right arrow keys');
+    angles.forEach((b,i)=>b.textContent=views[i][0]);
+    select(angle);
+    // Compare at the exact same orientation, including a freely dragged angle.
+    // A gallery shortcut instead opens that product in its chosen color.
+    if(fromGallery)syncShade();
+    else chooseFabric(tone);
+    if(paint){
+      cancelAnimationFrame(dyeFrame);
+      material=window.cutShades[tone].slice();
+      try{draw();}catch{fallback();}
+    }else showStill();
+    if(!reduced.matches)studio.querySelector('.viewport').animate?.(
+      [{opacity:.32,transform:'scale(.966)'},{opacity:1,transform:'scale(1)'}],
+      {duration:360,easing:'ease-out'}
+    );
+  }
+  choices.forEach(b=>b.onclick=()=>{
+    seen=true;
+    switchModel(b.dataset.modelChoice);
+    load();
+  });
   tones.forEach(b=>b.onclick=()=>{
     seen=true;
-    const attr=cover?'data-color':'data-shade';
-    shadePicker.querySelector('['+attr+'="'+b.dataset.fabric+'"]').click();
-    syncShade();
+    chooseFabric(b.dataset.fabric);
   });
   document.addEventListener('click',e=>{
-    if(e.target.closest('[data-color],[data-size],[data-preview],#apply,[data-shade],.view-3d'))syncShade();
+    if(e.target.closest('[data-color],[data-size],[data-preview],#apply,[data-shade]'))syncShade();
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.matches('[name=pack]'))linkProduct();
   });
   angles.forEach((b,i)=>b.onclick=()=>turn(i));
   canvas.addEventListener('keydown',e=>{
@@ -105,17 +200,15 @@
   canvas.addEventListener('pointerdown',e=>{
     if(!paint||!e.isPrimary||e.button!==0)return;
     seen=true;
+    stopSpin();
     cancelAnimationFrame(frame);
-    material=window.cutShades[tone].slice();
     canvas.setPointerCapture(e.pointerId);
     grab={x:e.clientX,from:view[0],id:e.pointerId};
   });
   canvas.addEventListener('pointermove',e=>{
     if(grab?.id!==e.pointerId)return;
     view[0]=grab.from+(e.clientX-grab.x)*twoPi/canvas.clientWidth;
-    const distances=window.cutViews.backless.map(v=>Math.abs(shortest(v[0]-view[0])));
-    const index=distances.indexOf(Math.min(...distances));
-    if(index!==angle)select(index);
+    detectAngle();
     cancelAnimationFrame(frame);
     frame=requestAnimationFrame(draw);
   });
@@ -129,7 +222,7 @@
       canvas.height=narrow?660:880;
       paint=window.createGarment(canvas);
       if(!paint)return fallback();
-      view=window.cutViews.backless[angle].slice();
+      view=window.cutViews[model][angle].slice();
       material=window.cutShades[tone].slice();
       draw();
       poster.hidden=true;
@@ -140,6 +233,7 @@
       canvas.setAttribute('aria-valuemax','3');
       select(angle);
       hint.textContent='Drag to rotate';
+      spin.hidden=false;
       studio.dataset.mode='webgl';
       schedule();
     }catch{fallback();}
@@ -161,9 +255,16 @@
       lazy.disconnect();
       load();
     },{rootMargin:'64px 0px'});
-    lazy.observe(studio.querySelector('.viewport'));
+    const viewport=studio.querySelector('.viewport');
+    lazy.observe(viewport);
+    new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)stopSpin();
+    }).observe(viewport);
   }else studio.addEventListener('pointerenter',load,{once:true});
-  document.querySelectorAll('.view-3d').forEach(a=>a.addEventListener('click',load));
+  document.querySelectorAll('[data-model-link]').forEach(a=>a.addEventListener('click',()=>{
+    switchModel(a.dataset.modelLink,true);
+    load();
+  }));
   function compose(){
     pending=false;
     if(reduced.matches)return;
@@ -185,7 +286,7 @@
       const r=studio.getBoundingClientRect();
       const p=clamp((innerHeight-r.top)/Math.min(innerHeight*.68,r.height*.84));
       if(p!==studioY){
-        view[0]=window.cutViews.backless[0][0]+2.88*(1-p)*(1-p);
+        view[0]=window.cutViews[model][0][0]+2.88*(1-p)*(1-p);
         draw();
         studioY=p;
         if(p===1)seen=true;
@@ -208,6 +309,7 @@
   window.addEventListener('resize',schedule);
   reduced.addEventListener('change',()=>{
     if(reduced.matches){
+      stopSpin();
       intro?.removeAttribute('style');
       moveTo();
     }else schedule();

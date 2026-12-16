@@ -47,36 +47,63 @@ async function interaction(b,mode){
   await p.tap('.campaign .view-3d');
   await p.waitForSelector('#studio[data-mode="'+mode+'"]');
   assert.equal(await p.isVisible('.viewport canvas'),mode==='webgl');
-  for(const tone of ['Espresso','Black','Cappuccino']){
-    await p.tap('[data-fabric="'+tone+'"]');
-    assert.equal(await p.textContent('.tone-label'),tone);
-    for(let i=0;i<4;i++){
-      await p.tap('[data-angle="'+i+'"]');
-      assert.equal(await p.getAttribute('[data-angle="'+i+'"]','aria-pressed'),'true');
-      if(mode==='still'){
-        const poster=p.locator('.poster');
-        await poster.evaluate(img=>img.decode());
-        assert((await poster.getAttribute('src')).endsWith(tone.toLowerCase()+'-'+i+'.webp'));
+  assert.equal(await p.isVisible('.spin-toggle'),mode==='webgl');
+  const studio=p.locator('#studio');
+  const preview=p.locator('.viewport');
+  const backs=[];
+  for(const model of ['backless','highback']){
+    await p.tap('[data-model-choice="'+model+'"]');
+    assert.equal(await studio.getAttribute('data-model'),model);
+    assert.equal(await p.getAttribute('[data-model-choice="'+model+'"]','aria-pressed'),'true');
+    assert.equal(await p.textContent('[data-angle="3"]'),model==='backless'?'Thong':'Shorts');
+    if(model==='highback'){
+      assert.equal(await p.textContent('.tone-label'),'Cappuccino');
+      assert.equal(await p.getAttribute('[data-angle="3"]','aria-pressed'),'true');
+    }
+    for(const tone of ['Espresso','Black','Cappuccino']){
+      await p.tap('[data-fabric="'+tone+'"]');
+      assert.equal(await p.textContent('.tone-label'),tone);
+      for(let i=0;i<4;i++){
+        await p.tap('[data-angle="'+i+'"]');
+        assert.equal(await p.getAttribute('[data-angle="'+i+'"]','aria-pressed'),'true');
+        if(mode==='still'){
+          const poster=p.locator('.poster');
+          await poster.evaluate(img=>img.decode());
+          const prefix=model==='backless'?'form-':'form-highback-';
+          assert.equal(await poster.getAttribute('src'),'assets/'+prefix+tone.toLowerCase()+'-'+i+'.webp');
+        }
       }
     }
+    if(mode==='webgl'){
+      const c=p.locator('.viewport canvas');
+      await c.focus();
+      await p.keyboard.press('Home');
+      assert.equal(await c.getAttribute('aria-valuenow'),'0');
+      const before=await c.screenshot();
+      const box=await c.boundingBox();
+      const x=box.x+box.width*.3,y=box.y+box.height*.5;
+      await p.mouse.move(x,y);
+      await p.mouse.down();
+      await p.mouse.move(x+box.width*.47,y,{steps:5});
+      await p.mouse.up();
+      assert.equal(await c.getAttribute('aria-valuenow'),'2');
+      assert(!before.equals(await c.screenshot()),'The rendered image must change after a drag.');
+      await p.keyboard.press('ArrowRight');
+      assert.equal(await c.getAttribute('aria-valuenow'),'3');
+    }
+    await p.tap('[data-angle="3"]');
+    backs.push(await preview.screenshot());
+    if(mode==='webgl'){
+      await p.tap('.spin-toggle');
+      await p.waitForSelector('.spin-toggle[data-running]');
+      await p.waitForSelector('[data-angle="0"][aria-pressed=true]');
+      await p.tap('.spin-toggle');
+      assert.equal(await p.getAttribute('.spin-toggle','data-running'),null);
+      await p.tap('[data-angle="3"]');
+    }
   }
-  if(mode==='webgl'){
-    const c=p.locator('.viewport canvas');
-    await c.focus();
-    await p.keyboard.press('Home');
-    assert.equal(await c.getAttribute('aria-valuenow'),'0');
-    const before=await c.screenshot();
-    const box=await c.boundingBox();
-    const x=box.x+box.width*.3,y=box.y+box.height*.5;
-    await p.mouse.move(x,y);
-    await p.mouse.down();
-    await p.mouse.move(x+box.width*.47,y,{steps:5});
-    await p.mouse.up();
-    assert.equal(await c.getAttribute('aria-valuenow'),'2');
-    assert(!before.equals(await c.screenshot()),'The rendered image must change after a drag.');
-    await p.keyboard.press('ArrowRight');
-    assert.equal(await c.getAttribute('aria-valuenow'),'3');
-  }
+  assert(!backs[0].equals(backs[1]),'Shorts and thong must be separate shapes');
+  await p.tap('[data-model-choice="backless"]');
   await p.tap('#studio-shop');
   await p.waitForURL(/backless.html\?shade=Cappuccino/);
   assert.equal(await p.textContent('.swatch-name'),'Cappuccino');
@@ -107,7 +134,32 @@ async function interaction(b,mode){
   assert.equal(await p.locator('.card').first().evaluate(e=>e.style.getPropertyValue('--divide')),'100%');
   await p.tap('[data-view="cut"]');
   assert(!await range.isVisible());
-  console.log(mode+' · four views, three shades, comparison and checkout preview passed');
+  await p.tap('[data-preview="2XL"]');
+  await p.tap('[data-card="highback"] [data-color="Espresso"]');
+  await p.tap('[data-card="highback"] .view-3d');
+  assert.equal(await studio.getAttribute('data-model'),'highback');
+  assert.equal(await p.textContent('.tone-label'),'Espresso');
+  await p.tap('#studio-shop');
+  await p.waitForURL(/highback.html\?shade=Espresso&size=2XL/);
+  assert.equal(await p.getAttribute('[data-size="2XL"]','aria-pressed'),'true');
+  await p.tap('.stage .view-3d');
+  await p.waitForSelector('#studio[data-model="highback"][data-mode="'+mode+'"]');
+  assert.equal(await p.textContent('.tone-label'),'Espresso');
+  await p.tap('[data-fabric="Cappuccino"]');
+  assert.equal(await p.getAttribute('#studio-shop','href'),'#buy');
+  await p.tap('#studio-shop');
+  assert.equal(await p.textContent('.swatch-name'),'Cappuccino');
+  await p.tap('.add');
+  assert.match(await p.textContent('#items'),/Cappuccino · 2XL/);
+  await p.goto(base+'highback.html?pack=2&shade=Black&second=Cappuccino&size=M#studio');
+  await p.waitForSelector('#studio[data-model="highback"][data-mode="'+mode+'"]');
+  await p.tap('[data-model-choice="backless"]');
+  await p.tap('[data-fabric="Espresso"]');
+  assert.equal(await p.textContent('.swatch-name'),'Black','Previewing another style leaves the current product intact');
+  await p.tap('#studio-shop');
+  await p.waitForURL(/backless.html\?shade=Espresso&size=M&pack=2&second=Cappuccino/);
+  assert.deepEqual(await p.locator('.swatch-name').allTextContents(),['Espresso','Cappuccino']);
+  console.log(mode+' · two shapes, four views, three shades, comparison, product links and bag passed');
   await p.close();
 }
 (async()=>{

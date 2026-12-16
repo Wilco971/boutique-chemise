@@ -26,7 +26,7 @@
   <div class="scene campaign" aria-label="1 of 3" role="group" aria-roledescription="slide" >
     <div class="billboard" aria-hidden="true"><img src="assets/lettering.svg" alt="" width="1014" height="110"></div>
     <picture><source media="(max-width:480px)" srcset="assets/muse-sm.webp" width="660" height="990"><img class="hero-model" width="1024" height="1536" src="assets/muse.webp" srcset="assets/muse-sm.webp 660w, assets/muse.webp 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="The low scoop back and thin straps of the Black bodysuit · AI illustration" fetchpriority="high"></picture>
-    <a href="#studio" class="view-3d"><span><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <a href="#studio" class="view-3d" data-model-link="backless" aria-label="Explore The Backless Bodysuit in 3D"><span><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
 <path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg></span>Explore in 3D</a>
     <div class="hero-copy"><p class="eyebrow">Seamless shapewear <span></span> XS–5XL</p>
@@ -53,32 +53,40 @@
 <a class="" href="size-guide.html"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg><span>Measurements by size</span></a>
 <a class="" href="shipping.html"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H9m6-9h4l3 5v4h-1M2 17h2m11 0h1M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0m11 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span>Free U.S. shipping $69.99+</span></a>
 <a class="" href="shipping.html#returns"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 3-7 3-9 3 0 9 2 13 9 17 7-4 9-8 9-17-2 0-5 0-9-3Zm-4 9 3 3 5-5"/></svg><span>60-Day Fit Guarantee</span></a>
-</div><section class="atelier" id="studio" aria-label="The Backless Bodysuit, design study">
+</div><section class="atelier" id="studio" data-model="backless" aria-labelledby="study-title">
+  <script type="application/json" id="study-data">{"backless":{"label":"Backless","title":"The Backless","shop":"Shop the backless","prefix":"form-","views":[["Front","Slim straps frame a soft scoop neckline."],["Waist","The knit follows the waist in one continuous panel."],["Low back","The back dips below the shoulder blades for low-cut dresses."],["Thong","A narrow back leaves more of the hip uncovered."]]},"highback":{"label":"High back","title":"The High‑Back","shop":"Shop the high back","prefix":"form-highback-","views":[["Front","The front curves under the bust, leaving room for your own bra."],["Waist","Curved knit lines trace the waist and sweep out toward the hips."],["Back","The higher panel extends up the back between the straps."],["Shorts","The short legs cover the upper thighs and finish with a narrow band."]]}}</script>
   <div class="studio-layout wrap">
     <div class="studio-copy">
       <p class="eyebrow">The 360° view</p>
-      <h2>The Backless <em>Bodysuit.</em></h2>
+      <h2 id="study-title"><span>The Backless</span> <em>Bodysuit.</em></h2>
+      <div class="model-picker" role="group" aria-label="Choose a cut">
+      <button type="button" aria-pressed="true" data-model-choice="backless"><svg width="20" height="26" viewBox="0 0 24 31" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 9V2h2v5m10 0V2h2v7M5 7C8 5 10 7 12 8c2-1 4-3 7-1 0 4-2 6-2 9s3 4 3 6c-3 0-5 3-6.5 7h-3C9 25 7 22 4 22c0-2 3-3 3-6S5 11 5 7Z"/></svg>Backless</button><button type="button" aria-pressed="false" data-model-choice="highback"><svg width="20" height="26" viewBox="0 0 24 31" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 9V2h2v5m10 0V2h2v7M5 7l2-1v4c0 2 10 2 10 0V6l2 1c0 4-2 7-2 9 0 3 4 4 3 13h-7l-1-6-1 6H4c-1-9 3-10 3-13 0-2-2-5-2-9Z"/></svg>High back</button>
+      </div>
       <div class="studio-tones" role="group" aria-label="Silhouette color">
       <button aria-label="Black" data-fabric="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button aria-label="Espresso" data-fabric="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button aria-label="Cappuccino" data-fabric="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
       <span class="tone-label">Black</span></div>
     </div>
     <div class="sculpt">
       <div class="viewport">
-        <img class="poster" src="assets/form-black-0.webp" loading="lazy" alt="Black bodysuit, front design illustration" width="680" height="880">
+        <img class="poster" src="assets/form-black-0.webp" loading="lazy" alt="The Backless Bodysuit in Black, front design illustration" width="680" height="880">
         <canvas width="680" height="880" aria-label="Rotate the bodysuit with the left and right arrow keys" hidden></canvas>
       </div>
       <div class="spin-note"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
-<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg><span>Choose an angle</span></div>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg><span>Choose an angle</span>
+        <button type="button" class="spin-toggle" hidden>Play 360°</button>
+      </div>
     </div>
     <div class="studio-notes">
       <div class="angles" role="group" aria-label="View a detail">
         <button data-angle="0" aria-pressed="true">Front</button><button data-angle="1" aria-pressed="false">Waist</button><button data-angle="2" aria-pressed="false">Low back</button><button data-angle="3" aria-pressed="false">Thong</button>
       </div>
       <div class="angle-detail" aria-live="polite">
-        <p >Slim straps frame a soft scoop neckline.</p><p hidden>The knit follows the waist in one continuous panel.</p><p hidden>The back dips below the shoulder blades for low-cut dresses.</p><p hidden>A narrow back leaves more of the hip uncovered.</p>
+        <p>Slim straps frame a soft scoop neckline.</p>
       </div>
-      <a class="btn light" id="studio-shop" href="backless.html">Shop the backless <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <a class="btn light" id="studio-shop" href="backless.html"><span>Shop the backless</span> <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
       <small>Design illustration · Final fit may vary</small>
     </div>
   </div>
@@ -104,7 +112,9 @@
     <p>Low back · Slim straps · Thong</p>
     <div class="minis" role="group" aria-label="Preview shades for The Backless Bodysuit">
       <button type="button" data-color="Black" aria-label="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button type="button" data-color="Espresso" aria-label="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button type="button" data-color="Cappuccino" aria-label="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
-      <span aria-live="polite">Black</span>
+      <span aria-live="polite">Black</span><a href="#studio" class="view-3d" data-model-link="backless" aria-label="Explore The Backless Bodysuit in 3D"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg>3D</a>
     </div>
   </article><article class="card" data-card="highback">
     <button type="button" class="tool save" aria-label="Save The High-Back Bodysuit" data-save="highback" aria-pressed="false"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 7.2 5.3-1 12 6c6.7-7 14 1.2 8.2 7Z"/></svg></button><div class="card-img">
@@ -122,7 +132,9 @@
     <p>High back · Open bust · Short leg</p>
     <div class="minis" role="group" aria-label="Preview shades for The High-Back Bodysuit">
       <button type="button" data-color="Black" aria-label="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button type="button" data-color="Espresso" aria-label="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button type="button" data-color="Cappuccino" aria-label="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
-      <span aria-live="polite">Black</span>
+      <span aria-live="polite">Black</span><a href="#studio" class="view-3d" data-model-link="highback" aria-label="Explore The High-Back Bodysuit in 3D"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg>3D</a>
     </div>
   </article></div>
   <p class="fine">AI illustrations for styling and shade preview. Actual colors and fit may vary.</p>

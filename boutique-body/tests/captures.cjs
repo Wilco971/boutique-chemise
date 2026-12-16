@@ -21,6 +21,10 @@ async function shot(p,name){
     await wide.click('[data-fabric="Espresso"]');
     await wide.click('[data-angle="2"]');
     await shot(wide,'studio');
+    await wide.click('[data-model-choice="highback"]');
+    await wide.click('[data-fabric="Cappuccino"]');
+    await wide.click('[data-angle="0"]');
+    await shot(wide,'studio-dos-haut');
     await wide.goto(base+'backless.html');
     await shot(wide,'dos-nu');
     const p=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});
@@ -39,5 +43,9 @@ async function shot(p,name){
     await shot(p,'mensurations');
     await p.tap('.add');
     await shot(p,'panier');
+    await p.goto(base+'highback.html?shade=Espresso#studio');
+    await p.waitForSelector('#studio[data-mode]');
+    await p.tap('[data-angle="3"]');
+    await shot(p,'studio-mobile');
   } finally {await browser.close();}
 })().catch(err=>{console.error(err);process.exitCode=1;});
