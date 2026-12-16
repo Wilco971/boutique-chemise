@@ -2,7 +2,7 @@
 <html lang="en-US"><head>
 {% assign cs_slug = template.name %}
 {% if template.name == 'index' and template.suffix != blank %}{% assign cs_slug = template.suffix %}
-{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}{% if product.handle == 'backless-sculpt-bodysuit' %}{% assign cs_slug = 'backless' %}{% elsif product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_slug = 'highback' %}{% endif %}
+{% elsif template.name == 'product' %}{% assign cs_slug = 'product' %}{% if product.handle == 'backless-sculpt-bodysuit' %}{% assign cs_slug = 'backless' %}{% elsif product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_slug = 'highback' %}{% endif %}
 {% elsif template.name == 'page' %}{% assign cs_slug = page.handle %}{% endif %}
 {% assign cs_index = routes.root_url %}
 {% capture cs_backless %}{% if all_products['backless-sculpt-bodysuit'].url != blank %}{{ all_products['backless-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
@@ -96,6 +96,7 @@
 <script>window.Curve=JSON.parse(document.getElementById('cs-config').textContent);</script>
 <script src="{{ 'store.js' | asset_url }}" defer></script>
 {% if cs_slug == 'index' or cs_slug == 'highback' or cs_slug == 'backless' %}<script src="{{ 'studio.js' | asset_url }}" defer></script>{% endif %}
+{% if cs_slug == 'product' %}<script src="{{ 'cs-product.js' | asset_url }}" defer></script>{% endif %}
 </head><body data-page="{{ cs_slug | escape }}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="announcement">Free U.S. shipping $69.99+ · 60-day free size exchanges</div>
