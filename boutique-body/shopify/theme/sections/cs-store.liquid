@@ -1,0 +1,22 @@
+{% assign cs_slug = template.name %}
+{% if template.name == 'index' and template.suffix != blank %}{% assign cs_slug = template.suffix %}
+{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}
+{% elsif template.name == 'page' %}{% assign cs_slug = page.handle %}{% endif %}
+{% case cs_slug %}
+{% when 'index' %}{% render 'cs-index' %}
+{% when 'backless' %}{% render 'cs-backless' %}
+{% when 'highback' %}{% render 'cs-highback' %}
+{% when 'size-guide' %}{% render 'cs-size-guide' %}
+{% when 'story' %}{% render 'cs-story' %}
+{% when 'creators' %}{% render 'cs-creators' %}
+{% when 'contact' %}{% render 'cs-contact' %}
+{% when 'privacy' %}{% render 'cs-privacy' %}
+{% when 'terms' %}{% render 'cs-terms' %}
+{% when 'shipping' %}{% render 'cs-shipping' %}
+{% when 'cookies' %}{% render 'cs-cookies' %}
+{% when 'legal-notice' %}{% render 'cs-legal-notice' %}
+{% else %}{% render 'cs-generic' %}
+{% endcase %}
+{% schema %}
+{"name":"CurveSonnet","settings":[]}
+{% endschema %}

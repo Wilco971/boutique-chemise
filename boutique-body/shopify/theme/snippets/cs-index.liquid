@@ -1,0 +1,183 @@
+{% capture cs_backless %}{% if all_products['backless'].url != blank %}{{ all_products['backless'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
+{% capture cs_highback %}{% if all_products['highback'].url != blank %}{{ all_products['highback'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
+{% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+<section class="hero" aria-label="Collection highlights" aria-roledescription="carousel">
+  <div class="scene campaign" aria-label="1 of 3" role="group" aria-roledescription="slide" >
+    <div class="billboard" aria-hidden="true"><img src="{{ 'lettering.svg' | asset_url }}" alt="" width="1014" height="110"></div>
+    <picture><source media="(max-width:480px)" srcset="{{ 'muse-sm.webp' | asset_url }}" width="660" height="990"><img class="hero-model" width="1024" height="1536" src="{{ 'muse.webp' | asset_url }}" srcset="{{ 'muse-sm.webp' | asset_url }} 660w, {{ 'muse.webp' | asset_url }} 1024w" sizes="(max-width:799px) 116vw, 50vw" alt="The low scoop back and thin straps of the Black bodysuit · AI illustration" fetchpriority="high"></picture>
+    <a href="#studio" class="view-3d" data-model-link="backless" aria-label="Explore in 3D · The Backless Bodysuit"><span><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg></span>Explore in 3D</a>
+    <div class="hero-copy"><p class="eyebrow">Seamless shapewear <span></span> XS–5XL</p>
+    <h1>Made for<br><em>your curves.</em></h1>
+    <p>Two cuts. Three shades. From $39.99.</p>
+    <div class="actions"><a class="btn light" href="#collection">Shop bodysuits<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button type="button" class="under" data-open="fit-guide"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg> Find my size</button></div></div></div><div class="scene evening" aria-label="2 of 3" role="group" aria-roledescription="slide" hidden>
+    <img src="{{ 'evening.webp' | asset_url }}" srcset="{{ 'evening-sm.webp' | asset_url }} 976w, {{ 'evening.webp' | asset_url }} 1774w" sizes="(max-width:799px) 170vw, 100vw" width="1774" height="887" loading="lazy" alt="A champagne satin dress with a low, draped back · AI campaign illustration">
+    <div class="hero-copy"><p class="eyebrow">The backless edit <span></span> XS–5XL</p>
+    <h2>Go low<br><em>in the back.</em></h2>
+    <p>Slim straps and a low scoop for evening dresses.</p>
+    <div class="actions"><a class="btn light" href="{{ cs_backless }}">Shop the backless<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button type="button" class="under" data-open="fit-guide"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg> Find my size</button></div></div></div><div class="scene day" aria-label="3 of 3" role="group" aria-roledescription="slide" hidden>
+    <img src="{{ 'day.webp' | asset_url }}" srcset="{{ 'day-sm.webp' | asset_url }} 976w, {{ 'day.webp' | asset_url }} 1774w" sizes="(max-width:799px) 170vw, 100vw" width="1774" height="887" loading="lazy" alt="A cream tank top tucked into jeans · AI campaign illustration">
+    <div class="hero-copy"><p class="eyebrow">The high-back edit <span></span> XS–5XL</p>
+    <h2>Under your<br><em>denim.</em></h2>
+    <p>A higher back, a short leg and room for your own bra.</p>
+    <div class="actions"><a class="btn light" href="{{ cs_highback }}">Shop the high back<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a><button type="button" class="under" data-open="fit-guide"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg> Find my size</button></div></div></div>
+  <div class="scene-nav">
+    <button class="tool" aria-label="Previous look" data-move="-1"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7 7-7-7 7-7"/></svg></button>
+    <button class="tool" aria-label="Next look" data-move="1"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+    <span id="look-count" aria-live="polite" aria-atomic="true">01</span><i></i>03
+  </div>
+  <small class="credit">AI campaign illustration</small>
+</section><div class="trust">
+<a class="" href="{{ cs_size_guide }}"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg><span>Measurements by size</span></a>
+<a class="" href="{{ cs_shipping }}"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H9m6-9h4l3 5v4h-1M2 17h2m11 0h1M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0m11 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span>Free U.S. shipping $69.99+</span></a>
+<a class="" href="{{ cs_shipping }}#returns"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 3-7 3-9 3 0 9 2 13 9 17 7-4 9-8 9-17-2 0-5 0-9-3Zm-4 9 3 3 5-5"/></svg><span>60-Day Fit Guarantee</span></a>
+</div><section class="atelier" id="studio" data-model="backless" aria-labelledby="study-title">
+  <script type="application/json" id="study-data">{"backless":{"label":"Backless","title":"The Backless","shop":"Shop the backless","prefix":"form-","views":[["Front","Slim straps frame a soft scoop neckline."],["Waist","The knit follows the waist in one continuous panel."],["Low back","The back dips below the shoulder blades for low-cut dresses."],["Thong","A narrow back leaves more of the hip uncovered."]]},"highback":{"label":"High back","title":"The High‑Back","shop":"Shop the high back","prefix":"form-highback-","views":[["Front","The front curves under the bust, leaving room for your own bra."],["Waist","Curved knit lines trace the waist and sweep out toward the hips."],["Back","The higher panel extends up the back between the straps."],["Shorts","The short legs cover the upper thighs and finish with a narrow band."]]}}</script>
+  <div class="studio-layout wrap">
+    <div class="studio-copy">
+      <p class="eyebrow">The 360° view</p>
+      <h2 id="study-title"><span>The Backless</span> <em>Bodysuit.</em></h2>
+      <div class="model-picker" role="group" aria-label="Choose a cut">
+      <button type="button" aria-pressed="true" data-model-choice="backless"><svg width="20" height="26" viewBox="0 0 24 31" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 9V2h2v5m10 0V2h2v7M5 7C8 5 10 7 12 8c2-1 4-3 7-1 0 4-2 6-2 9s3 4 3 6c-3 0-5 3-6.5 7h-3C9 25 7 22 4 22c0-2 3-3 3-6S5 11 5 7Z"/></svg>Backless</button><button type="button" aria-pressed="false" data-model-choice="highback"><svg width="20" height="26" viewBox="0 0 24 31" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 9V2h2v5m10 0V2h2v7M5 7l2-1v4c0 2 10 2 10 0V6l2 1c0 4-2 7-2 9 0 3 4 4 3 13h-7l-1-6-1 6H4c-1-9 3-10 3-13 0-2-2-5-2-9Z"/></svg>High back</button>
+      </div>
+      <div class="studio-tones" role="group" aria-label="Silhouette color">
+      <button aria-label="Black" data-fabric="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button aria-label="Espresso" data-fabric="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button aria-label="Cappuccino" data-fabric="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
+      <span class="tone-label">Black</span></div>
+    </div>
+    <div class="sculpt">
+      <div class="viewport">
+        <img class="poster" src="{{ 'form-black-0.webp' | asset_url }}" loading="lazy" alt="The Backless Bodysuit in Black, front design illustration" width="680" height="880">
+        <canvas width="680" height="880" aria-label="Rotate the bodysuit with the left and right arrow keys" hidden></canvas>
+      </div>
+      <div class="spin-note"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg><span>Choose an angle</span>
+        <button type="button" class="spin-toggle" hidden>Play 360°</button>
+      </div>
+    </div>
+    <div class="studio-notes">
+      <div class="angles" role="group" aria-label="View a detail">
+        <button data-angle="0" aria-pressed="true">Front</button><button data-angle="1" aria-pressed="false">Waist</button><button data-angle="2" aria-pressed="false">Low back</button><button data-angle="3" aria-pressed="false">Thong</button>
+      </div>
+      <div class="angle-detail" aria-live="polite">
+        <p>Slim straps frame a soft scoop neckline.</p>
+      </div>
+      <a class="btn light" id="studio-shop" href="{{ cs_backless }}"><span>Shop the backless</span> <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      <small>Design illustration · Final fit may vary</small>
+    </div>
+  </div>
+</section><section id="collection" class="wrap block">
+  <div class="row"><div><p class="eyebrow">The collection</p><h2>Choose your <em>cut.</em></h2></div>
+    <div class="switch" role="group" aria-label="Collection view">
+      <button data-view="cut" aria-pressed="true">Bodysuits</button><button data-view="look" aria-pressed="false">Styled</button><button data-view="compare" aria-pressed="false">Compare</button>
+    </div>
+  </div>
+  <div class="grid"><article class="card" data-card="backless">
+    <button type="button" class="tool save" aria-label="Save The Backless Bodysuit" data-save="backless" aria-pressed="false"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 7.2 5.3-1 12 6c6.7-7 14 1.2 8.2 7Z"/></svg></button><div class="card-img">
+      <a href="{{ cs_backless }}" data-detail>
+        <div class="portrait"><img src="{{ 'backless.webp' | asset_url }}" srcset="{{ 'backless-sm.webp' | asset_url }} 617w, {{ 'backless.webp' | asset_url }} 1122w" sizes="(min-width:800px) 48vw, 100vw" width="1122" height="1402" loading="lazy" alt="Low back silhouette in Black, AI illustration"></div>
+        <div class="styled" hidden><img src="{{ 'dress.webp' | asset_url }}" srcset="{{ 'dress-sm.webp' | asset_url }} 617w, {{ 'dress.webp' | asset_url }} 1122w" sizes="(min-width:800px) 48vw, 100vw" width="1122" height="1402" loading="lazy" alt="Styling with a low-back satin dress"></div>
+      </a>
+      <label class="compare-handle" hidden>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal The Backless Bodysuit under the styling illustration">
+        <span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7 7-7-7 7-7"/></svg><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
+      </label>
+      <button class="shop-fast" data-quick="backless" aria-label="Quick shop The Backless Bodysuit"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Quick shop</button>
+    </div>
+    <div class="row"><a href="{{ cs_backless }}" data-detail><h3>The Backless Bodysuit</h3></a><b>$39.99</b></div>
+    <p>Low back · Slim straps · Thong</p>
+    <div class="minis" role="group" aria-label="Preview shades for The Backless Bodysuit">
+      <button type="button" data-color="Black" aria-label="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button type="button" data-color="Espresso" aria-label="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button type="button" data-color="Cappuccino" aria-label="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
+      <span aria-live="polite">Black</span><a href="#studio" class="view-3d" data-model-link="backless" aria-label="Explore in 3D · The Backless Bodysuit"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg>3D</a>
+    </div>
+  </article><article class="card" data-card="highback">
+    <button type="button" class="tool save" aria-label="Save The High-Back Bodysuit" data-save="highback" aria-pressed="false"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 7.2 5.3-1 12 6c6.7-7 14 1.2 8.2 7Z"/></svg></button><div class="card-img">
+      <a href="{{ cs_highback }}" data-detail>
+        <div class="portrait"><img src="{{ 'highback.webp' | asset_url }}" srcset="{{ 'highback-sm.webp' | asset_url }} 617w, {{ 'highback.webp' | asset_url }} 1122w" sizes="(min-width:800px) 48vw, 100vw" width="1122" height="1402" loading="lazy" alt="High back silhouette in Black, AI illustration"></div>
+        <div class="styled" hidden><img src="{{ 'day.webp' | asset_url }}" srcset="{{ 'day-sm.webp' | asset_url }} 976w, {{ 'day.webp' | asset_url }} 1774w" sizes="(min-width:800px) 48vw, 100vw" width="1774" height="887" loading="lazy" alt="Styling with denim and a tank top"></div>
+      </a>
+      <label class="compare-handle" hidden>
+        <input type="range" min="0" max="100" value="50" aria-label="Reveal The High-Back Bodysuit under the styling illustration">
+        <span aria-hidden="true"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7 7-7-7 7-7"/></svg><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></span>
+      </label>
+      <button class="shop-fast" data-quick="highback" aria-label="Quick shop The High-Back Bodysuit"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg> Quick shop</button>
+    </div>
+    <div class="row"><a href="{{ cs_highback }}" data-detail><h3>The High-Back Bodysuit</h3></a><b>$39.99</b></div>
+    <p>High back · Open bust · Short leg</p>
+    <div class="minis" role="group" aria-label="Preview shades for The High-Back Bodysuit">
+      <button type="button" data-color="Black" aria-label="Black" aria-pressed="true" style="--swatch:#211e1d"><i></i></button><button type="button" data-color="Espresso" aria-label="Espresso" aria-pressed="false" style="--swatch:#59352b"><i></i></button><button type="button" data-color="Cappuccino" aria-label="Cappuccino" aria-pressed="false" style="--swatch:#bd8869"><i></i></button>
+      <span aria-live="polite">Black</span><a href="#studio" class="view-3d" data-model-link="highback" aria-label="Explore in 3D · The High-Back Bodysuit"><svg viewBox="0 0 42 32" width="38" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M21 27C10 27 2 24 2 19s8-8 19-8 19 3 19 8c0 3-4 5-9 6M16 23l5 4-5 4"/>
+<path d="M13 6 21 2l8 4v10l-8 4-8-4ZM13 6l8 4 8-4m-8 4v10" fill="none"/></svg>3D</a>
+    </div>
+  </article></div>
+  <p class="fine">AI illustrations for styling and shade preview. Actual colors and fit may vary.</p>
+</section><section class="split palette">
+  <div class="visual"><img src="{{ 'fabric.webp' | asset_url }}" srcset="{{ 'fabric-sm.webp' | asset_url }} 771w, {{ 'fabric.webp' | asset_url }} 1402w" sizes="(min-width:800px) 48vw, 100vw" width="1402" height="1122" loading="lazy" alt="Black, Espresso and Cappuccino fabric folds"><small class="credit">AI fabric illustration</small></div>
+  <div class="copy">
+    <p class="eyebrow">The shade edit</p>
+    <h2>Make it <em>a pair.</em></h2>
+    <p>One cut, two shades of your choice. Build your set for $69.99 with free U.S. shipping.</p>
+    <div class="pick-pair" role="group" aria-label="Choose a cut for your pair">
+      <button data-pair="backless" aria-pressed="true">Backless</button>
+      <button data-pair="highback" aria-pressed="false">High back</button>
+    </div>
+    <button class="btn" id="build-set">Choose my shades <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </div>
+</section><section class="wrap block size-intro">
+  <div><p class="eyebrow">The fit guide</p><h2>Find your fit<br><em>by the inch.</em></h2>
+  <p>Check all three measurements for your size. If your waist and hips fall into different sizes, try the larger one first.</p>
+  <button type="button" class="under" data-open="fit-guide"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg> Find my size</button></div>
+  <div class="measuring">
+    <div class="preview-sizes" role="group" aria-label="Preview measurements by size">
+      <button data-preview="XS" aria-pressed="false">XS</button><button data-preview="S" aria-pressed="false">S</button><button data-preview="M" aria-pressed="false">M</button><button data-preview="L" aria-pressed="false">L</button><button data-preview="XL" aria-pressed="false">XL</button><button data-preview="2XL" aria-pressed="true">2XL</button><button data-preview="3XL" aria-pressed="false">3XL</button><button data-preview="4XL" aria-pressed="false">4XL</button><button data-preview="5XL" aria-pressed="false">5XL</button>
+    </div>
+    <div id="preview-ranges" aria-live="polite"></div>
+    <div class="row"><small>Preliminary body measurements</small>
+      <div class="units" role="group" aria-label="Measurement units">
+        <button data-unit="in" aria-pressed="true" aria-label="in (inches)">in</button>
+        <button data-unit="cm" aria-pressed="false" aria-label="cm (centimeters)">cm</button>
+      </div>
+    </div>
+  </div>
+</section><dialog class="drawer" id="quick" aria-labelledby="quick-title"><div class="row"><h2 id="quick-title">Quick shop</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div class="buy">
+  <div class="quick-summary"><div class="mini-photos"></div><div>
+    <h3 id="quick-name"></h3><a class="under" id="quick-link" href="{{ cs_backless }}">View product details</a>
+    <small class="fine">AI illustration · Final fit may vary</small>
+  </div></div>
+
+ <fieldset><legend>Choose your offer</legend>
+ <label class="offer"><input type="radio" name="pack" value="1" checked><b>1 bodysuit</b><strong>$39.99</strong></label>
+ <label class="offer"><input type="radio" name="pack" value="2"><span><b>2 bodysuits</b> <span class="tag">{% if settings.pair_popular %}Most Popular{% else %}Our pick{% endif %}</span><small>Save $10* + free U.S. shipping</small></span><strong>$69.99</strong></label>
+ <small class="fine">* Exact savings of $9.99 compared with two singles.</small></fieldset>
+ <div class="colors"><div class="color-group" >
+ <p><b>Shade</b> &nbsp; <span class="swatch-name">Black</span></p>
+ <div role="group" aria-label="Shade" class="swatches">
+ <button type="button" title="Black" aria-label="Black" aria-pressed="true" data-shade="Black" style="--swatch:#211e1d"><i></i></button><button type="button" title="Espresso" aria-label="Espresso" aria-pressed="false" data-shade="Espresso" style="--swatch:#59352b"><i></i></button><button type="button" title="Cappuccino" aria-label="Cappuccino" aria-pressed="false" data-shade="Cappuccino" style="--swatch:#bd8869"><i></i></button>
+ </div></div><div class="color-group" id="other" hidden>
+ <p><b>Second shade</b> &nbsp; <span class="swatch-name">Espresso</span></p>
+ <div role="group" aria-label="Second shade" class="swatches">
+ <button type="button" title="Black" aria-label="Black" aria-pressed="false" data-shade="Black" style="--swatch:#211e1d"><i></i></button><button type="button" title="Espresso" aria-label="Espresso" aria-pressed="true" data-shade="Espresso" style="--swatch:#59352b"><i></i></button><button type="button" title="Cappuccino" aria-label="Cappuccino" aria-pressed="false" data-shade="Cappuccino" style="--swatch:#bd8869"><i></i></button>
+ </div></div></div>
+ <div class="row"><b id="size-label">Select size</b><button type="button" class="under" data-open="fit-guide"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16 16 2l6 6L8 22Zm5-5 3 3m0-6 2 2m1-5 3 3m-12 6 2 2"/></svg> Size guide</button></div>
+ <div class="sizes" role="group" aria-labelledby="size-label"><button type="button" data-size="XS" aria-pressed="false">XS</button><button type="button" data-size="S" aria-pressed="false">S</button><button type="button" data-size="M" aria-pressed="false">M</button><button type="button" data-size="L" aria-pressed="false">L</button><button type="button" data-size="XL" aria-pressed="false">XL</button><button type="button" data-size="2XL" aria-pressed="false">2XL</button><button type="button" data-size="3XL" aria-pressed="false">3XL</button><button type="button" data-size="4XL" aria-pressed="false">4XL</button><button type="button" data-size="5XL" aria-pressed="false">5XL</button></div>
+ <div class="live"><div class="row"><b id="fit-title">Your measurements</b><div role="group" aria-label="Measurement units" class="units"><button type="button" data-unit="in" aria-pressed="true" aria-label="in (inches)">in</button><button type="button" data-unit="cm" aria-pressed="false" aria-label="cm (centimeters)">cm</button></div></div><div id="ranges" aria-live="polite">Select a size to see bust, waist and hip ranges.</div></div>
+ <small class="fine">Between sizes? Size up. Measurements are preliminary.</small>
+ <p data-stock role="status"></p><p role="alert" id="error"></p>
+ <button type="button" class="btn add" disabled><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg> Add to bag <span id="amount">$39.99</span></button>
+ <a class="protection" href="{{ cs_shipping }}#returns"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 3-7 3-9 3 0 9 2 13 9 17 7-4 9-8 9-17-2 0-5 0-9-3Zm-4 9 3 3 5-5"/></svg><span><b>60-Day Fit Guarantee</b> — free size exchange or refund</span></a>
+ <div class="protection"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17V5h13v12H9m6-9h4l3 5v4h-1M2 17h2m11 0h1M5 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0m11 0a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg> Ships from the USA</div>
+</div></dialog><dialog class="drawer" id="fit-guide" aria-labelledby="fit-guide-title"><div class="row"><h2 id="fit-guide-title">Find my size</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><section class="block narrow" id="size-guide">
+<div class="row"><h2>Size <em>guide</em></h2><div role="group" aria-label="Measurement units" class="units"><button type="button" data-unit="in" aria-pressed="true" aria-label="in (inches)">in</button><button type="button" data-unit="cm" aria-pressed="false" aria-label="cm (centimeters)">cm</button></div></div>
+<p>Keep the tape level and relaxed. Measure around the fullest part of your bust and hips, and the narrowest part of your waist.</p><form id="finder"><h3>Find my size</h3><div class="inputs">
+<label>Waist (<span data-label>inches</span>)<input type="number" name="waist" inputmode="decimal" min="1" step="any" required></label><label>Hip (<span data-label>inches</span>)<input type="number" name="hip" inputmode="decimal" min="1" step="any" required></label>
+<button class="btn" type="submit">Check fit <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+<p role="status" id="advice"></p><button type="button" class="under" id="apply" hidden></button></form><div class="table-wrap"><table><caption>Body measurements in <span data-label>inches</span></caption>
+<thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr></thead><tbody><tr data-row="XS"><th scope="row">XS</th><td data-in="31.5–33.5" data-cm="80–85.1">31.5–33.5</td><td data-in="24–26" data-cm="61–66">24–26</td><td data-in="34.5–36.5" data-cm="87.6–92.7">34.5–36.5</td></tr><tr data-row="S"><th scope="row">S</th><td data-in="33.5–35.5" data-cm="85.1–90.2">33.5–35.5</td><td data-in="26–28" data-cm="66–71.1">26–28</td><td data-in="36.5–38.5" data-cm="92.7–97.8">36.5–38.5</td></tr><tr data-row="M"><th scope="row">M</th><td data-in="35.5–38.5" data-cm="90.2–97.8">35.5–38.5</td><td data-in="28–31.5" data-cm="71.1–80">28–31.5</td><td data-in="38.5–41.5" data-cm="97.8–105.4">38.5–41.5</td></tr><tr data-row="L"><th scope="row">L</th><td data-in="38.5–41.5" data-cm="97.8–105.4">38.5–41.5</td><td data-in="31.5–34.5" data-cm="80–87.6">31.5–34.5</td><td data-in="41.5–44.5" data-cm="105.4–113">41.5–44.5</td></tr><tr data-row="XL"><th scope="row">XL</th><td data-in="41.5–44.5" data-cm="105.4–113">41.5–44.5</td><td data-in="34.5–37.5" data-cm="87.6–95.3">34.5–37.5</td><td data-in="44.5–47.5" data-cm="113–120.7">44.5–47.5</td></tr><tr data-row="2XL"><th scope="row">2XL</th><td data-in="44.5–47.5" data-cm="113–120.7">44.5–47.5</td><td data-in="37.5–41" data-cm="95.3–104.1">37.5–41</td><td data-in="47.5–50.5" data-cm="120.7–128.3">47.5–50.5</td></tr><tr data-row="3XL"><th scope="row">3XL</th><td data-in="47.5–50.5" data-cm="120.7–128.3">47.5–50.5</td><td data-in="41–44.5" data-cm="104.1–113">41–44.5</td><td data-in="50.5–54" data-cm="128.3–137.2">50.5–54</td></tr><tr data-row="4XL"><th scope="row">4XL</th><td data-in="50.5–54" data-cm="128.3–137.2">50.5–54</td><td data-in="44.5–48" data-cm="113–121.9">44.5–48</td><td data-in="54–57.5" data-cm="137.2–146.1">54–57.5</td></tr><tr data-row="5XL"><th scope="row">5XL</th><td data-in="54–57.5" data-cm="137.2–146.1">54–57.5</td><td data-in="48–51.5" data-cm="121.9–130.8">48–51.5</td><td data-in="57.5–61" data-cm="146.1–154.9">57.5–61</td></tr></tbody></table></div>
+<p class="fine">Preliminary size guide. Final fit testing is pending. Between sizes? Size up.</p></section></dialog>

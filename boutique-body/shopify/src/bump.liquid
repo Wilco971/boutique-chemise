@@ -1,0 +1,6 @@
+{% if settings.show_offer %}
+  <div class="pairing">
+    <label><input type="checkbox" data-bump><span>Add the {% if cs_handle == 'highback' %}backless{% else %}high-back{% endif %} style in the same size <b>+$39.99</b></span></label>
+    <select aria-label="Extra bodysuit shade" data-bump-color><option>Black</option><option>Espresso</option><option>Cappuccino</option></select>
+  </div>
+{% endif %}

@@ -1,0 +1,24 @@
+<section class="block narrow">
+  <h1>Your <em>bag.</em></h1>
+  {% if settings.prelaunch or cart.item_count == 0 %}
+    <p class="notice">{% if settings.prelaunch %}Private preview. Ordering is closed.{% else %}Your bag is empty.{% endif %}</p>
+    <a class="btn" href="{{ routes.root_url }}#collection">Shop bodysuits</a>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for line in cart.items %}
+        <div class="cs-cart-line">
+          <div><a href="{{ line.url }}">{{ line.product.title | escape }}</a><p>{{ line.variant.title | escape }}</p>
+          {% for sale in line.line_level_discount_allocations %}<small>{{ sale.discount_application.title | escape }} −{{ sale.amount | money }}</small>{% endfor %}</div>
+          <strong>{{ line.final_line_price | money }}</strong>
+          <label>Quantity<input type="number" min="0" name="updates[]" value="{{ line.quantity }}"></label>
+          <a class="under" href="{{ line.url_to_remove }}">Remove</a>
+        </div>
+      {% endfor %}
+      {% for sale in cart.cart_level_discount_applications %}<p>{{ sale.title | escape }} −{{ sale.total_allocated_amount | money }}</p>{% endfor %}
+      <div class="cs-cart-line"><b>Subtotal</b><strong>{{ cart.total_price | money_with_currency }}</strong></div>
+      <p>{% if cart.total_price >= 6999 %}Free standard U.S. shipping.{% else %}Standard U.S. shipping $4.99.{% endif %} Taxes are calculated at checkout.</p>
+      <div class="cs-cart-actions"><button class="under" type="submit" name="update">Update bag</button>
+        {% if cart.currency.iso_code == 'USD' %}<button class="btn" type="submit" name="checkout">Check out</button>{% endif %}</div>
+    </form>
+  {% endif %}
+</section>

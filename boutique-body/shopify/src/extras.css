@@ -1,0 +1,23 @@
+.offer-breakdown{margin:12px 0 18px;padding:15px 18px;background:var(--sand);font-size:14px}
+.offer-breakdown p{display:flex;justify-content:space-between;gap:12px;margin:4px 0}
+.offer-breakdown strong{border-top:1px solid var(--line);display:flex;justify-content:space-between;padding-top:10px;margin-top:8px}
+.pairing{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap;border-bottom:1px solid var(--line);font-size:14px}
+.pairing label{flex:1;min-width:170px;display:flex;gap:10px;align-items:center;min-height:44px}
+.pairing select{max-width:100%;border:1px solid var(--line);padding:6px;border-radius:6px;background:transparent}
+.pairing input{accent-color:var(--ink);width:18px;height:18px;flex-shrink:0}
+[data-stock]{font-size:14px;color:var(--muted);margin:8px 0}
+[data-tint=Espresso] .hero .campaign{background:radial-gradient(ellipse at 60% 44%,#cb9879,#814730 56%,#3f2019)}
+[data-tint=Espresso] .atelier{background:radial-gradient(ellipse at 50% 40%,#f7dfca,#dbb699 64%,#d1a888)}
+[data-tint=Cappuccino] .hero .campaign{background:radial-gradient(ellipse at 60% 44%,#f2d5b9,#bd8d69 53%,#8c5534)}
+[data-tint=Cappuccino] .atelier{background:radial-gradient(ellipse at 50% 44%,#fff5ea,#f3d9bd)}
+[data-tint=Espresso] .buy .live,[data-tint=Espresso] .offer:has(:checked){background:#f0dfd3}
+[data-tint=Cappuccino] .buy .live,[data-tint=Cappuccino] .offer:has(:checked){background:#fff3e4}
+.cs-cart-line{padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid var(--line)}
+.cs-cart-line input{width:72px;padding:8px;border:1px solid var(--line)}
+.cs-cart-line label{display:flex;gap:12px;align-items:center}
+.cs-cart-actions{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.cs-lock{text-align:center;background:var(--sand);min-height:100vh;display:grid;align-content:center;justify-items:center;gap:20px;padding:5vw}
+.cs-lock input{padding:15px;max-width:100%;border:1px solid var(--line)}
+.cs-lock img{max-width:90vw}
+.cs-lock h1{font-size:clamp(36px,6vw,80px)}
+[data-stock]:empty{display:none}

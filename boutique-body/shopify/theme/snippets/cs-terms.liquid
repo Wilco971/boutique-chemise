@@ -1,0 +1,7 @@
+{% capture cs_contact %}{% if pages['contact'].url != blank %}{{ pages['contact'].url }}{% else %}{{ routes.root_url }}?view=contact{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+<article class="block narrow prose"><h1>Terms of Service</h1>
+ <p class="notice">Prelaunch policy preview. Ordering and payments are closed.</p><h2>About this preview</h2><p>CurveSonnet is a working name. You can try the fit guide and save a bag locally. These actions don’t place an order, reserve inventory or create a payment obligation.</p>
+ <h2>Product information</h2><p>Prices are shown in U.S. dollars. Offers and availability are provisional. Images marked as AI illustrations show design concepts. Actual colors, construction and fit may differ. The measurements are estimates pending sample checks.</p>
+ <h2>Orders and returns</h2><p>At launch, applicable tax, shipping and the final total will be shown before payment. Review <a class="" href="{{ cs_shipping }}#returns">Shipping &amp; Returns</a> for the planned 60-day policy. Nothing here limits your rights under applicable law.</p>
+ <h2>Use of the store</h2><p>Use this preview for personal evaluation. Please don’t redistribute images or materials without the rights holder’s permission. The operator’s legal details and effective terms will be provided before sales begin. <a class="" href="{{ cs_contact }}">Contact us</a> for assistance.</p></article>

@@ -1,0 +1,11 @@
+{
+  "current": {
+    "prelaunch": true,
+    "pair_ready": false,
+    "show_offer": false,
+    "pair_popular": false,
+    "tints": false,
+    "use_three": true
+  },
+  "presets": {}
+}

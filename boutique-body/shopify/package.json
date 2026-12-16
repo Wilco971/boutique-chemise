@@ -1,0 +1,18 @@
+{
+  "name": "curvesonnet-shopify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node catalogue.mjs && node build.mjs",
+    "check": "shopify theme check --path theme",
+    "test": "node tests/compare.cjs"
+  },
+  "devDependencies": {
+    "@shopify/cli": "5.2.5",
+    "three": "0.187.0",
+    "esbuild": "0.28.2",
+    "liquidjs": "10.31.0",
+    "playwright": "1.62.1",
+    "pngjs": "7.0.0"
+  }
+}
