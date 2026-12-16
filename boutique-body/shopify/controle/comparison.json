@@ -1,0 +1,204 @@
+{
+  "platform": "Local LiquidJS fixture, not hosted Shopify",
+  "browser": "156.0.8078.79",
+  "shots": [
+    {
+      "name": "index",
+      "width": 390,
+      "staticHeight": 5977,
+      "liquidHeight": 5977,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "index-390.webp"
+    },
+    {
+      "name": "backless",
+      "width": 390,
+      "staticHeight": 8040,
+      "liquidHeight": 8040,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "backless-390.webp"
+    },
+    {
+      "name": "highback",
+      "width": 390,
+      "staticHeight": 8043,
+      "liquidHeight": 8043,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "highback-390.webp"
+    },
+    {
+      "name": "size-guide",
+      "width": 390,
+      "staticHeight": 2592,
+      "liquidHeight": 2592,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "size-guide-390.webp"
+    },
+    {
+      "name": "story",
+      "width": 390,
+      "staticHeight": 2403,
+      "liquidHeight": 2403,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "story-390.webp"
+    },
+    {
+      "name": "contact",
+      "width": 390,
+      "staticHeight": 2028,
+      "liquidHeight": 2028,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "contact-390.webp"
+    },
+    {
+      "name": "creators",
+      "width": 390,
+      "staticHeight": 2667,
+      "liquidHeight": 2667,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "creators-390.webp"
+    },
+    {
+      "name": "privacy",
+      "width": 390,
+      "staticHeight": 2607,
+      "liquidHeight": 2607,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "privacy-390.webp"
+    },
+    {
+      "name": "terms",
+      "width": 390,
+      "staticHeight": 2618,
+      "liquidHeight": 2618,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "terms-390.webp"
+    },
+    {
+      "name": "shipping",
+      "width": 390,
+      "staticHeight": 3424,
+      "liquidHeight": 3424,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "shipping-390.webp"
+    },
+    {
+      "name": "cookies",
+      "width": 390,
+      "staticHeight": 2041,
+      "liquidHeight": 2041,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "cookies-390.webp"
+    },
+    {
+      "name": "index",
+      "width": 1440,
+      "staticHeight": 4988,
+      "liquidHeight": 4988,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "index-1440.webp"
+    },
+    {
+      "name": "backless",
+      "width": 1440,
+      "staticHeight": 7017,
+      "liquidHeight": 7017,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "backless-1440.webp"
+    },
+    {
+      "name": "highback",
+      "width": 1440,
+      "staticHeight": 7017,
+      "liquidHeight": 7017,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "highback-1440.webp"
+    },
+    {
+      "name": "size-guide",
+      "width": 1440,
+      "staticHeight": 2225,
+      "liquidHeight": 2225,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "size-guide-1440.webp"
+    },
+    {
+      "name": "story",
+      "width": 1440,
+      "staticHeight": 1632,
+      "liquidHeight": 1632,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "story-1440.webp"
+    },
+    {
+      "name": "contact",
+      "width": 1440,
+      "staticHeight": 1525,
+      "liquidHeight": 1525,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "contact-1440.webp"
+    },
+    {
+      "name": "creators",
+      "width": 1440,
+      "staticHeight": 2038,
+      "liquidHeight": 2038,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "creators-1440.webp"
+    },
+    {
+      "name": "privacy",
+      "width": 1440,
+      "staticHeight": 1894,
+      "liquidHeight": 1894,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "privacy-1440.webp"
+    },
+    {
+      "name": "terms",
+      "width": 1440,
+      "staticHeight": 1918,
+      "liquidHeight": 1918,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "terms-1440.webp"
+    },
+    {
+      "name": "shipping",
+      "width": 1440,
+      "staticHeight": 2375,
+      "liquidHeight": 2375,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "shipping-1440.webp"
+    },
+    {
+      "name": "cookies",
+      "width": 1440,
+      "staticHeight": 1496,
+      "liquidHeight": 1496,
+      "changedPixels": 0,
+      "maxDifference": 0,
+      "file": "cookies-1440.webp"
+    }
+  ]
+}
