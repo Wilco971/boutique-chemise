@@ -4,18 +4,19 @@
 
 ## Corrections demandées par le fondateur
 
-- **Sauvegarde.** Le contrôle porte sur `site-body-astra` dans [boutique-body/public](https://github.com/Wilco971/boutique-chemise/tree/site-body-astra/boutique-body/public). Le code source et les supports de reprise sont sur la même branche. Le dépôt est public. La version 2 de la vitrine hébergée sur Sites est réservée au propriétaire. Seuls les fichiers de `public/` sont servis. Aucun changement de visibilité, de droit de partage ou de la branche `main`.
+- **Sauvegarde.** Le contrôle porte sur `site-body-astra` dans [boutique-body/public](https://github.com/Wilco971/boutique-chemise/tree/site-body-astra/boutique-body/public). Le code source et les supports de reprise sont sur la même branche. Le dépôt est public. La version 3 de la vitrine hébergée sur Sites est réservée au propriétaire. Seuls les fichiers de `public/` sont servis. Aucun changement de visibilité, de droit de partage ou de la branche `main`.
 - **Neuf tailles.** Les deux coupes et l’achat rapide acceptent XS, S, M, L, XL, 2XL, 3XL, 4XL et 5XL. Les trois plages au clic lisent les mêmes cellules que le tableau. La grille de départ est testée contre les neuf lignes du brief. Le guide, le conseiller, les filtres d’avis, les liens, le panier et les données structurées suivent cette gamme. Les [54 variantes](commercial/variantes.csv) attendent leurs quantités physiques. Les essais vont jusqu’au panier sans encaisser.
 - **Identité.** Le [monogramme CS](public/assets/mark.svg) accompagne les [lettres dessinées en courbes vectorielles](src/lettering.mjs) dans l’en-tête et le pied. Déclinaisons [claire](branding/logo-light.svg), [sombre](branding/logo-dark.svg), [sociale](branding/social.svg) et [courriel](branding/logo-email.png). Les [quatre modèles HTML](commercial/emails) référencent le PNG en pièce jointe intégrée.
 - **Composition et mouvement.** La silhouette au centre, le nom géant en arrière-plan, les plans de profondeur et les transitions au défilement reprennent les principes décrits dans la [référence MUTO ONE du fondateur](modeles/references-3d-animations.md). Les médias, lettres et volumes sont propres à CurveSonnet. Le défilement reste libre. Le réglage de réduction des animations est respecté.
-- **Studio.** Le [body dos nu manipulable](controle/studio.jpg) est un maillage WebGL calculé dans le navigateur, chargé à l’approche du produit. Le doigt, la souris et les flèches permettent d’inspecter le devant, la taille, le dos et la coupe string. Les douze rendus de secours proviennent du même modèle. Les changements de teinte sont reliés à la sélection du produit. Le modèle illustre la forme, sans simuler la pression ou prédire le rendu sur une personne.
+- **Studio 3D.** Le [dos nu à coupe string](controle/studio.jpg) et le [dos haut à jambes courtes](controle/studio-dos-haut.jpg) disposent de deux maillages distincts. La photo du deuxième produit montre l’ouverture sous la poitrine, les lignes de maille et les jambes courtes. La forme de son dos reste indicative en attendant une vue de dos ou l’échantillon. Aucune simulation de pression ou d’ajustement individuel.
+- **Rotation et sélection.** Les deux coupes sont accessibles depuis l’accueil, les cartes de la collection et les deux fiches. « Play 360° » lance un tour complet. Le glissement horizontal, les flèches du clavier et les quatre vues par coupe donnent le contrôle de l’angle. Le sélecteur conserve l’orientation et la teinte en 3D. La fiche de destination reprend le choix de teinte et de taille. Le moteur ne charge le maillage suivant qu’au premier changement de coupe. Les 24 vues de secours sont produites avec les mêmes volumes et les mêmes caméras.
 - **Comparaison et retours visuels.** Le [curseur](controle/comparer.jpg) montre les illustrations du body et d’une tenue. Les tailles, les teintes, la sélection du lot, les mesures et la progression vers le port offert réagissent au choix. Le niveau de compression et les vrais avant/après attendent les tests sur échantillons.
 
 ## Parcours vérifiable
 
 [![Accueil de CurveSonnet sur ordinateur](controle/desktop.jpg)](controle/desktop.jpg)
 
-[Tenue de soirée](controle/soiree.jpg) · [Tenue de jour](controle/jour.jpg) · [Fiche du dos nu](controle/dos-nu.jpg) · [Archive de la vitrine](controle/CurveSonnet.zip)
+[Film des deux coupes à 360°](controle/CurveSonnet-360.mp4) · [Studio mobile](controle/studio-mobile.jpg) · [Tenue de soirée](controle/soiree.jpg) · [Tenue de jour](controle/jour.jpg) · [Fiche du dos nu](controle/dos-nu.jpg) · [Archive de la vitrine](controle/CurveSonnet.zip)
 
 | Accueil mobile | Lot et mensurations 2XL en cm | Panier |
 |---|---|---|
@@ -35,21 +36,21 @@ Suivre le [mode d’emploi](README.md) pour prévisualiser le site depuis le dé
 
 ## Mesures et contrôles
 
-Dernière version du code contrôlée, `d54d7ba`. [Résultats extraits de Lighthouse 13.8.0](controle/lighthouse-mobile.json). Chromium 156, émulation mobile et ralentissement simulé sur serveur local. Ces résultats de laboratoire peuvent varier selon le serveur et les futurs contenus.
+Dernière version du code contrôlée, `1eb6ee6`. [Résultats extraits de Lighthouse 13.8.0](controle/lighthouse-mobile.json). Chromium 156, émulation mobile et ralentissement simulé sur serveur local. Ces résultats de laboratoire peuvent varier selon le serveur et les futurs contenus.
 
 | Page | Performance | Accessibilité automatisée | Bonnes pratiques | LCP | CLS |
 |---|---:|---:|---:|---:|---:|
-| Accueil | 97 | 100 | 100 | 2,4 s | 0,001 |
-| Dos nu | 98 | 100 | 100 | 2,3 s | 0 |
-| Dos haut | 99 | 100 | 100 | 2,2 s | 0 |
+| Accueil | 96 | 100 | 100 | 2,5 s | 0,001 |
+| Dos nu | 95 | 100 | 100 | 2,4 s | 0 |
+| Dos haut | 98 | 100 | 100 | 2,3 s | 0 |
 
 Le score SEO est de 63/100 sur les trois pages. Le seul contrôle SEO en échec est l’indexation, bloquée volontairement. Les tests automatisés d’accessibilité ne couvrent pas tous les usages avec aides techniques.
 
 Les [tests Playwright](tests/store.cjs) passent sur les 11 pages en 320, 390, 820 et 1 440 px. Ils contrôlent les liens, l’absence de débordement horizontal, les principaux boutons, toutes les lignes du tableau et chaque taille achetable, la bascule des unités, le conseil à la borne commune, les galeries, le filtre d’avis vide, les favoris, le seuil de port, le panier, les quantités et la persistance. Sur cinq formats de 320 à 1 440 px, le parcours de la campagne au panier couvre aussi la recherche, la taille proposée, l’affichage sous une tenue, l’achat rapide et le passage du lot à la fiche produit. Contrôle séparé des fichiers publics pour les références internes, les noms de fournisseurs et les métadonnées des WebP.
 
-Les [tests du studio](tests/immersive.cjs) contrôlent la composition de l’accueil sur vingt formats de 320 × 568 à 2 560 × 1 440 px. Les scénarios avec et sans WebGL couvrent les trois couleurs, les quatre angles, les deux calques du comparateur et le passage au panier en 5XL. Tests sur Chromium, sans essai physique sur iPad.
+Les [tests du studio](tests/immersive.cjs) contrôlent la composition de l’accueil sur vingt formats de 320 × 568 à 2 560 × 1 440 px. Les scénarios avec et sans WebGL couvrent les deux coupes, les trois couleurs, les quatre angles, les deux calques du comparateur, la sélection d’un lot et le passage au panier en 5XL et 2XL. Sur tablette simulée en 1 180 × 820 px, le test ouvre directement le dos haut, lance la rotation et change de coupe en mouvement. Tests sur Chromium, sans essai physique sur iPad.
 
-Les [56 fichiers de l’archive](controle/SHA256SUMS) ont été comparés octet par octet au site. Les tests ont été rejoués sur la version extraite, servie localement. Le navigateur de contrôle bloque l’ouverture directe des fichiers locaux. Le mode par double-clic reste à vérifier sur un navigateur qui l’autorise.
+Les [68 fichiers de l’archive](controle/SHA256SUMS) ont été comparés octet par octet au site. Les tests ont été rejoués sur la version extraite, servie localement. Le navigateur de contrôle bloque l’ouverture directe des fichiers locaux. Le mode par double-clic reste à vérifier sur un navigateur qui l’autorise.
 
 ## Ce qui attend une décision, un échantillon ou un service
 
@@ -62,7 +63,7 @@ Les [56 fichiers de l’archive](controle/SHA256SUMS) ont été comparés octet 
 
 ## Journal des livraisons
 
-Chaque lien ouvre les modifications fichier par fichier du commit envoyé à GitHub. Les livraisons suivent la branche `site-body-astra` du premier catalogue jusqu’aux contrôles de la version 2. Le commit de ce rapport et les évolutions ultérieures sont visibles dans [l’historique de la branche](https://github.com/Wilco971/boutique-chemise/commits/site-body-astra/boutique-body/).
+Chaque lien ouvre les modifications fichier par fichier du commit envoyé à GitHub. Les livraisons suivent la branche `site-body-astra` du premier catalogue jusqu’aux contrôles de la version 3. Le commit de ce rapport et les évolutions ultérieures sont visibles dans [l’historique de la branche](https://github.com/Wilco971/boutique-chemise/commits/site-body-astra/boutique-body/).
 
 | Commit | Étape |
 |---|---|
@@ -90,3 +91,9 @@ Chaque lien ouvre les modifications fichier par fichier du commit envoyé à Git
 | [`818d06d`](https://github.com/Wilco971/boutique-chemise/commit/818d06d0158bd7745148196dc95540a175e71446) | Charger la scène à son approche, alléger le maillage et tester les quatre vues avec et sans WebGL |
 | [`d54d7ba`](https://github.com/Wilco971/boutique-chemise/commit/d54d7ba6110b327a3a4f428111c8b5b6d4b6adfa) | Recentrer chaque silhouette de part et d’autre du curseur et vérifier les deux photos sur chaque coupe |
 | [`16d5072`](https://github.com/Wilco971/boutique-chemise/commit/16d50729eb32f88ff4266c72d1b73369bf01413f) | Livrer les captures du studio, les mesures mobiles et les empreintes des 56 fichiers de la vitrine |
+| [`e76b3f4`](https://github.com/Wilco971/boutique-chemise/commit/e76b3f4169e67cf73e38fda105dfd1941d28289a) | Documenter les corrections et lister les commits vérifiables pour le coordinateur |
+| [`2f7c4bd`](https://github.com/Wilco971/boutique-chemise/commit/2f7c4bd2691ef0cca0e2fd8420746f2b578b1640) | Modéliser le body dos haut à jambes courtes et générer ses douze vues sans WebGL |
+| [`fd6b2a0`](https://github.com/Wilco971/boutique-chemise/commit/fd6b2a0d8f2ac7d6288c769e3525495948cf07c5) | Comparer les deux coupes en 3D et lancer un tour complet depuis l’accueil et les deux fiches |
+| [`1eb6ee6`](https://github.com/Wilco971/boutique-chemise/commit/1eb6ee6b5472f4be35acb6644fb8ae38a4026c8c) | Reprendre le texte visible du lien 3D pour la commande vocale des deux modèles |
+| [`1be7350`](https://github.com/Wilco971/boutique-chemise/commit/1be7350c536ac9d4f7a2cc7021756e55045306f6) | Présenter les deux maillages côte à côte dans un film de huit secondes |
+| [`29c9bba`](https://github.com/Wilco971/boutique-chemise/commit/29c9bbae6843598d0608212c995acfcea125d4f0) | Contrôler la rotation sur tablette et livrer l’archive vérifiée des 68 fichiers, les vues et les audits |

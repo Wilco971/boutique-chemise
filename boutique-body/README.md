@@ -1,6 +1,6 @@
 # CurveSonnet · vitrine XS–5XL
 
-[**Télécharger la vitrine**](controle/CurveSonnet.zip) · [Voir le studio 3D](controle/studio.jpg) · [Voir la fiche produit](controle/dos-nu.jpg) · [Voir le panier](controle/panier.jpg)
+[**Télécharger la vitrine**](controle/CurveSonnet.zip) · [Comparer les deux coupes en vidéo](controle/CurveSonnet-360.mp4) · [Voir le studio sur mobile](controle/studio-mobile.jpg) · [Voir la fiche produit](controle/dos-nu.jpg) · [Voir le panier](controle/panier.jpg)
 
 ![Affiche de lancement de CurveSonnet sur ordinateur](controle/desktop.jpg)
 
@@ -8,7 +8,9 @@
 |---|---|---|
 | ![Collection](controle/accueil.jpg) | ![Dos nu](controle/soiree.jpg) | ![Dos haut](controle/jour.jpg) |
 
-[![Vue de dos du modèle 3D dans la teinte Espresso](controle/studio.jpg)](controle/studio.jpg)
+| Dos nu · Espresso | Dos haut et short · Cappuccino |
+|---|---|
+| [![Vue de dos](controle/studio.jpg)](controle/studio.jpg) | [![Vue de face](controle/studio-dos-haut.jpg)](controle/studio-dos-haut.jpg) |
 
 **Contrôle du dépôt** — La branche de travail est [site-body-astra](https://github.com/Wilco971/boutique-chemise/tree/site-body-astra/boutique-body). Les onze pages construites se trouvent dans [public](public), dont [l’accueil](public/index.html). Les fichiers sources se trouvent dans [src](src). Voir le [journal des commits](rapport-livraison.md#journal-des-livraisons) et les [empreintes SHA-256](controle/SHA256SUMS).
 
@@ -16,7 +18,9 @@
 
 **À essayer** — Sur l’accueil, toucher « Find my size », saisir 39 et 49 en pouces et choisir « See both styles in 2XL ». Comparer les coupes avec « Styled », puis déplacer le curseur de la vue [« Compare »](controle/comparer.jpg). Toucher une teinte, puis « Quick shop ». Choisir deux pièces et vérifier la livraison US offerte à 69,99 $. [Voir les mensurations en cm](controle/mensurations.jpg).
 
-**Pour découvrir le studio**, choisir « Explore in 3D » sur l’accueil ou la fiche dos nu. Faire glisser le body horizontalement, utiliser les flèches du clavier ou choisir un détail. La teinte sélectionnée se retrouve sur la fiche. Sans WebGL, quatre vues fixes par teinte restent accessibles. Le modèle présente une intention de coupe. Les mensurations de la cliente ne lui sont jamais appliquées.
+**Pour découvrir le studio**, toucher « Explore in 3D » sur l’accueil ou sur l’une des deux fiches. Le lien « 3D » de chaque carte ouvre aussi la bonne coupe. Sélectionner « Espresso », puis « Play 360° » pour lancer un tour complet. Passer de « Backless » à « High back » pendant la rotation ou après avoir fait glisser le body. La teinte et l’orientation sont conservées en 3D. Choisir un détail pour arrêter le mouvement ou utiliser les touches fléchées du clavier.
+
+Chaque fiche s’ouvre sur sa propre coupe. Si la cliente examine une autre coupe dans le studio, le bouton la dirige vers la fiche correspondante. Quatre vues par teinte et par coupe restent accessibles sans WebGL. Ces illustrations ne prédisent ni l’ajustement ni la compression sur une personne. La forme exacte du dos haut reste à vérifier sur l’échantillon.
 
 ## Dossier de travail
 
@@ -51,7 +55,7 @@ Ouvrir [l’accueil local](http://127.0.0.1:3000/), [le dos nu](http://127.0.0.1
 | Logos et pictogrammes | [Générateur de marque](src/brand.mjs) et [icônes](src/icons.mjs). SVG clair, sombre et avatar dans `branding/`. Favicon dans `public/assets/`. |
 | Styles et interactions | [public/store.css](public/store.css) et [public/store.js](public/store.js), éditables directement. Aucun composant tiers dans le navigateur. |
 | Images et polices | `public/assets/`, fichiers WebP et WOFF2 locaux avec licences. Les études de `modeles/` sont hors de la racine du site. Le dépôt GitHub est public. |
-| Studio et mouvement | [Contenu](src/studio.mjs), [déclenchement et interactions](public/studio.js), [maillage, matières et caméras](public/form.js). Les vues statiques proviennent du même modèle. |
+| Studio et mouvement | [Contenu](src/studio.mjs), [déclenchement et interactions](public/studio.js), [maillage, matières et caméras](public/form.js). Chaque maillage génère ses propres vues statiques. Les angles et les teintes sont partagés avec le moteur de rendu. |
 | Variantes et e-mails | [54 références](commercial/variantes.csv) générées sans quantités et [quatre gabarits](commercial/emails) issus du [document commercial](commercial/offres-et-emails.md). Le [générateur](src/mail.mjs) attend les quatre rubriques actuelles dans le même ordre. |
 | Vérifications | [Parcours](tests/store.cjs), [vues et interaction 3D](tests/immersive.cjs), [extraits des recherches](verification-noms.json), [rapport](rapport-livraison.md). |
 
@@ -89,7 +93,9 @@ NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/immersive.
 "$TOOLS/node_modules/.bin/lighthouse" http://127.0.0.1:3000/backless.html --chrome-flags="--headless" --output=html --output-path="$TOOLS/audit.html"
 ```
 
-Après modification de la géométrie, des teintes ou des angles de caméra, lancer `NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/render.cjs` avec WebGL disponible. Vérifier les douze WebP obtenus. Sur une copie fraîche du dépôt, `sha256sum -c controle/SHA256SUMS` vérifie tous les fichiers livrés dans `public/`. Après une évolution validée, actualiser la liste avec `find public -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > controle/SHA256SUMS`.
+Après modification de la géométrie, des teintes ou des angles de caméra, lancer `NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/render.cjs` avec WebGL disponible. Vérifier les 24 WebP obtenus. Sur une copie fraîche du dépôt, `sha256sum -c controle/SHA256SUMS` vérifie tous les fichiers livrés dans `public/`. Après une évolution validée, actualiser la liste avec `find public -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > controle/SHA256SUMS`.
+
+Le [film comparatif](controle/CurveSonnet-360.mp4) utilise les deux maillages du site et la typographie de la marque. Il se régénère avec FFmpeg et la commande `NODE_PATH="$TOOLS/node_modules" CHROMIUM=/usr/bin/chromium node tests/film.cjs`. Cette vidéo reste dans le dossier de contrôle afin de préserver la légèreté du site.
 
 Pour mettre à jour les [captures](tests/captures.cjs) et l’[archive](tests/archive.py), exécuter les deux commandes suivantes après reconstruction et contrôle du site. L’archive ne contient que les fichiers du répertoire `public/`.
 
