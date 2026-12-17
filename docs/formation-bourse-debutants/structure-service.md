@@ -21,7 +21,7 @@ Atouts différenciants : praticien réel (PEA + Interactive Brokers, stratégie 
 
 1. **Gratuit (audience)** — carrousels X et Instagram au format du modèle : 1 question par carte, 1 chiffre héros, 9 cartes, sources AMF / Service Public citées. Matière déjà disponible : ses **5 fiches d'avis ETF PEA** (ESE FR0011550185, C50 FR0007054358, CW8 LU1681043599, PLEM FR0011440478, NPEA IE0007W9DKR4) + la fiche VHYL IE00B8GKDB10 → une série de carrousels « un ETF passé au crible » (scores, coûts, diversification — avis généraux, pas des conseils).
 2. **Guide payant (produit d'appel)** — « Débuter en bourse : ouvrir son PEA et passer son premier ordre » : le carrousel étendu en guide PDF (étapes d'ouverture, frais à comparer, premier ordre expliqué, erreurs à éviter, simulateurs). Prix proposé : **19 à 29 €** (à trancher par Wilco ; ordre de grandeur des guides vendus par les créateurs finance FR).
-3. **Accompagnement individuel (le vrai revenu)** — visio de 60 à 90 minutes : ouverture du compte en direct, lecture guidée d'une fiche ETF, premier ordre passé par le client lui-même, mise en place de ses versements programmés selon ce qu'il choisit. Prix proposé : **79 à 149 €** la session (à trancher). Option suivi mensuel éducatif (revue pédagogique, questions/réponses) — jamais « je te dis quoi acheter ce mois-ci ».
+3. **Accompagnement individuel (le vrai revenu)** — visio de 60 à 90 minutes : ouverture du compte en direct, lecture guidée d'une fiche ETF, premier ordre passé par le client lui-même, mise en place de ses versements programmés selon ce qu'il choisit. **Prix validés par Wilco le 17/12/2026 : 99 € la session de 90 minutes ; pack à 149 € (session + 30 jours de questions-réponses par message + appel de contrôle de 30 minutes).** Paiement intégral avant la session (lien Stripe). Révision envisagée : session à 129 € après les 10 premiers clients. Le suivi reste éducatif — jamais « je te dis quoi acheter ce mois-ci ».
 
 Aimant à prospects : une checklist gratuite « Ouvrir son PEA sans erreur » contre e-mail, qui alimente le guide puis l'accompagnement.
 
@@ -32,6 +32,12 @@ Aimant à prospects : une checklist gratuite « Ouvrir son PEA sans erreur » co
 - **Lire un ETF** : ses fiches d'avis (score, coûts, diversification, réplication) — 1 ETF = 1 carrousel.
 - **Risque** : baisse juste après l'achat (ex. MSCI World 2021→2022), réserve de sécurité de 3 mois.
 - **Simulations** : versements programmés, effet du temps (investir tôt vs régulièrement), saturation du plafond PEA.
+
+## 4 bis. Nom retenu : « Premier Ordre » (vérifié le 17/12/2026)
+
+- Choisi par Jean et validé par le lancement décidé par Wilco le 17/12 (« commençons »). La promesse est dans le nom : passer son premier ordre.
+- Vérifications faites : **premierordre.fr et premierordre.com libres** (RDAP 404) ; **identifiant X @PremierOrdre apparemment libre** (aucun compte trouvé) ; recherche web : **aucune société ni marque « Premier Ordre » en finance/éducation** repérée (« premier ordre » est une expression générique). **Reste à faire avant tout dépôt : recherche d'antériorités formelle INPI + EUIPO (classes 35, 36, 41).**
+- Création du compte X @PremierOrdre lancée le 17/12 ; Instagram suivra en miroir avec le même nom.
 
 ## 5. Canaux de vente (réponse à la question de Wilco du 17/12)
 
