@@ -90,3 +90,23 @@ Use the S4 coordinates, ivory field, price, badge and CTA above. Fit the full cr
 | Subhead | See the Mid-Thigh on two women. |
 | Left label | Black |
 | Right label | Cocoa |
+
+### S4 styling edit · What’s under the dress?
+
+Use the supplied Mid-Thigh archive, MT000459 video 02. Match by MD5 `301d0335dfb0132196e3d3b6e327b485`. Both frames show the same woman wearing the same bodysuit. The left panel shows the finished outfit. The right panel reveals the black hem. Keep both panels free of before-and-after labels and body-change claims.
+
+- **Source** · Original 576 × 1024, 30 fps. Use zero-based frame 1455 at 48.50 seconds on the left and frame 1560 at 52.00 seconds on the right. Keep the mirror, lighting and fabric folds. Both crops exclude the face. The printed label shown earlier in the video is outside these frames.
+- **4:5** · On 1080 × 1350 ivory, use (50, 420, 480, 600) from each frame. Place the panels at (48, 233) and (552, 233). Center the wordmark at y 53, headline at y 146 and labels at y 870. Draw a fine wine rule at y 925.
+- **1:1** · On 1080 × 1080 ivory, use (50, 420, 480, 500) from each frame at (48, 178) and (552, 178). Center the wordmark at y 35, headline at y 108 and labels at y 708. Draw the rule at y 744.
+- **Type** · Use the CurveSonnet wordmark at 230 px wide, headline at 62 px in a serif with “the dress?” italicized and 27 px wine panel labels. At 4:5 and 1:1 respectively, start the left footer at x 48 and y 987 or 788. Stack the 45 px product name, 30 px subhead and 52 px price. Center the 31 px offer at x 846, y 1044 or 845. Place a 372 × 92 wine CTA directly below, centered at y 1189 or 974.
+
+| Element | Final copy |
+|---|---|
+| Headline | What’s under the dress? |
+| Left label | The knit dress |
+| Right label | The layer underneath |
+| Product | Sculpt Seamless Mid-Thigh |
+| Subhead | One smooth layer from the neckline to mid-thigh. |
+| Price | ~~$54.99~~ $39.99 |
+| Offer badge | 60-Day Fit Guarantee<br>Free size exchange |
+| CTA | Shop Mid-Thigh |

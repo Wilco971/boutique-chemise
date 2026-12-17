@@ -127,3 +127,21 @@ Two women, two shades, one Mid-Thigh cut. See where the hems sit in Black and Co
 A hem can land a little differently on everyone. Here’s the Sculpt Seamless Mid-Thigh in Black on one woman and in Cocoa on another.
 
 Look at the length of the leg and choose the coverage that works for your wardrobe. Shop Mid-Thigh for $39.99 with a free size exchange within 60 days.
+
+### S4 styling edit · What’s under the dress?
+
+**Angle**
+
+When it’s hard to judge the length of a bodysuit under a knit dress, a lifted hem reveals where the Mid-Thigh ends, with a free size exchange within 60 days.
+
+**Short primary**
+
+What’s under the knit dress? A peek at the hem reveals the Sculpt Seamless Mid-Thigh. $39.99 with a 60-Day Fit Guarantee.
+
+**Long primary**
+
+The detail to look for is just above the knee. Lift the skirt a little and you can see exactly where the black knit of the Sculpt Seamless Mid-Thigh ends.
+
+It’s the same bodysuit in both photos. See how the dress falls, then take a closer look at the layer underneath.
+
+Shop the Sculpt Seamless Mid-Thigh for $39.99, down from $54.99. If you need a different size, exchange it free within 60 days.

@@ -52,6 +52,8 @@ Please reply on this pull request with each available ID, branch, path and origi
 
 ## Seamless · Matched photos only
 
+**MT000459 archive review** · The 221 JPEG files and two videos match the repository originals. Video 02 shows the dress down at 48.50 seconds and the black bodysuit hem at 52.00 seconds. The bodysuit is on in both shots. Use the [dress styling edit](mid-thigh/statics.md#s4-styling-edit--whats-under-the-dress) for this footage. MT-S4-A and MT-S4-B remain open for a separate, matched pair.
+
 [Mid-Thigh S4](mid-thigh/statics.md) · [Brief S4](brief/statics.md) · [Thong S4](thong/statics.md)
 
 | ID | Product | Shot and action | Angle and framing | Background |
