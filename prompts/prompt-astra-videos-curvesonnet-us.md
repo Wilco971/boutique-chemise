@@ -40,7 +40,11 @@ INTERDICTIONS
 - Aucun faux avis, aucun faux chiffre, aucune fausse certification.
 - Ne modifie ni les prix, ni les textes des fiches, ni la structure du site.
 
-LIVRABLES (à committer dans le dépôt GitHub Wilco971/boutique-chemise)
-- Un dossier « videos-curvesonnet-us/ » avec un sous-dossier par modèle (MT000459, MT000460, MT000494, MT000637, MHW100215, MT000152) contenant les vidéos adaptées, nommées proprement (ex. mt000459-video-1-us.mp4).
-- Un fichier « videos-curvesonnet-us/NOTES.md » qui liste, vidéo par vidéo : la langue de la voix d'origine, ce qui a été changé (audio, cartouches, filigrane, textes anglais ajoutés), et le pattern concurrent copié (avec les 2-3 exemples de fiches concurrentes regardées).
-- Commence par le MT000459 (produit héros, 4 vidéos) et le MT000637 (15 vidéos) ; commit ces deux-là d'abord, puis les autres modèles dans un second commit.
+PÉRIMÈTRE EXACT : traite les **25 contenus uniques** (les 27 entrées boutique contiennent 2 doublons — pour le Mid-Thigh MT000459, il n'y a que **2 contenus uniques** à traiter).
+
+LIVRAISON — EN PRIVÉ, POUR CONTRÔLE QUALITÉ (conditions posées le 17/12, elles remplacent toute livraison publique)
+- Remets les exports et le NOTES.md **en privé** pour le contrôle qualité. **Aucun MP4 dans le dépôt public boutique-chemise** (il est public), **aucune modification Shopify, aucune publication** : la pose en boutique se fera après validation du contrôle qualité, par nos soins.
+- Nommage propre des exports (ex. mt000459-video-1-us.mp4), un dossier par modèle (MT000459, MT000460, MT000494, MT000637, MHW100215, MT000152).
+- Le NOTES.md liste, vidéo par vidéo : la langue de la voix d'origine, ce qui a été changé (audio, cartouches, filigrane, textes anglais ajoutés), le pattern concurrent copié (avec les 2-3 exemples de fiches concurrentes regardées), et **tout écart** par rapport à ce cahier des charges.
+- **DROITS : mets de côté, sans les traiter, tout clip dont les droits de modification ou d'usage commercial ne sont pas confirmés**, et signale chacun d'eux dans le NOTES.md avec la raison. Aucun écart silencieux.
+- Commence par le MT000459 (produit héros) et le MT000637 ; livre ces deux-là d'abord, puis les autres modèles.
