@@ -3,7 +3,7 @@ MISSION — Adapter les vidéos produits de CurveSonnet au marché américain et
 CONTEXTE
 CurveSonnet est une boutique Shopify (protégée par mot de passe, pas encore lancée) qui vend des bodys gainants seamless aux ÉTATS-UNIS, en anglais, en dollars, pour toutes les femmes, tailles XS à 5XL, avec un positionnement grande taille assumé. Direction artistique du site : fond beige/brun chaud, esthétique premium type SKIMS, logo wordmark « CURVESONNET ». Les vidéos actuelles viennent du fournisseur (photos et vidéos libres d'utilisation commerciale) : elles montrent les vrais produits portés, souvent par des modèles aux formes généreuses — c'est exactement notre cible. Problème : plusieurs vidéos ont des voix off en ESPAGNOL et aucune identité de marque. On vise les États-Unis : tout doit être en anglais et aux codes des boutiques américaines.
 
-LES VIDÉOS CONCERNÉES (27 déjà en boutique, sources dans le dépôt GitHub Wilco971/boutique-chemise, dossiers des assets Nanbin, et dans la boutique Shopify hi1t15-ma)
+LES VIDÉOS CONCERNÉES (25 contenus uniques ; les sources te seront jointes dans ce fil sous forme de deux archives préparées par Jean : « lot-1-heros-MT000459-MT000637.zip » — MT000459 + MT000637 — et « lot-2-autres-modeles.zip » — MT000460, MT000494, MHW100215, MT000152 — avec un INVENTAIRE.md donnant la taille et le MD5 de chaque fichier. Ne cherche pas les MP4 dans le dépôt public boutique-chemise : ils n'y sont pas et ne doivent pas y être déposés.)
 - MT000459 Mid-Thigh (produit héros) : 4 vidéos
 - MT000460 Brief : 2 vidéos
 - MT000494 Thong : 2 vidéos
