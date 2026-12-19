@@ -1,0 +1,7 @@
+<section class="w" style="padding-block:clamp(32px,5vw,80px) var(--y)"><h1>{{ 'search.title' | t }}</h1>
+<form action="{{ routes.search_url }}" role="search" class="fl" style="margin-bottom:40px"><label class="sr" for="q">{{ 'nav.search' | t }}</label><input id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'nav.search_hint' | t }}"><input type="hidden" name="type" value="product"><button class="btn" type="submit">{{ 'nav.search' | t }}</button></form>
+{%- if search.performed -%}<p style="margin-bottom:24px" role="status">{%- if search.results_count > 0 -%}{{ 'search.results' | t: count: search.results_count }}{%- else -%}{{ 'search.none' | t }}{%- endif -%}</p>{%- endif -%}
+<div class="gr">{%- if search.results_count > 0 -%}{%- for r in search.results -%}{%- if r.object_type == 'product' -%}{%- render 'sil-card', product: r -%}{%- endif -%}{%- endfor -%}{%- else -%}{%- assign col = collections['curvesonnet'] -%}{%- for p in col.products limit: 8 -%}{%- render 'sil-card', product: p -%}{%- endfor -%}{%- endif -%}</div></section>
+{% schema %}
+{"name":"Search results","settings":[]}
+{% endschema %}

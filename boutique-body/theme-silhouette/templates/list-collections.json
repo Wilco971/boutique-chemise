@@ -1,0 +1,55 @@
+{
+ "sections": {
+  "main": {
+   "type": "sil-collections",
+   "settings": {},
+   "blocks": {
+    "col1": {
+     "type": "col",
+     "settings": {
+      "handle": "mid-thigh-bodysuits",
+      "asset": "cs-midthigh-cocoa-angle.webp"
+     }
+    },
+    "col2": {
+     "type": "col",
+     "settings": {
+      "handle": "backless-high-back-bodysuits",
+      "asset": "cs-backless-espresso-back.webp"
+     }
+    },
+    "col3": {
+     "type": "col",
+     "settings": {
+      "handle": "thong-bodysuits",
+      "asset": "cs-plunge-clay-angle.webp"
+     }
+    },
+    "col4": {
+     "type": "col",
+     "settings": {
+      "handle": "brief-boyshort-bodysuits",
+      "asset": "cs-brief-jasper-angle.webp"
+     }
+    },
+    "col5": {
+     "type": "col",
+     "settings": {
+      "handle": "fajas-firm-control",
+      "asset": "cs-firm-black-angle.webp"
+     }
+    }
+   },
+   "block_order": [
+    "col1",
+    "col2",
+    "col3",
+    "col4",
+    "col5"
+   ]
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

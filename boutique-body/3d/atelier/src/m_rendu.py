@@ -24,7 +24,7 @@ def rendre(nom,vues,H,spp):
         for v in vues:
             f=f'{d}{i}_{v}.exr'
             if os.path.exists(f): continue
-            t=time.time(); c=scene.camera(v); scene.eclairer(v); b=cadre(c); exr(f,W,H,spp,c,b if i else None); open(OUT+'journal.txt','a').write(f'{nom} {col} {v} {time.time()-t:.0f}s\n'); np.save(f'{d}cadre_{v}.npy',np.array(b))
+            t=time.time(); c=scene.camera(v); scene.eclairer(v); q=bpy.context.scene; q.camera=c; q.render.resolution_x,q.render.resolution_y,q.render.resolution_percentage=W,H,100; b=cadre(c); exr(f,W,H,spp,c,b if i else None); open(OUT+'journal.txt','a').write(f'{nom} {col} {v} {time.time()-t:.0f}s\n'); np.save(f'{d}cadre_{v}.npy',np.array(b))
 def albedo(nom,vues,H):
     """couleur propre de l'imprimé vue par la caméra, sans lumière"""
     import pickle,cv2,m_glb; d=OUT+nom+'/'; W=H*4//5; G,info=m_scene.build(nom,'Black',3,{}); s=bpy.context.scene; U=m_glb.uv_imprime(G); o=bpy.data.objects['Body_maille']; l=o.data.uv_layers.new(name='Imprime'); l.data.foreach_set('uv',U.reshape(-1).astype(np.float32))

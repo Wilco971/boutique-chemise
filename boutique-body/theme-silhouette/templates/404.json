@@ -1,0 +1,11 @@
+{
+ "sections": {
+  "main": {
+   "type": "sil-lost",
+   "settings": {}
+  }
+ },
+ "order": [
+  "main"
+ ]
+}

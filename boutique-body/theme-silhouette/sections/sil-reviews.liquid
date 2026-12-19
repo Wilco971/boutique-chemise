@@ -1,0 +1,5 @@
+{%- assign n = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}
+<section class="s w" id="reviews" style="background:var(--ivory)">{%- if n == 0 -%}<div class="rw"><h2>{{ 'reviews.title' | t }}</h2><span class="st" aria-hidden="true">{%- for k in (1..5) -%}{%- render 'sil-icon', i: 'star' -%}{%- endfor -%}</span><p><b style="font-weight:600">{{ 'reviews.none' | t }}</b></p><p>{{ 'reviews.none_text' | t }}</p></div>{%- endif -%}{%- for b in section.blocks -%}{%- render b -%}{%- endfor -%}</section>
+{% schema %}
+{"name":"Reviews","enabled_on":{"templates":["product"]},"settings":[],"blocks":[{"type":"@app"}]}
+{% endschema %}

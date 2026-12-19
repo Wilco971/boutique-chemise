@@ -1,0 +1,6 @@
+<section class="w" style="padding-block:clamp(32px,5vw,80px) var(--y)"><h1 style="margin-bottom:28px">{{ 'bag.title' | t }}</h1>
+{%- if cart.item_count == 0 -%}<p style="font-size:19px;margin-bottom:22px">{{ 'bag.empty' | t }}. {{ 'bag.empty_text' | t }}</p><a class="btn" href="{{ section.settings.shop | default: routes.all_products_collection_url }}">{{ 'bag.shop' | t }}{% render 'sil-icon', i: 'arrow' %}</a>
+{%- else -%}<div class="cartp"><div>{%- for l in cart.items -%}{%- render 'sil-line', l: l -%}{%- endfor -%}</div><div style="--bg:var(--ivory);align-self:start;border-radius:14px;overflow:hidden">{%- render 'sil-totals', cart: cart, view: false -%}</div></div>{%- endif -%}</section>
+{% schema %}
+{"name":"Bag page","settings":[{"type":"url","id":"shop","label":"Link shown when the bag is empty"}]}
+{% endschema %}

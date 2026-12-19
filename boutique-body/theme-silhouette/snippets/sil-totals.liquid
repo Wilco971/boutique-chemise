@@ -1,0 +1,10 @@
+{%- comment -%} Totals and checkout. view: shows the link to the bag page {%- endcomment -%}
+<div class="dr__t">
+  {%- if cart.total_discount > 0 -%}<p class="tl"><span>{{ 'bag.subtotal' | t }}</span><span>{{ cart.original_total_price | money }}</span></p>{%- for a in cart.cart_level_discount_applications -%}<p class="tl"><span>{{ a.title }}</span><span>−{{ a.total_allocated_amount | money }}</span></p>{%- endfor -%}{%- if cart.cart_level_discount_applications.size == 0 -%}<p class="tl"><span>{{ 'bag.saved' | t }}</span><span>−{{ cart.total_discount | money }}</span></p>{%- endif -%}{%- endif -%}
+  <p class="tl tl--b"><span>{{ 'bag.total' | t }}</span><span>{{ cart.total_price | money }}</span></p>
+  <p style="font-size:14px;color:var(--soft)">{{ 'bag.taxes' | t }}</p>
+  {%- if settings.prelaunch -%}<button class="btn btn--w" type="button" disabled>{{ 'bag.closed' | t }}</button>{%- else -%}<form action="{{ routes.cart_url }}" method="post"><button class="btn btn--w" type="submit" name="checkout">{{ 'bag.checkout' | t }}</button></form>{%- endif -%}
+  {%- if view -%}<a class="lk" href="{{ routes.cart_url }}" style="justify-self:center">{{ 'bag.view' | t }}</a>{%- endif -%}
+  <p class="sec">{% render 'sil-icon', i: 'lock' %}{{ 'footer.secure' | t }}</p>
+  <div class="pay">{%- for t in shop.enabled_payment_types -%}{{ t | payment_type_svg_tag }}{%- endfor -%}</div>
+</div>

@@ -1,2 +1,2 @@
 {%- comment -%} Short display name: the cut, without the repeated words {%- endcomment -%}
-{%- assign t = product.title | remove: ' Bodysuit' | remove: 'Sculpt Seamless ' | remove: ' Trainer' | remove: ' Shaper' | replace: 'Sculpt Fajas Body — Firm Control', 'Fajas Firm Control' | replace: 'Sculpt ', '' | strip -%}{{ t | escape }}
+{%- assign t = product.title | remove: ' Bodysuit' | remove: 'Sculpt Seamless ' | remove: ' Trainer' | remove: ' Shaper' | replace: 'Sculpt Fajas Body — Firm Control', 'Fajas Firm Control' | replace: 'Sculpt ', '' | replace: ' Sculpt', '' | strip -%}{{ t | escape }}

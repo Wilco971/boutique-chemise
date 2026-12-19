@@ -1,0 +1,271 @@
+{
+ "sections": {
+  "hero": {
+   "type": "sil-hero",
+   "settings": {
+    "product": "sculpt-seamless-mid-thigh-bodysuit",
+    "shade": "Cocoa",
+    "u1": "/collections/curvesonnet"
+   }
+  },
+  "lineup": {
+   "type": "sil-lineup",
+   "settings": {
+    "u": "/collections/curvesonnet?view=studio",
+    "order": "sculpt-seamless-mid-thigh-bodysuit,backless-sculpt-bodysuit,sculpt-seamless-plunge-thong-bodysuit,sculpt-fajas-body-shaper-firm-control,sculpt-seamless-brief-bodysuit,high-back-sculpt-bodysuit,sculpt-seamless-boyshort-bodysuit,sculpt-seamless-thong-bodysuit,sculpt-fajas-full-body-shaper-bodysuit,sculpt-strong-support-mid-thigh-bodysuit,sculpt-waist-cincher-trainer"
+   }
+  },
+  "shelf": {
+   "type": "sil-shelf",
+   "settings": {
+    "max": 11,
+    "order": "sculpt-seamless-mid-thigh-bodysuit,backless-sculpt-bodysuit,sculpt-seamless-plunge-thong-bodysuit,sculpt-fajas-body-shaper-firm-control,sculpt-seamless-brief-bodysuit,high-back-sculpt-bodysuit,sculpt-seamless-boyshort-bodysuit,sculpt-seamless-thong-bodysuit,sculpt-fajas-full-body-shaper-bodysuit,sculpt-strong-support-mid-thigh-bodysuit,sculpt-waist-cincher-trainer"
+   },
+   "blocks": {
+    "tile1": {
+     "type": "tile",
+     "settings": {
+      "after": 4,
+      "asset": "cs-ed-backless.webp",
+      "t": "The back is the point",
+      "p": "Open to the waist, held by two fine straps.",
+      "url": "/products/backless-sculpt-bodysuit"
+     }
+    },
+    "tile2": {
+     "type": "tile",
+     "settings": {
+      "after": 6,
+      "asset": "cs-ed-print.webp",
+      "t": "Prints you could wear out",
+      "p": "Two leopards, only on the Plunge Thong.",
+      "url": "/products/sculpt-seamless-plunge-thong-bodysuit?shade=brown-leopard"
+     }
+    },
+    "tile3": {
+     "type": "tile",
+     "settings": {
+      "after": 11,
+      "one": true,
+      "asset": "cs-ed-studio.webp",
+      "t": "Open the 3D studio",
+      "p": "All eleven, side by side.",
+      "url": "/collections/curvesonnet?view=studio"
+     }
+    }
+   },
+   "block_order": [
+    "tile1",
+    "tile2",
+    "tile3"
+   ]
+  },
+  "macro": {
+   "type": "sil-macro",
+   "settings": {},
+   "blocks": {
+    "shot1": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-neckline.webp",
+      "t": "Openwork at the centre",
+      "p": "Gathers on each side, molded cups. Mid-Thigh, Brief and Thong.",
+      "url": "/products/sculpt-seamless-mid-thigh-bodysuit"
+     }
+    },
+    "shot2": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-seat.webp",
+      "t": "Shaped in the knit",
+      "p": "Finer zones follow the curve of the seat.",
+      "url": "/products/sculpt-seamless-mid-thigh-bodysuit"
+     }
+    },
+    "shot3": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-hooks.webp",
+      "t": "Three hook positions",
+      "p": "Fajas Firm Control, front closure.",
+      "url": "/products/sculpt-fajas-body-shaper-firm-control"
+     }
+    },
+    "shot4": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-lace.webp",
+      "t": "Lace hem",
+      "p": "Fajas Full-Body, at mid-thigh.",
+      "url": "/products/sculpt-fajas-full-body-shaper-bodysuit"
+     }
+    },
+    "shot5": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-arches.webp",
+      "t": "Arches in the knit",
+      "p": "High-Back, front panel.",
+      "url": "/products/high-back-sculpt-bodysuit"
+     }
+    },
+    "shot6": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-zip.webp",
+      "t": "Front zipper",
+      "p": "Waist Cincher, with detachable straps.",
+      "url": "/products/sculpt-waist-cincher-trainer"
+     }
+    },
+    "shot7": {
+     "type": "shot",
+     "settings": {
+      "asset": "cs-mac-strap.webp",
+      "t": "Adjusters out of sight",
+      "p": "Set behind the shoulder on the Strong-Support.",
+      "url": "/products/sculpt-strong-support-mid-thigh-bodysuit"
+     }
+    }
+   },
+   "block_order": [
+    "shot1",
+    "shot2",
+    "shot3",
+    "shot4",
+    "shot5",
+    "shot6",
+    "shot7"
+   ]
+  },
+  "fit": {
+   "type": "sil-fit",
+   "settings": {}
+  },
+  "sets": {
+   "type": "sil-sets",
+   "settings": {
+    "u": "/collections/curvesonnet"
+   }
+  },
+  "promise": {
+   "type": "sil-promise",
+   "settings": {},
+   "blocks": {
+    "item1": {
+     "type": "item",
+     "settings": {
+      "icon": "home",
+      "t": "Try it at home",
+      "p": "Over your own underwear, with the tags on. Walk, sit, look at the back."
+     }
+    },
+    "item2": {
+     "type": "item",
+     "settings": {
+      "icon": "swap",
+      "t": "Exchange it free",
+      "p": "Wrong size? You have 60 days from your order, and return shipping is on us for exchanges."
+     }
+    },
+    "item3": {
+     "type": "item",
+     "settings": {
+      "icon": "truck",
+      "t": "Follow your parcel",
+      "p": "Orders leave within 1 to 3 business days with a tracking link."
+     }
+    }
+   },
+   "block_order": [
+    "item1",
+    "item2",
+    "item3"
+   ]
+  },
+  "faq": {
+   "type": "sil-faq",
+   "settings": {
+    "p": "Something else? Write to support@curvesonnet.com."
+   },
+   "blocks": {
+    "q1": {
+     "type": "q",
+     "settings": {
+      "q": "How do I choose my size?",
+      "a": "<p>Measure your waist and your hips, then match them to the table. Between two sizes, take the larger one. The size finder on every product page does it for you.</p>"
+     }
+    },
+    "q2": {
+     "type": "q",
+     "settings": {
+      "q": "What if it does not fit?",
+      "a": "<p>You have 60 days from the date of your order to exchange it for another size. The exchange is free, return shipping included.</p>"
+     }
+    },
+    "q3": {
+     "type": "q",
+     "settings": {
+      "q": "Can I try it on at home?",
+      "a": "<p>Yes. Try it over your own underwear and keep the tags and the protective liner on until you are sure.</p>"
+     }
+    },
+    "q4": {
+     "type": "q",
+     "settings": {
+      "q": "Can I get a refund?",
+      "a": "<p>Yes, within 60 days of your order, if the item is unworn, unwashed and still has its tags and liner. The full conditions are on our <a href=\"/pages/shipping-and-returns\">Shipping &amp; Returns</a> page.</p>"
+     }
+    },
+    "q5": {
+     "type": "q",
+     "settings": {
+      "q": "When will my order ship?",
+      "a": "<p>Orders leave within 1 to 3 business days, and you receive a tracking link by email. Delivery options and costs are shown at checkout before you pay.</p>"
+     }
+    },
+    "q6": {
+     "type": "q",
+     "settings": {
+      "q": "Do I need a bra with it?",
+      "a": "<p>Most styles have cups or a fitted bust. The High-Back, the Fajas Firm Control and the Waist Cincher leave the bust free, so wear them with your own bra.</p>"
+     }
+    },
+    "q7": {
+     "type": "q",
+     "settings": {
+      "q": "Will shapewear change my body?",
+      "a": "<p>No. It smooths and supports while you wear it. It does not change your weight or your shape once it is off.</p>"
+     }
+    },
+    "q8": {
+     "type": "q",
+     "settings": {
+      "q": "Are the 3D views the real product?",
+      "a": "<p>Each one is rebuilt from our product photos: the cut, the seams, the closures and the shades. Small folds may look different on you. Photos of the garment follow on every product page.</p>"
+     }
+    }
+   },
+   "block_order": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5",
+    "q6",
+    "q7",
+    "q8"
+   ]
+  }
+ },
+ "order": [
+  "hero",
+  "lineup",
+  "shelf",
+  "macro",
+  "fit",
+  "sets",
+  "promise",
+  "faq"
+ ]
+}

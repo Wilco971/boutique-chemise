@@ -1,0 +1,4 @@
+<section class="w s" style="min-height:70svh;display:grid;align-content:center;justify-items:start;gap:20px;position:relative;overflow:hidden"><h1 style="max-width:14ch">{{ 'general.not_found' | t }}</h1><p style="font-size:19px">{{ 'general.not_found_text' | t }}</p><a class="btn" href="{{ section.settings.u | default: routes.all_products_collection_url }}">{{ 'general.back_home' | t }}{% render 'sil-icon', i: 'arrow' %}</a><img src="{{ 'cs-cut-backless.webp' | asset_url }}" alt="" width="800" height="1000" style="position:absolute;right:0;bottom:0;height:96%;width:auto;max-width:none;z-index:-1" class="only-d"></section>
+{% schema %}
+{"name":"Page not found","settings":[{"type":"url","id":"u","label":"Button link"}]}
+{% endschema %}

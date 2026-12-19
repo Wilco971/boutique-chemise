@@ -1,0 +1,29 @@
+{
+  "current": {
+    "prelaunch": true,
+    "noindex": true,
+    "c_studio": "#E7DFD5",
+    "c_ivory": "#F7F1E9",
+    "c_cream": "#F4E3D6",
+    "c_tan": "#BD8869",
+    "c_brown": "#59352B",
+    "c_ink": "#311F19",
+    "c_black": "#111111",
+    "p_solo": "39.99",
+    "p_cmp": "54.99",
+    "p_duo": "69.99",
+    "p_trio": "94.99",
+    "tag_duo": "MOST POPULAR",
+    "tag_trio": "BEST VALUE",
+    "free_ship": "69.99",
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      }
+    }
+  },
+  "presets": {}
+}

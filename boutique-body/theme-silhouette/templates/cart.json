@@ -1,0 +1,18 @@
+{
+ "sections": {
+  "main": {
+   "type": "sil-bag",
+   "settings": {}
+  },
+  "pairs": {
+   "type": "sil-pairs",
+   "settings": {
+    "t": "Make it a Duo"
+   }
+  }
+ },
+ "order": [
+  "main",
+  "pairs"
+ ]
+}

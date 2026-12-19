@@ -1,0 +1,54 @@
+{
+ "sections": {
+  "main": {
+   "type": "sil-collection",
+   "settings": {},
+   "blocks": {
+    "tile1": {
+     "type": "tile",
+     "settings": {
+      "after": 4,
+      "asset": "cs-ed-firm.webp",
+      "t": "Firm control, front closure",
+      "p": "Two fajas with three hook positions.",
+      "url": "/collections/fajas-firm-control"
+     }
+    },
+    "tile2": {
+     "type": "tile",
+     "settings": {
+      "after": 6,
+      "asset": "cs-ed-backless.webp",
+      "t": "The back is the point",
+      "p": "Open to the waist, held by two fine straps.",
+      "url": "/products/backless-sculpt-bodysuit"
+     }
+    },
+    "tile3": {
+     "type": "tile",
+     "settings": {
+      "after": 11,
+      "one": true,
+      "asset": "cs-ed-studio.webp",
+      "t": "Open the 3D studio",
+      "p": "All eleven, side by side.",
+      "url": "/collections/curvesonnet?view=studio"
+     }
+    }
+   },
+   "block_order": [
+    "tile1",
+    "tile2",
+    "tile3"
+   ]
+  },
+  "fit": {
+   "type": "sil-fit",
+   "settings": {}
+  }
+ },
+ "order": [
+  "main",
+  "fit"
+ ]
+}

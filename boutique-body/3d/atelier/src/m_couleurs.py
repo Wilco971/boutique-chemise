@@ -5,7 +5,7 @@ s2l=lambda c: np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4); l2s=lambda c: n
 hx=lambda h: np.array([int(h[i:i+2],16) for i in(1,3,5)])/255.; xh=lambda v:'#'+''.join('%02X'%int(round(float(np.clip(x,0,1))*255)) for x in v)
 HEROS={'Black':'noir','Cocoa':'cocoa','Jasper':'jasper','Khaki':'khaki'}
 WEB0=dict(noir=('#1B1A1D','#2B2526','#1D1C1F','#201F23','#1B1A1D','#18171A'),cocoa=('#5B3A33','#64403A','#5D3C35','#65423B','#5A3932','#5E3F38'),jasper=('#855F50','#8E6758','#876152','#906A5B','#835D4F','#8C6859'),khaki=('#C9A58C','#D3AD94','#CBA88F','#D2B19A','#C7A38A','#D0B29D'))
-CIBLES={'Red':'#B3122B','White':'#EDEAE6','Espresso':'#42241D','Cappuccino':'#AC7350','Skin':'#D0AE93','Coffee':'#6B432F','Clay':'#DCB38E','Ivory':'#EFE7DC'}
+CIBLES={'Red':'#B3122B','White':'#DCD9D4','Espresso':'#42241D','Cappuccino':'#AC7350','Skin':'#D0AE93','Coffee':'#6B432F','Clay':'#DCB38E','Ivory':'#EFE7DC'}
 NOMS=('plein','leger','biais','bretelle','ourlet','boucle')
 def teintes(nom):
     """six teintes web (sRGB) d'un coloris"""

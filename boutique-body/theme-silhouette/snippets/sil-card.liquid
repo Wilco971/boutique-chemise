@@ -5,7 +5,8 @@
 {%- capture def -%}{%- render 'sil-default-shade', mod: mk -%}{%- endcapture -%}
 {%- if shade != blank -%}{%- assign def = shade -%}{%- endif -%}
 {%- capture nom -%}{%- render 'sil-name', product: product -%}{%- endcapture -%}
-<article class="card" data-card data-sizes="|{% for v in os.values %}{{ v | handleize }}|{% endfor %}" data-shades="|{% for v in oc.values %}{{ v | handleize }}|{% endfor %}" data-price="{{ product.price }}">
+{%- case mk -%}{%- when 'midthigh', 'strong', 'highback', 'firm', 'fullbody' -%}{%- assign cut = 'thigh' -%}{%- when 'thong', 'plunge', 'backless' -%}{%- assign cut = 'thong' -%}{%- when 'brief' -%}{%- assign cut = 'brief' -%}{%- when 'boyshort' -%}{%- assign cut = 'boyshort' -%}{%- else -%}{%- assign cut = 'waist' -%}{%- endcase -%}
+<article class="card" data-card data-cut="{{ cut }}" data-sizes="|{% for v in os.values %}{{ v | handleize }}|{% endfor %}" data-shades="|{% for v in oc.values %}{{ v | handleize }}|{% endfor %}" data-price="{{ product.price }}">
   <a class="card__m" href="{{ product.url }}" aria-label="{{ product.title | escape }}" data-turn="{% if mk != blank %}{{ 'cs-turn-' | append: mk | append: '.webp' | asset_url }}{% endif %}" style="view-transition-name:p-{{ product.handle }}{{ vt }}">
     {%- if mk != blank -%}
       {%- assign f = 'cs-' | append: mk | append: '-' | append: def -%}

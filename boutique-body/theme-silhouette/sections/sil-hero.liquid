@@ -1,7 +1,7 @@
 {%- assign p = all_products[section.settings.product] -%}{%- capture mk -%}{%- render 'sil-model', handle: section.settings.product -%}{%- endcapture -%}
 <section class="hero" aria-label="{{ shop.name | escape }}"><div class="hero__p">
   <div class="hero__w" aria-hidden="true"><span style="--o:1">{{ section.settings.w1 }}</span><span>{{ section.settings.w2 }}</span><span>{{ section.settings.w3 }}</span></div>
-  <div class="hero__c" data-model="{{ 'cs3d-' | append: mk | append: '.glb' | asset_url }}" data-shade="{{ section.settings.shade }}"><img class="hero__poster" src="{{ 'cs-hero-poster.webp' | asset_url }}" alt="{{ p.title | escape }} in {{ section.settings.shade }}, three-quarter view" width="1200" height="1500" fetchpriority="high"></div>
+  <div class="hero__c" data-model="{{ 'cs3d-' | append: mk | append: '.glb' | asset_url }}" data-shade="{{ section.settings.shade }}"><picture><source media="(max-width:749px)" srcset="{{ 'cs-hero-poster-m.webp' | asset_url }}"><img class="hero__poster" src="{{ 'cs-hero-poster.webp' | asset_url }}" alt="{{ p.title | escape }}, {{ section.settings.shade }}" width="1440" height="1800" fetchpriority="high"></picture></div>
   <div class="act" style="--o:1"><h1>{{ section.settings.t1 }}</h1><p>{{ section.settings.p1 }}</p><a class="btn" href="{{ section.settings.u1 }}">{{ section.settings.l1 }}{% render 'sil-icon', i: 'arrow' %}</a></div>
   <div class="act act--r"><h2>{{ section.settings.t2 }}</h2><p>{{ section.settings.p2 }}</p></div>
   <div class="act"><h2>{{ section.settings.t3 }}</h2><p>{{ section.settings.p3 }}</p></div>

@@ -1,0 +1,42 @@
+{%- liquid
+  assign free = settings.free_ship | times: 100 | round
+  assign solo = settings.p_solo | times: 100 | round
+  assign duo = settings.p_duo | times: 100 | round
+  assign trio = settings.p_trio | times: 100 | round
+  assign n = 0
+  assign lead = null
+  for l in cart.items
+    if l.original_price == solo
+      assign n = n | plus: l.quantity
+      if lead == null
+        assign lead = l
+      endif
+    endif
+  endfor
+-%}
+<dialog class="pan" id="bag" aria-label="{{ 'bag.title' | t }}"><div class="dr">
+  <div class="dr__h"><h2>{{ 'bag.title' | t }}</h2><button class="ic" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'sil-icon', i: 'close' %}</button></div>
+  <div class="dr__f">{%- if cart.item_count > 0 -%}{%- if cart.total_price >= free -%}{{ 'bag.free_ok' | t }}<i style="--p:100%"></i>{%- else -%}{%- assign left = free | minus: cart.total_price | money -%}{{ 'bag.free_left' | t: amount: left }}<i style="--p:{{ cart.total_price | times: 100 | divided_by: free }}%"></i>{%- endif -%}{%- endif -%}</div>
+  <div class="dr__b">
+  {%- if cart.item_count == 0 -%}
+    <div class="emp"><h3 style="font-size:22px">{{ 'bag.empty' | t }}</h3><p>{{ 'bag.empty_text' | t }}</p><a class="btn" href="{{ section.settings.shop | default: routes.all_products_collection_url }}">{{ 'bag.shop' | t }}{% render 'sil-icon', i: 'arrow' %}</a></div>
+  {%- else -%}
+    {%- for l in cart.items -%}{%- render 'sil-line', l: l -%}{%- endfor -%}
+    {%- if lead != null and n < 3 -%}
+      {%- assign p = lead.product -%}
+      {%- assign szi = 0 -%}{%- for o in p.options_with_values -%}{%- if o.name contains 'Size' -%}{%- assign szi = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+      {%- assign sz = lead.variant.options[szi] -%}
+      <div class="nud">
+        {%- if n == 1 -%}{%- assign two = solo | times: 2 | minus: duo | money -%}{%- assign dp = duo | money -%}<b>{{ 'bag.duo_t' | t: price: dp }}</b><p>{{ 'bag.duo_p' | t: save: two }}</p>
+        {%- else -%}{%- assign tp = trio | money -%}{%- assign three = solo | times: 3 | minus: trio | money -%}<b>{{ 'bag.trio_t' | t: price: tp }}</b><p>{{ 'bag.trio_p' | t: save: three }}</p>{%- endif -%}
+        {%- capture mk -%}{%- render 'sil-model', handle: p.handle -%}{%- endcapture -%}
+        <div class="nud__p">{%- for v in p.variants -%}{%- if v.options[szi] == sz and v.id != lead.variant_id and v.available -%}{%- assign c = v.options | join: '|' | remove: sz | remove: '|' -%}<button type="button" data-add="{{ v.id }}"><img src="{{ 'cs-' | append: mk | append: '-' | append: c | handleize | append: '-front.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy"><span>{{ c }}</span></button>{%- endif -%}{%- endfor -%}</div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+  </div>
+  {%- if cart.item_count > 0 -%}{%- render 'sil-totals', cart: cart, view: true -%}{%- endif -%}
+</div></dialog>
+{% schema %}
+{"name":"Bag drawer","settings":[{"type":"url","id":"shop","label":"Link shown when the bag is empty"}]}
+{% endschema %}

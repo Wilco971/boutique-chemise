@@ -1,0 +1,129 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "CurveSonnet The Silhouette",
+    "theme_version": "2.0.0",
+    "theme_author": "CurveSonnet",
+    "theme_documentation_url": "https://curvesonnet.com",
+    "theme_support_url": "https://curvesonnet.com/pages/contact"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "c_studio",
+        "label": "Studio beige: background of the site and of every render",
+        "default": "#E7DFD5",
+        "info": "Keep the same value as the studio renders, or their edges will show."
+      },
+      {
+        "type": "color",
+        "id": "c_ivory",
+        "label": "Ivory: panels",
+        "default": "#F7F1E9"
+      },
+      {
+        "type": "color",
+        "id": "c_cream",
+        "label": "Cream: highlights",
+        "default": "#F4E3D6"
+      },
+      {
+        "type": "color",
+        "id": "c_tan",
+        "label": "Tan: badges",
+        "default": "#BD8869"
+      },
+      {
+        "type": "color",
+        "id": "c_brown",
+        "label": "Brown: accents",
+        "default": "#59352B"
+      },
+      {
+        "type": "color",
+        "id": "c_ink",
+        "label": "Dark brown: text and buttons",
+        "default": "#311F19"
+      },
+      {
+        "type": "color",
+        "id": "c_black",
+        "label": "Black",
+        "default": "#111111"
+      }
+    ]
+  },
+  {
+    "name": "Before launch",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "prelaunch",
+        "label": "Preview mode: the bag works, checkout stays closed",
+        "default": true,
+        "info": "Turn off only when shipping zones, discounts, taxes and payments have been tested."
+      },
+      {
+        "type": "checkbox",
+        "id": "noindex",
+        "label": "Hide the store from search engines",
+        "default": true,
+        "info": "Turn off on launch day."
+      }
+    ]
+  },
+  {
+    "name": "Offers",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "These prices are displayed by the theme. The matching automatic discounts must exist in Shopify, under Discounts, or the bag will show another total."
+      },
+      {
+        "type": "text",
+        "id": "p_solo",
+        "label": "Solo price",
+        "default": "39.99"
+      },
+      {
+        "type": "text",
+        "id": "p_cmp",
+        "label": "Solo price before reduction",
+        "default": "54.99"
+      },
+      {
+        "type": "text",
+        "id": "p_duo",
+        "label": "Duo price",
+        "default": "69.99"
+      },
+      {
+        "type": "text",
+        "id": "p_trio",
+        "label": "Trio price",
+        "default": "94.99"
+      },
+      {
+        "type": "text",
+        "id": "tag_duo",
+        "label": "Duo badge",
+        "default": "MOST POPULAR"
+      },
+      {
+        "type": "text",
+        "id": "tag_trio",
+        "label": "Trio badge",
+        "default": "BEST VALUE"
+      },
+      {
+        "type": "text",
+        "id": "free_ship",
+        "label": "Free shipping from",
+        "default": "69.99",
+        "info": "Must match the free shipping rate in Shopify, under Shipping and delivery."
+      }
+    ]
+  }
+]

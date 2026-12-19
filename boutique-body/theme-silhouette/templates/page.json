@@ -1,0 +1,118 @@
+{
+ "sections": {
+  "main": {
+   "type": "sil-page",
+   "settings": {},
+   "blocks": {
+    "part1": {
+     "type": "part",
+     "settings": {
+      "page": "size-guide",
+      "t": "Waist",
+      "p": "<p>The narrowest part, usually just above the navel. Breathe out first.</p>"
+     }
+    },
+    "part2": {
+     "type": "part",
+     "settings": {
+      "page": "size-guide",
+      "t": "Hips",
+      "p": "<p>The fullest part of the seat, feet together. Check the tape in a mirror.</p>"
+     }
+    },
+    "part3": {
+     "type": "part",
+     "settings": {
+      "page": "size-guide",
+      "t": "Bust",
+      "p": "<p>The fullest part, arms down, over a bra with no padding.</p>"
+     }
+    },
+    "part4": {
+     "type": "part",
+     "settings": {
+      "page": "story",
+      "t": "Start with the outfit",
+      "p": "<p>The low-back dress you keep reaching for. The soft knit you wear to work. We started with the clothes in your closet and asked what you would want underneath.</p>",
+      "asset": "cs-backless-espresso-back.webp"
+     }
+    },
+    "part5": {
+     "type": "part",
+     "settings": {
+      "page": "story",
+      "t": "You should be able to see the back",
+      "p": "<p>Most shapewear is sold from the front. We rebuilt every CurveSonnet bodysuit in 3D from its photos, so you can turn it, get close to a seam and change the shade before you order.</p>",
+      "asset": "cs-midthigh-cocoa-back.webp",
+      "l": "Open the 3D studio",
+      "u": "/collections/curvesonnet?view=studio"
+     }
+    },
+    "part6": {
+     "type": "part",
+     "settings": {
+      "page": "story",
+      "t": "One table, XS to 5XL",
+      "p": "<p>Every size is listed with its bust, waist and hip measurements, and every size of a style costs the same.</p>",
+      "asset": "cs-strong-cocoa-angle.webp",
+      "l": "Find my size",
+      "u": "/pages/size-guide"
+     }
+    },
+    "part7": {
+     "type": "part",
+     "settings": {
+      "page": "story",
+      "t": "What it does, and what it does not",
+      "p": "<p>Shapewear smooths and supports while you wear it. It does not change your weight or your body, and you will not read here that it does.</p>",
+      "asset": "cs-brief-jasper-angle.webp",
+      "l": "Shop the collection",
+      "u": "/collections/curvesonnet"
+     }
+    },
+    "part8": {
+     "type": "part",
+     "settings": {
+      "page": "creators",
+      "t": "Show us how you get dressed",
+      "p": "<p>We are preparing a U.S. affiliate program for adult creators who wear XS to 5XL and want to share honest fit notes.</p>",
+      "asset": "cs-plunge-brown-leopard-angle.webp"
+     }
+    },
+    "part9": {
+     "type": "part",
+     "settings": {
+      "page": "creators",
+      "t": "What to film",
+      "p": "<p>Pick an outfit. Show the back, walk, sit down and tell us what you noticed. Keep the light, the angle and your posture the same, and skip body filters. Criticism is welcome.</p>",
+      "asset": "cs-midthigh-jasper-angle.webp"
+     }
+    },
+    "part10": {
+     "type": "part",
+     "settings": {
+      "page": "creators",
+      "t": "How it works",
+      "p": "<p>We agree in writing on samples, commission, payment dates and content rights before you commit. Gifts and commissions are disclosed in the video and in the caption.</p><p>Applications will open after sample testing.</p>",
+      "asset": "cs-highback-cappuccino-angle.webp"
+     }
+    }
+   },
+   "block_order": [
+    "part1",
+    "part2",
+    "part3",
+    "part4",
+    "part5",
+    "part6",
+    "part7",
+    "part8",
+    "part9",
+    "part10"
+   ]
+  }
+ },
+ "order": [
+  "main"
+ ]
+}
