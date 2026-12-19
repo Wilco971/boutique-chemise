@@ -1,0 +1,9 @@
+<div class="block wrap"><h1>{{ collection.title | escape }}</h1>
+
+  {% paginate collection.products by 24 %}<div class="gl-grid">{% for entry in collection.products %}{% assign cs_disc = 0 %}{% if entry.compare_at_price_min > entry.price_min %}{% assign cs_disc = entry.compare_at_price_min | minus: entry.price_min | times: 100.0 | divided_by: entry.compare_at_price_min | round %}{% endif %}<a class="gl-card" href="{{ entry.url }}">
+  <span class="gl-img">{% if entry.featured_image %}{{ entry.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% endif %}{% if cs_disc > 0 %}<span class="gl-badge">-{{ cs_disc }}%</span>{% endif %}<span class="gl-arrow" aria-hidden="true">›</span></span>
+  <span class="gl-brand">CurveSonnet</span>
+  <span class="gl-name">{{ entry.title | escape }}</span>
+  <span class="gl-price">{% if cs_disc > 0 %}<del>{{ entry.compare_at_price_min | money }}</del><span class="gl-sale">{{ entry.price_min | money }}</span>{% else %}{{ entry.price_min | money }}{% endif %}</span></a>
+  {% else %}<a class="under" href="{{ routes.root_url }}#collection">See both styles</a>{% endfor %}</div>
+  {{ paginate | default_pagination }}{% endpaginate %}</div>

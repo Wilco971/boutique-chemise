@@ -1,0 +1,3 @@
+<article class="block narrow prose"><h1>{{ product.title | escape }}</h1>
+{% if product.featured_image %}{{ product.featured_image | image_url: width: 900 | image_tag }}{% endif %}
+{{ product.description }}<p>Out of stock</p></article>

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "CurveSonnet",
+    "theme_version": "1.0.0",
+    "theme_author": "CurveSonnet",
+    "theme_documentation_url": "https://github.com/Wilco971/boutique-chemise/tree/site-body-astra/boutique-body/shopify",
+    "theme_support_url": "https://github.com/Wilco971/boutique-chemise/issues"
+  },
+  {
+    "name": "CurveSonnet",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "prelaunch",
+        "label": "Private preview and local bag",
+        "default": true,
+        "info": "Leave on until stock, policies, taxes and payments are verified. Enable Shopify password protection separately."
+      },
+      {
+        "type": "checkbox",
+        "id": "pair_ready",
+        "label": "Pair discount verified",
+        "default": false,
+        "info": "Activate only after verifying the $69.99 pair in Shopify checkout."
+      },
+      {
+        "type": "checkbox",
+        "id": "show_offer",
+        "label": "Show price breakdown and extra style",
+        "default": false,
+        "info": "Optional purchase section on the product page."
+      },
+      {
+        "type": "checkbox",
+        "id": "pair_popular",
+        "label": "Label the pair Most Popular",
+        "default": false,
+        "info": "Requires supporting sales data."
+      },
+      {
+        "type": "checkbox",
+        "id": "tints",
+        "label": "Adjust background to shade",
+        "default": false,
+        "info": "Optional additional page tones. The original storefront keeps the background fixed."
+      },
+      {
+        "type": "checkbox",
+        "id": "use_three",
+        "label": "Three.js 3D studio",
+        "default": true,
+        "info": "Uses the original garment geometry. WebGL 1 and static views remain available."
+      }
+    ]
+  }
+]

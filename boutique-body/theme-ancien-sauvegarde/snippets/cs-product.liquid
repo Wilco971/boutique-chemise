@@ -1,0 +1,196 @@
+{% assign cs_product_variant = product.selected_or_first_available_variant %}
+{% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <a href="{{ routes.root_url }}#collection">Shop</a> / {{ product.title | escape }}</nav>
+  <div class="product">
+    <section class="gallery" aria-label="Product images">
+      <div class="stage" data-cs-gallery>
+        {% assign cs_media_count = 0 %}
+        {% for media in product.media %}
+          {% if media.media_type == 'image' or media.media_type == 'video' or media.media_type == 'external_video' %}
+            {% assign cs_media_count = cs_media_count | plus: 1 %}
+            <figure class="frame" {% if cs_media_count > 1 %}hidden{% endif %}>
+              {% if media.media_type == 'image' %}
+                {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+              {% else %}
+                {{ media | media_tag: image_size: '1100x', controls: true, autoplay: false, loop: false, preload: 'metadata' }}
+              {% endif %}
+              {% if cs_media_count == 1 and media.media_type == 'image' %}<span class="promise-chip">Sculpt. Smooth. Shine.</span>{% endif %}{% if media.alt != blank %}<figcaption>{{ media.alt | escape }}</figcaption>{% endif %}
+            </figure>
+          {% endif %}
+        {% endfor %}
+        {% if cs_media_count == 0 %}<div class="frame pending"><h3>Product photography coming soon</h3><p>We are preparing the approved product images for this style.</p></div>{% endif %}
+        {% if cs_media_count > 1 %}<div class="arrows"><button type="button" class="tool" data-cs-step="-1" aria-label="Previous media">←</button><button type="button" class="tool" data-cs-step="1" aria-label="Next media">→</button></div>{% endif %}
+      </div>
+      {% if cs_media_count > 1 %}<div class="thumbs" role="group" aria-label="Select product media">{% assign cs_thumb_index = 0 %}{% for media in product.media %}{% if media.media_type == 'image' or media.media_type == 'video' or media.media_type == 'external_video' %}<button type="button" data-cs-slide="{{ cs_thumb_index }}" aria-label="View media {{ cs_thumb_index | plus: 1 }}" aria-pressed="{% if cs_thumb_index == 0 %}true{% else %}false{% endif %}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{% if media.media_type != 'image' %}<span class="thumb-play" aria-hidden="true">▶</span>{% endif %}</button>{% assign cs_thumb_index = cs_thumb_index | plus: 1 %}{% endif %}{% endfor %}</div>{% endif %}
+    </section>
+    <section class="buy" id="buy">
+      <p class="pdp-brand">CurveSonnet</p>
+      <a class="rating" href="#reviews"><!-- Start of Judge.me code --><span class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}'>{{ product.metafields.judgeme.badge }}</span><!-- End of Judge.me code --></a>
+      <h1>{{ product.title | escape }}</h1>
+{% case product.handle %}{% when 'backless-sculpt-bodysuit' or 'high-back-sculpt-bodysuit' or 'the-backless-bodysuit-pair-of-2' or 'the-high-back-bodysuit-pair-of-2' or 'sculpt-waist-cincher-trainer' %}{% assign cs_support = 'Firm Control' %}{% when 'sculpt-fajas-body-shaper-firm-control' %}{% assign cs_support = 'Strong Compression' %}{% when 'sculpt-fajas-full-body-shaper-bodysuit' %}{% assign cs_support = 'Maximum Control' %}{% when 'sculpt-strong-support-mid-thigh-bodysuit' or 'sculpt-seamless-plunge-thong-bodysuit' %}{% assign cs_support = 'Strong Support' %}{% when 'sculpt-seamless-boyshort-bodysuit' %}{% assign cs_support = 'Smoothing Support' %}{% else %}{% assign cs_support = 'Sculpting Support' %}{% endcase %}{% if cs_support != blank %}<p class="support"><span class="tag">{{ cs_support }}</span></p>{% endif %}<p class="pdp-desc-link"><a class="under" href="#details">Full description &amp; details</a></p>
+      {% if product.price > 0 %}<div class="price">{{ cs_product_variant.price | money }}{% if cs_product_variant.compare_at_price > cs_product_variant.price %}<del>{{ cs_product_variant.compare_at_price | money }}</del><span>Save {{ cs_product_variant.compare_at_price | minus: cs_product_variant.price | money }}</span>{% endif %}</div><p class="welcome">Take 10% off with code <b>WELCOME10</b></p>{% else %}<div class="price">Price to be confirmed</div>{% endif %}
+      {% if product.description != blank %}<div class="desc">{{ product.description }}</div>{% else %}<p class="desc">Product details are being finalized. We will add confirmed fit, fabric and care information before launch.</p>{% endif %}
+      {% if product.price > 0 %}
+        {% assign cs_unit = cs_product_variant.price %}
+        {% assign cs_duo = cs_unit | times: 2 %}
+        {% assign cs_trio = cs_unit | times: 3 %}
+        {% assign cs_duo_save = 0 %}
+        {% assign cs_trio_save = 0 %}
+        {% if cs_unit == 3999 %}{% assign cs_duo = 6999 %}{% assign cs_trio = 9499 %}{% assign cs_duo_save = cs_unit | times: 2 | minus: cs_duo %}{% assign cs_trio_save = cs_unit | times: 3 | minus: cs_trio %}{% endif %}
+        <fieldset><legend>Choose your offer</legend>
+          <label class="offer"><input type="radio" name="cs-pack-{{ product.id }}" value="1" checked><b>Single</b><strong>{{ cs_unit | money }}</strong></label>
+          <label class="offer"><input type="radio" name="cs-pack-{{ product.id }}" value="2"><span><b>Duo</b> <span class="tag">MOST POPULAR</span>{% if cs_duo_save > 0 %}<small>Save {{ cs_duo_save | money }} vs two singles</small>{% else %}<small>Two pieces — {{ cs_unit | money }} each</small>{% endif %}</span><strong>{{ cs_duo | money }}</strong></label>
+          <label class="offer"><input type="radio" name="cs-pack-{{ product.id }}" value="3"><span><b>Trio</b> <span class="tag">BEST VALUE</span>{% if cs_trio_save > 0 %}<small>Save {{ cs_trio_save | money }} vs three singles</small>{% else %}<small>Three pieces — {{ cs_unit | money }} each</small>{% endif %}</span><strong>{{ cs_trio | money }}</strong></label>
+        </fieldset>
+      {% endif %}
+      {% unless product.has_only_default_variant %}
+        <form class="cs-dynamic-form" data-cs-product-form="{{ product.id }}">
+          {% for option in product.options_with_values %}
+            <div class="color-group"><label for="cs-option-{{ product.id }}-{{ forloop.index0 }}"><b>{{ option.name | escape }}</b> <span class="cs-opt-label" data-cs-opt-label="{{ forloop.index0 }}"></span></label>
+              <div class="cs-opt-btns" data-cs-opt-btns="{{ forloop.index0 }}"></div>
+              <select class="cs-native-hidden" id="cs-option-{{ product.id }}-{{ forloop.index0 }}" data-cs-option="{{ forloop.index0 }}">{% for value in option.values %}<option value="{{ value | escape }}" {% if option.selected_value == value %}selected{% endif %}>{{ value | escape }}</option>{% endfor %}</select>
+            </div>
+          {% endfor %}
+          <input type="hidden" name="id" value="{{ cs_product_variant.id }}" data-cs-variant-id>
+          <script type="application/json" data-cs-variants>{{ product.variants | json }}</script>
+          <p class="fine" data-cs-variant-status aria-live="polite">Choose your options.</p>
+        </form>
+      {% else %}
+        <p class="fine">Size and shade options are being finalized for this style.</p>
+      {% endunless %}
+      <div class="row"><b>Size &amp; fit</b><a class="under" href="{{ cs_size_guide }}">Size guide</a></div>
+<p class="fine">Between sizes? Size up — our sculpting fit runs snug. Measurements for every size are in the size guide.</p>
+      {% assign cs_benefits = product.metafields.custom.benefits.value %}
+      {% if cs_benefits != blank %}<ul class="checks">{% for benefit in cs_benefits %}<li>{{ benefit | escape }}</li>{% endfor %}</ul>{% endif %}
+      <button type="button" class="btn add" disabled aria-disabled="true">Preview only · Checkout closed</button>
+      <div class="payicons"><span class="pay-row" role="img" aria-label="We accept Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay and Shop Pay">{{ 'visa' | payment_type_svg_tag: class: 'payicon' }}{{ 'mastercard' | payment_type_svg_tag: class: 'payicon' }}{{ 'american_express' | payment_type_svg_tag: class: 'payicon' }}{{ 'paypal' | payment_type_svg_tag: class: 'payicon' }}{{ 'apple_pay' | payment_type_svg_tag: class: 'payicon' }}{{ 'google_pay' | payment_type_svg_tag: class: 'payicon' }}{{ 'shop_pay' | payment_type_svg_tag: class: 'payicon' }}</span><span class="pay-note"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Secure checkout by Shopify</span></div>
+      <p class="notice">No orders are accepted and no stock is reserved during this preview.</p>
+      <a class="protection" href="{{ cs_shipping }}#returns"><span><b>60-Day Fit Guarantee</b> — free size exchange</span></a>
+    </section>
+  </div>
+  <section class="block narrow" id="benefits"><p class="eyebrow">01 / The feel</p><h2>Designed around <em>your fit.</em></h2>{% if product.description != blank %}{{ product.description }}{% else %}<p>Confirmed product benefits will be added before launch.</p>{% endif %}</section>
+  <section class="block narrow" id="details"><p class="eyebrow">02 / Product details</p><h2>Details &amp; <em>composition</em></h2>{% if product.description contains '%' %}{{ product.description }}{% else %}<p>Fabric composition and care details will be shown here once confirmed for this style.</p>{% endif %}</section>
+  <section class="block narrow" id="size-guide"><p class="eyebrow">03 / Size &amp; fit</p><h2>Find your <em>fit.</em></h2><p>Choose only from the sizes listed in the product selector, and match your bust, waist and hip measurements in the size guide.</p><a class="under" href="{{ cs_size_guide }}">Open the size guide</a></section>
+<section class="block narrow" id="delivery"><p class="eyebrow">04 / Delivery &amp; returns</p><h2>Considered from <em>first wear.</em></h2><p>Orders are processed within 1 to 3 business days and shipped within the United States. Every order is covered by our 60-Day Fit Guarantee — free size exchange within 60 days, with free return shipping on exchanges.</p><a class="under" href="{{ cs_shipping }}">Shipping &amp; returns details</a></section>
+  <section class="block narrow" id="standard"><p class="eyebrow">The CurveSonnet standard</p><h2>Considered, <em>from the first stitch.</em></h2><ul class="checks authority">
+<li><b>Seamless knit.</b> Each style is knitted in one continuous panel that follows the waist — no side seams digging in.</li>
+<li><b>Partner atelier.</b> Our bodysuits are made with our partner atelier, to the measurements we publish below.</li>
+<li><b>Fit, in the open.</b> Bust, waist and hip measurements are published for every size, XS to 5XL — no guessing.</li>
+<li><b>60-Day Fit Guarantee.</b> Free size exchange or refund within 60 days, with free return shipping on exchanges.</li>
+</ul></section>
+<section class="block narrow" id="faq"><p class="eyebrow">05 / Questions</p><h2>Good to <em>know.</em></h2><details><summary>Which size should I choose?</summary><p>Match your bust, waist and hip measurements in our size guide. Between sizes? Size up — our sculpting fit runs snug. If the fit is still not right, size exchanges are free within 60 days.</p></details><details><summary>How should I care for my bodysuit?</summary><p>Follow the care label printed on your garment — it carries the exact washing instructions for this fabric.</p></details><details><summary>Can I exchange my size?</summary><p>Yes — every order is covered by our 60-Day Fit Guarantee. You can exchange your size for free within 60 days of ordering, with free return shipping on the exchange. Full conditions are on our Shipping &amp; Returns page.</p></details><details><summary>When will my order ship?</summary><p>Orders are processed within 1 to 3 business days. We ship within the United States; shipping costs and delivery estimates are calculated at checkout and shown in full before you pay.</p></details></section>
+  <section class="block narrow" id="reviews"><p class="eyebrow">06 / Community</p><h2>Reviews</h2><!-- Start of Judge.me code -->
+{% assign has_legacy = false %}
+{% if product.metafields.judgeme.widget.size > 20 %}
+{% assign has_legacy = true %}
+{% endif %}
+<div style='clear:both'></div>
+<div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>
+{% if has_legacy %}
+<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>
+{% endif %}
+</div>
+{% if product.metafields.judgeme.review_widget_data %}
+<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>
+{% endif %}
+<!-- End of Judge.me code --></section>
+<section class="block" id="rotation"><p class="eyebrow">07 / Keep exploring</p><h2>Complete your <em>rotation.</em></h2>{% assign cs_rot_1 = all_products['sculpt-seamless-mid-thigh-bodysuit'] %}{% if product.handle == 'sculpt-seamless-mid-thigh-bodysuit' %}{% assign cs_rot_1 = all_products['backless-sculpt-bodysuit'] %}{% endif %}{% assign cs_rot_2 = all_products['high-back-sculpt-bodysuit'] %}{% if product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_rot_2 = all_products['sculpt-seamless-brief-bodysuit'] %}{% endif %}<div class="gl-grid">{% if cs_rot_1.url != blank %}<a class="gl-card" href="{{ cs_rot_1.url }}"><span class="gl-img">{% if cs_rot_1.featured_image %}{{ cs_rot_1.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% endif %}<span class="gl-arrow" aria-hidden="true">›</span></span><span class="gl-brand">CurveSonnet</span><span class="gl-name">{{ cs_rot_1.title | escape }}</span><span class="gl-price">{{ cs_rot_1.price | money }}</span>{% if cs_rot_1.price == 3999 %}<span class="gl-pair">Build a pair — 2 for $69.99</span>{% endif %}</a>{% endif %}{% if cs_rot_2.url != blank %}<a class="gl-card" href="{{ cs_rot_2.url }}"><span class="gl-img">{% if cs_rot_2.featured_image %}{{ cs_rot_2.featured_image | image_url: width: 800 | image_tag: loading: 'lazy' }}{% endif %}<span class="gl-arrow" aria-hidden="true">›</span></span><span class="gl-brand">CurveSonnet</span><span class="gl-name">{{ cs_rot_2.title | escape }}</span><span class="gl-price">{{ cs_rot_2.price | money }}</span>{% if cs_rot_2.price == 3999 %}<span class="gl-pair">Build a pair — 2 for $69.99</span>{% endif %}</a>{% endif %}</div></section>
+</div>
+{% if product.price > 0 %}
+<div class="sticky-buy" data-cs-sticky hidden>
+  <div class="sb-info" aria-live="polite"></div>
+  <a class="btn" href="#buy">Select your fit</a>
+</div>
+<script>
+(function(){
+  var bar=document.querySelector('[data-cs-sticky]');
+  if(!bar)return;
+  var pid='{{ product.id }}';
+  var radios=Array.prototype.slice.call(document.querySelectorAll('input[name="cs-pack-'+pid+'"]'));
+  var form=document.querySelector('[data-cs-product-form="{{ product.id }}"]');
+  var variants=[];
+  if(form){var el=form.querySelector('[data-cs-variants]');if(el){try{variants=JSON.parse(el.textContent);}catch(e){}}}
+  var selects=form?Array.prototype.slice.call(form.querySelectorAll('[data-cs-option]')):[];
+  var SIZES=['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
+  var SHADES={'Black':'#211e1d','Espresso':'#59352b','Cappuccino':'#bd8869'};
+  var NAMES={'1':'Single','2':'Duo','3':'Trio'};
+  function money(c){return '$'+(c/100).toFixed(2);}
+  function currentVariant(){
+    if(!variants.length)return null;
+    if(!selects.length)return variants[0];
+    var chosen=selects.map(function(s){return s.value;});
+    for(var i=0;i<variants.length;i++){var v=variants[i];if(v.options.every(function(val,j){return val===chosen[j];}))return v;}
+    return variants[0];
+  }
+  function packPrice(unit,qty){
+    if(unit===3999){return qty===2?6999:(qty===3?9499:unit);}
+    return unit*qty;
+  }
+  function update(){
+    var v=currentVariant();
+    var unit=v?v.price:{{ cs_unit }};
+    var checked=radios.filter(function(r){return r.checked;})[0]||radios[0];
+    var qty=checked?parseInt(checked.value,10)||1:1;
+    var total=packPrice(unit,qty);
+    var save=qty*unit-total;
+    var size='';
+    selects.forEach(function(sel){
+      var vals=Array.prototype.map.call(sel.options,function(o){return o.value;});
+      if(vals.some(function(x){return SIZES.indexOf(x)>-1;}))size=sel.value;
+    });
+    bar.querySelector('.sb-info').innerHTML='<b>'+(NAMES[String(qty)]||('x'+qty))+'</b>'+(size?' &middot; Size '+size:'')+' &middot; '+money(total)+(save>0?' &middot; <span class="sb-save">You save '+money(save)+'</span>':'');
+  }
+  radios.forEach(function(r){r.addEventListener('change',update);});
+  selects.forEach(function(sel){sel.addEventListener('change',update);});
+  /* Pastilles tailles / couleurs facon modele (les selects natifs restent la source de verite) */
+  document.querySelectorAll('[data-cs-opt-btns]').forEach(function(box){
+    var idx=parseInt(box.getAttribute('data-cs-opt-btns'),10);
+    var sel=selects[idx];
+    if(!sel)return;
+    var label=document.querySelector('[data-cs-opt-label="'+idx+'"]');
+    var isSize=Array.prototype.some.call(sel.options,function(o){return SIZES.indexOf(o.value)>-1;});
+    Array.prototype.forEach.call(sel.options,function(opt){
+      var b=document.createElement('button');
+      b.type='button';
+      if(isSize){b.className='cs-pill';b.textContent=opt.value;}
+      else{
+        b.className='cs-swatch';b.setAttribute('aria-label',opt.value);b.title=opt.value;
+        var i=document.createElement('i');i.style.setProperty('--sw',SHADES[opt.value]||'#a89a8d');b.appendChild(i);
+      }
+      b.setAttribute('aria-pressed',String(opt.value===sel.value));
+      b.addEventListener('click',function(){
+        sel.value=opt.value;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+      });
+      box.appendChild(b);
+    });
+    function sync(){
+      Array.prototype.forEach.call(box.children,function(b,i){
+        b.setAttribute('aria-pressed',String(sel.options[i]&&sel.options[i].value===sel.value));
+      });
+      if(label)label.textContent=': '+sel.value;
+    }
+    sel.addEventListener('change',sync);
+    sync();
+  });
+  update();
+  /* Affichage : des que la zone d'achat sort de l'ecran */
+  var buySec=document.getElementById('buy');
+  document.body.classList.add('cs-has-sticky');
+  if('IntersectionObserver' in window&&buySec){
+    new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        var show=!e.isIntersecting&&window.scrollY>140;
+        bar.hidden=!show;
+        bar.classList.toggle('on',show);
+      });
+    },{rootMargin:'-70px 0px 0px 0px'}).observe(buySec);
+  }else{
+    bar.hidden=false;bar.classList.add('on');
+  }
+})();
+</script>
+{% endif %}

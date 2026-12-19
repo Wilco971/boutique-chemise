@@ -1,0 +1,6 @@
+{% capture cs_backless %}{% if all_products['backless-sculpt-bodysuit'].url != blank %}{{ all_products['backless-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
+{% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+<article class="block narrow prose"><h1>Contact us</h1>
+ <p>We’re getting ready to open. Our support address will be available before orders open.</p><h2>Fit questions</h2><p>Start with the <a class="" href="{{ cs_size_guide }}">size guide</a> to compare your measurements. For questions about coverage, see the <a class="" href="{{ cs_backless }}#faq">fit and care FAQs</a>.</p>
+ <h2>Orders and returns</h2><p>After launch, reply to your order confirmation with your order number and the item you need help with. Never include full card details. Read <a class="" href="{{ cs_shipping }}#returns">Shipping &amp; Returns</a> for eligibility.</p></article>
