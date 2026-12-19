@@ -6,6 +6,8 @@ CurveSonnet (curvesonnet.com) est une boutique Shopify américaine de bodys gain
 OBJECTIF
 Faire de CurveSonnet le plus beau site de vente de bodys au monde, au niveau de SKIMS (skims.com) — et au-dessus grâce à la 3D : les clientes doivent pouvoir voir chaque body en 3D, le faire tourner, zoomer, changer la couleur, comme si elles l'avaient en main.
 
+CE N'EST PAS UN SIMPLE AJOUT DE 3D SUR LE SITE ACTUEL : tu refais le site ENTIÈREMENT. Refonte complète de l'expérience, de la première à la dernière page — la 3D des bodys est le cœur du projet, mais tout le reste du site est à remodeler autour : design, parcours d'achat, animations, sections éditoriales. Rien de l'ancien thème ne doit limiter le résultat final.
+
 PARTIE 1 — LES BODYS EN 3D DANS BLENDER (le cœur du projet)
 Utilise le pack de skills « blender-skills » (EL4CTEO/blender-skills, installé pour toi : blender-core, scene-setup, asset-qa) pour piloter Blender proprement, et le skill asset-qa pour contrôler chaque modèle avant livraison.
 
@@ -20,10 +22,13 @@ Pour chaque modèle 3D, livre :
 - des rendus fixes (face, dos, trois-quarts) sur le fond studio officiel de la marque : beige uniforme #E7DFD5, lumière douce venant de l'avant-gauche — JAMAIS de fond blanc, jamais un autre fond ;
 - le body présenté sur une forme féminine aux formes généreuses (morphologie type NikeSKIMS), peau et rendu photoréalistes, présentation élégante et publiable partout.
 
-PARTIE 2 — LE SITE
-Intègre la 3D dans le thème Shopify doublon :
+PARTIE 2 — LE SITE : REFONTE COMPLÈTE
+Remodèle le thème Shopify doublon de fond en comble (ne touche jamais au thème en ligne) :
 - Fiche produit : visionneuse 3D interactive en premier média (tourner, zoomer, changer la couleur), suivie des photos et rendus ; le reste suit le gabarit maison : étoiles + nombre d'avis au-dessus du titre, prix barré (39,99 $ au lieu de 54,99 $), guide de tailles ultra simple XS–5XL, badges essai/retours/livraison, bénéfices à icônes, lots Solo / Duo « MOST POPULAR » 69,99 $ / Trio « BEST VALUE » 94,99 $, FAQ en accordéon, cross-sell avec badge SAVE.
 - Page d'accueil : le body héros en 3D qui réagit au scroll et à la souris, grille produits façon Galeries Lafayette, niveau visuel SKIMS.
+- Pages collections : présentation éditoriale des modèles, filtres par taille et par couleur, cartes produits avec aperçu 3D ou rendu au survol.
+- Parcours d'achat complet : navigation repensée, panier coulissant avec les lots mis en avant, pages de confiance (livraison, retours, guide des tailles) au même niveau visuel.
+- Finition partout : animations et transitions soignées, micro-interactions, chargement rapide, expérience mobile irréprochable — c'est là que se joue le « meilleur site de vente de bodys au monde », pas seulement dans la 3D.
 - Pied de page standard de la marque : bloc logo The Silhouette + positionnement + badges de confiance, colonnes de liens, appel à l'action, colonne Légal, ligne « Secure checkout by Shopify » + badges de paiement, barre ©.
 - Textes en anglais (marché américain), prix en dollars, aucun nom de fournisseur nulle part, aucune promesse d'amincissement ou de perte de poids (conformité FTC), aucun faux avis (les avis Judge.me/Loox restent à zéro tant qu'il n'y a pas de vraies clientes).
 

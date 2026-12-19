@@ -1,0 +1,5 @@
+ADDITIF À LA MISSION EN COURS — CurveSonnet (à prendre en compte tout de suite)
+
+Précision importante sur l'ampleur de la mission : il ne s'agit pas seulement de modéliser les bodys en 3D et de les poser sur le site actuel. Tu dois REMODELER LE SITE ENTIÈREMENT : refonte complète de l'expérience — page d'accueil immersive, pages collections, fiches produits, panier coulissant, navigation, animations et transitions, sections éditoriales — avec la 3D partout où elle sert la vente. Objectif assumé : le meilleur site de vente de bodys au monde, au niveau de SKIMS et au-dessus grâce à la 3D.
+
+Le reste de la mission ne change pas : le héros MT000459 en 3D d'abord (point de contrôle n°1, captures à faire valider avant de continuer), travail uniquement sur le thème doublon, rien de publié sans la validation de Wilco, fond studio #E7DFD5, gabarit de fiche produit et pied de page standard comme indiqué dans le prompt complet (version renforcée sur GitHub : dépôt boutique-chemise, dossier prompts).
