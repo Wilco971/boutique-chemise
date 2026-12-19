@@ -1,0 +1,10 @@
+query Controle($id: ID!, $first: Int!, $after: String) {
+  theme(id: $id) {
+    id name role processing processingFailed
+    files(first: $first, after: $after) {
+      nodes { filename size checksumMd5 }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+  onlineStore { passwordProtection { enabled } }
+}

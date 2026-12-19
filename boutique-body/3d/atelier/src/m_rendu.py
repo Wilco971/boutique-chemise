@@ -27,6 +27,7 @@ def rendre(nom,vues,H,spp):
             t=time.time(); c=scene.camera(v); scene.eclairer(v); q=bpy.context.scene; q.camera=c; q.render.resolution_x,q.render.resolution_y,q.render.resolution_percentage=W,H,100; b=cadre(c); exr(f,W,H,spp,c,b if i else None); open(OUT+'journal.txt','a').write(f'{nom} {col} {v} {time.time()-t:.0f}s\n'); np.save(f'{d}cadre_{v}.npy',np.array(b))
 def albedo(nom,vues,H):
     """couleur propre de l'imprimé vue par la caméra, sans lumière"""
+    if all(os.path.exists(f"{OUT}{nom}/a_{k.replace(' ','_')}_{v}.exr") for k in mc.COLORIS[nom] if k in mc.IMPRIMES for v in vues): return  # reprise : déjà fait
     import pickle,cv2,m_glb; d=OUT+nom+'/'; W=H*4//5; G,info=m_scene.build(nom,'Black',3,{}); s=bpy.context.scene; U=m_glb.uv_imprime(G); o=bpy.data.objects['Body_maille']; l=o.data.uv_layers.new(name='Imprime'); l.data.foreach_set('uv',U.reshape(-1).astype(np.float32))
     for q in bpy.data.objects:
         if q.type=='MESH' and not q.name.startswith('Body'): q.is_holdout=True
