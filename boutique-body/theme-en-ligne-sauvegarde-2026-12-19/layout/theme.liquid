@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-US"><head>
+{% assign cs_slug = template.name %}
+{% if template.name == 'index' and template.suffix != blank %}{% assign cs_slug = template.suffix %}
+{% elsif template.name == 'product' %}{% assign cs_slug = product.handle %}{% if product.handle == 'backless-sculpt-bodysuit' %}{% assign cs_slug = 'backless' %}{% elsif product.handle == 'high-back-sculpt-bodysuit' %}{% assign cs_slug = 'highback' %}{% endif %}
+{% elsif template.name == 'page' %}{% assign cs_slug = page.handle %}{% endif %}
+{% assign cs_index = routes.root_url %}
+{% capture cs_backless %}{% if all_products['backless-sculpt-bodysuit'].url != blank %}{{ all_products['backless-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=backless{% endif %}{% endcapture %}
+{% capture cs_highback %}{% if all_products['high-back-sculpt-bodysuit'].url != blank %}{{ all_products['high-back-sculpt-bodysuit'].url }}{% else %}{{ routes.root_url }}?view=highback{% endif %}{% endcapture %}
+{% capture cs_size_guide %}{% if pages['size-guide'].url != blank %}{{ pages['size-guide'].url }}{% else %}{{ routes.root_url }}?view=size-guide{% endif %}{% endcapture %}
+{% capture cs_story %}{% if pages['story'].url != blank %}{{ pages['story'].url }}{% else %}{{ routes.root_url }}?view=story{% endif %}{% endcapture %}
+{% capture cs_creators %}{% if pages['creators'].url != blank %}{{ pages['creators'].url }}{% else %}{{ routes.root_url }}?view=creators{% endif %}{% endcapture %}
+{% capture cs_contact %}{% if pages['contact'].url != blank %}{{ pages['contact'].url }}{% else %}{{ routes.root_url }}?view=contact{% endif %}{% endcapture %}
+{% capture cs_privacy %}{% if pages['privacy-policy'].url != blank %}{{ pages['privacy-policy'].url }}{% else %}{{ routes.root_url }}?view=privacy{% endif %}{% endcapture %}
+{% capture cs_terms %}{% if pages['terms-of-service'].url != blank %}{{ pages['terms-of-service'].url }}{% else %}{{ routes.root_url }}?view=terms{% endif %}{% endcapture %}
+{% capture cs_shipping %}{% if pages['shipping-and-returns'].url != blank %}{{ pages['shipping-and-returns'].url }}{% else %}{{ routes.root_url }}?view=shipping{% endif %}{% endcapture %}
+{% capture cs_cookies %}{% if pages['cookie-policy'].url != blank %}{{ pages['cookie-policy'].url }}{% else %}{{ routes.root_url }}?view=cookies{% endif %}{% endcapture %}
+{% capture cs_legal_notice %}{% if pages['legal-notice'].url != blank %}{{ pages['legal-notice'].url }}{% else %}{{ routes.root_url }}?view=legal-notice{% endif %}{% endcapture %}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title | escape }} · CurveSonnet</title><meta name="description" content="{{ page_description | escape }}">
+<link rel="canonical" href="{{ canonical_url }}"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fffaf5">
+<meta property="og:title" content="{{ page_title | escape }}"><meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:description" content="{{ page_description | escape }}">
+<meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
+{% capture cs_og_image %}{% if product and product.featured_media %}{{ product.featured_media.preview_image | image_url: width: 1200 }}{% elsif cs_slug == 'backless' %}{{ 'backless.webp' | asset_url }}{% elsif cs_slug == 'highback' %}{{ 'highback.webp' | asset_url }}{% else %}{{ 'campaign.webp' | asset_url }}{% endif %}{% endcapture %}<meta property="og:image" content="{{ cs_og_image }}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ page_title | escape }}"><meta name="twitter:description" content="{{ page_description | escape }}"><meta name="twitter:image" content="{{ cs_og_image }}">
+<link rel="icon" href="{{ 'curvesonnet-silhouette-favicon.svg' | asset_url }}" type="image/svg+xml">
+{{ 'baskervville-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'store.css' | asset_url | stylesheet_tag }}
+{{ content_for_header }}
+<script type="application/json" id="catalog">{"prices":{"single":3999,"compare":5499,"pair":6999,"freeShipping":6999},"sizes":{"XS":{"bust":[31.5,33.5],"waist":[24,26],"hip":[34.5,36.5],"dress":null},"S":{"bust":[33.5,35.5],"waist":[26,28],"hip":[36.5,38.5],"dress":null},"M":{"bust":[35.5,38.5],"waist":[28,31.5],"hip":[38.5,41.5],"dress":null},"L":{"bust":[38.5,41.5],"waist":[31.5,34.5],"hip":[41.5,44.5],"dress":null},"XL":{"bust":[41.5,44.5],"waist":[34.5,37.5],"hip":[44.5,47.5],"dress":null},"2XL":{"bust":[44.5,47.5],"waist":[37.5,41],"hip":[47.5,50.5],"dress":null},"3XL":{"bust":[47.5,50.5],"waist":[41,44.5],"hip":[50.5,54],"dress":null},"4XL":{"bust":[50.5,54],"waist":[44.5,48],"hip":[54,57.5],"dress":null},"5XL":{"bust":[54,57.5],"waist":[48,51.5],"hip":[57.5,61],"dress":null}},"shades":{"Black":"#211e1d","Espresso":"#59352b","Cappuccino":"#bd8869"},"models":{"backless":{},"highback":{}},"products":{"backless":"The Backless Bodysuit","highback":"The High-Back Bodysuit"}}</script>
+<script type="application/json" id="cs-config">
+{"assets":{"backless-shades.webp":{{ 'backless-shades.webp' | asset_url | json }},
+"backless-sm.webp":{{ 'backless-sm.webp' | asset_url | json }},
+"backless.webp":{{ 'backless.webp' | asset_url | json }},
+"campaign-sm.webp":{{ 'campaign-sm.webp' | asset_url | json }},
+"campaign.webp":{{ 'campaign.webp' | asset_url | json }},
+"day-sm.webp":{{ 'day-sm.webp' | asset_url | json }},
+"day.webp":{{ 'day.webp' | asset_url | json }},
+"dress-sm.webp":{{ 'dress-sm.webp' | asset_url | json }},
+"dress.webp":{{ 'dress.webp' | asset_url | json }},
+"evening-sm.webp":{{ 'evening-sm.webp' | asset_url | json }},
+"evening.webp":{{ 'evening.webp' | asset_url | json }},
+"fabric-sm.webp":{{ 'fabric-sm.webp' | asset_url | json }},
+"fabric.webp":{{ 'fabric.webp' | asset_url | json }},
+"form-black-0.webp":{{ 'form-black-0.webp' | asset_url | json }},
+"form-black-1.webp":{{ 'form-black-1.webp' | asset_url | json }},
+"form-black-2.webp":{{ 'form-black-2.webp' | asset_url | json }},
+"form-black-3.webp":{{ 'form-black-3.webp' | asset_url | json }},
+"form-cappuccino-0.webp":{{ 'form-cappuccino-0.webp' | asset_url | json }},
+"form-cappuccino-1.webp":{{ 'form-cappuccino-1.webp' | asset_url | json }},
+"form-cappuccino-2.webp":{{ 'form-cappuccino-2.webp' | asset_url | json }},
+"form-cappuccino-3.webp":{{ 'form-cappuccino-3.webp' | asset_url | json }},
+"form-espresso-0.webp":{{ 'form-espresso-0.webp' | asset_url | json }},
+"form-espresso-1.webp":{{ 'form-espresso-1.webp' | asset_url | json }},
+"form-espresso-2.webp":{{ 'form-espresso-2.webp' | asset_url | json }},
+"form-espresso-3.webp":{{ 'form-espresso-3.webp' | asset_url | json }},
+"form-highback-black-0.webp":{{ 'form-highback-black-0.webp' | asset_url | json }},
+"form-highback-black-1.webp":{{ 'form-highback-black-1.webp' | asset_url | json }},
+"form-highback-black-2.webp":{{ 'form-highback-black-2.webp' | asset_url | json }},
+"form-highback-black-3.webp":{{ 'form-highback-black-3.webp' | asset_url | json }},
+"form-highback-cappuccino-0.webp":{{ 'form-highback-cappuccino-0.webp' | asset_url | json }},
+"form-highback-cappuccino-1.webp":{{ 'form-highback-cappuccino-1.webp' | asset_url | json }},
+"form-highback-cappuccino-2.webp":{{ 'form-highback-cappuccino-2.webp' | asset_url | json }},
+"form-highback-cappuccino-3.webp":{{ 'form-highback-cappuccino-3.webp' | asset_url | json }},
+"form-highback-espresso-0.webp":{{ 'form-highback-espresso-0.webp' | asset_url | json }},
+"form-highback-espresso-1.webp":{{ 'form-highback-espresso-1.webp' | asset_url | json }},
+"form-highback-espresso-2.webp":{{ 'form-highback-espresso-2.webp' | asset_url | json }},
+"form-highback-espresso-3.webp":{{ 'form-highback-espresso-3.webp' | asset_url | json }},
+"highback-reference.webp":{{ 'highback-reference.webp' | asset_url | json }},
+"highback-shades.webp":{{ 'highback-shades.webp' | asset_url | json }},
+"highback-sm.webp":{{ 'highback-sm.webp' | asset_url | json }},
+"highback.webp":{{ 'highback.webp' | asset_url | json }},
+"mobile.webp":{{ 'mobile.webp' | asset_url | json }},
+"muse-sm.webp":{{ 'muse-sm.webp' | asset_url | json }},
+"muse.webp":{{ 'muse.webp' | asset_url | json }},
+"cs-shapes.js":{{ 'cs-shapes.js' | asset_url | json }},
+"cs-three.js":{{ 'cs-three.js' | asset_url | json }}},
+"links":{"index":{{ cs_index | json }},
+"backless":{{ cs_backless | json }},
+"highback":{{ cs_highback | json }},
+"size-guide":{{ cs_size_guide | json }},
+"story":{{ cs_story | json }},
+"creators":{{ cs_creators | json }},
+"contact":{{ cs_contact | json }},
+"privacy":{{ cs_privacy | json }},
+"terms":{{ cs_terms | json }},
+"shipping":{{ cs_shipping | json }},
+"cookies":{{ cs_cookies | json }},
+"legal-notice":{{ cs_legal_notice | json }}},
+"live":{% if settings.prelaunch == false %}true{% else %}false{% endif %},
+"currency":{{ cart.currency.iso_code | json }},"cart":{{ routes.cart_url | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},
+"pair":{{ settings.pair_ready | json }},"three":{{ settings.use_three | json }},"tints":{{ settings.tints | json }},
+"variants":{"backless":[{% for v in all_products['backless-sculpt-bodysuit'].variants %}{"id":{{ v.id | json }},"size":{{ v.option1 | escape | json }},"color":{{ v.option2 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}],"highback":[{% for v in all_products['high-back-sculpt-bodysuit'].variants %}{"id":{{ v.id | json }},"size":{{ v.option1 | escape | json }},"color":{{ v.option2 | escape | json }},"available":{{ v.available | json }},"price":{{ v.price | json }}}{% unless forloop.last %},{% endunless %}{% endfor %}]}}
+</script>
+<script>window.Curve=JSON.parse(document.getElementById('cs-config').textContent);</script>
+<script src="{{ 'store.js' | asset_url }}" defer></script>
+{% if cs_slug == 'index' or cs_slug == 'highback' or cs_slug == 'backless' %}<script src="{{ 'studio.js' | asset_url }}" defer></script>{% endif %}
+{% if cs_slug == 'product' %}<script src="{{ 'cs-product.js' | asset_url }}" defer></script>{% endif %}
+<script src="{{ 'cs-popup.js' | asset_url }}" defer></script>
+</head><body data-page="{{ cs_slug | escape }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="announcement">60-Day Fit Guarantee · Free size exchanges within 60 days</div>
+<header><div class="top">
+<div class="mobile-tools"><button class="tool menu" type="button" aria-label="Open menu" data-open="navigation"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h15"/></svg></button><button class="tool search" type="button" aria-label="Search the store" data-open="search-panel"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.25 5.25L22 22"/></svg></button></div>
+<nav aria-label="Main"><details id="shopmenu"><summary>Shop <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><div><a class="" href="{{ cs_index }}#collection">All bodysuits</a><a class="" href="{{ collections[mid-thigh-bodysuits].url }}">Mid-Thigh Bodysuits</a><a class="" href="{{ collections[thong-bodysuits].url }}">Thong Bodysuits</a><a class="" href="{{ collections[brief-boyshort-bodysuits].url }}">Brief &amp; Boyshort Bodysuits</a><a class="" href="{{ collections[backless-high-back-bodysuits].url }}">Backless &amp; High-Back Bodysuits</a><a class="" href="{{ collections[fajas-firm-control].url }}">Fajas &amp; Firm Control</a><a class="" href="{{ cs_backless }}">The Backless Bodysuit</a><a class="" href="{{ cs_highback }}">The High-Back Bodysuit</a><a class="" href="{{ cs_size_guide }}">Size guide</a><a class="" href="{{ cs_backless }}{% if cs_backless contains '?' %}&amp;{% else %}?{% endif %}pack=2">Build a bundle</a><a class="" href="{{ cs_index }}#studio">Explore in 3D</a></div></details>
+<a class="" href="{{ cs_size_guide }}">Size guide</a><a class="" href="{{ cs_story }}">Our story</a></nav>
+<a class="wordmark" href="{{ cs_index }}"><img width="1000" height="235" style="height:auto" src="{{ 'curvesonnet-silhouette.svg' | asset_url }}" alt="CurveSonnet"></a>
+<div class="tools"><button class="tool search" type="button" aria-label="Search the store" data-open="search-panel"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.25 5.25L22 22"/></svg></button><button class="tool heart" type="button" aria-label="Saved styles" data-open="saved"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-2 7.2 5.3-1 12 6c6.7-7 14 1.2 8.2 7Z"/></svg></button><button class="tool bag" type="button" aria-label="Shopping bag" data-open="cart"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></svg><span id="count">{% if settings.prelaunch %}0{% else %}{{ cart.item_count }}{% endif %}</span></button></div>
+</div></header>
+<main id="main">{{ content_for_layout }}</main>
+<aside class="callout"><div><p class="eyebrow">Your first pair</p><h2>Two shades, <em>one fit.</em></h2><p>Choose two for $69.99.</p></div><a class="btn " href="{{ cs_backless }}{% if cs_backless contains '?' %}&amp;{% else %}?{% endif %}pack=2">Build my bundle<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></aside>
+<section class="block narrow" id="newsletter"><p class="eyebrow">The CurveSonnet list</p><h2>Get 10% off your <em>first order.</em></h2><p>Join the list for early access to new shades and restocks — and take 10% off your first order with code <b>WELCOME10</b>.</p>{% form 'customer' %}<input type="hidden" name="contact[tags]" value="newsletter"><label for="cs-newsletter-email">Email address</label><input id="cs-newsletter-email" type="email" name="contact[email]" required autocomplete="email" placeholder="you@example.com"><button type="submit" class="btn">Join the list</button>{% if form.posted_successfully? %}<p class="fine">Welcome to the list — your code is WELCOME10.</p>{% endif %}{% if form.errors %}<p class="fine">That email could not be added — please check it and try again.</p>{% endif %}{% endform %}</section>
+<footer><div class="wrap"><div class="footgrid"><div class="intro"><a class="wordmark" href="{{ cs_index }}"><img width="1210" height="190" src="{{ 'logo-dark.svg' | asset_url }}" alt="CurveSonnet"></a><p>Seamless shapewear for your curves, in sizes XS–5XL.</p>
+<small><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c-4 3-7 3-9 3 0 9 2 13 9 17 7-4 9-8 9-17-2 0-5 0-9-3Zm-4 9 3 3 5-5"/></svg> 60-Day Fit Guarantee</small><small><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a10 10 0 0 1 17-2l1 2m0-5v5h-5m5 8a10 10 0 0 1-17 2l-1-2m0 5v-5h5"/></svg> Free size exchange or refund</small></div>
+<div><h3>Shop</h3><a class="" href="{{ cs_index }}#collection">All bodysuits</a><a class="" href="{{ collections[mid-thigh-bodysuits].url }}">Mid-Thigh Bodysuits</a><a class="" href="{{ collections[thong-bodysuits].url }}">Thong Bodysuits</a><a class="" href="{{ collections[brief-boyshort-bodysuits].url }}">Brief &amp; Boyshort Bodysuits</a><a class="" href="{{ collections[backless-high-back-bodysuits].url }}">Backless &amp; High-Back Bodysuits</a><a class="" href="{{ collections[fajas-firm-control].url }}">Fajas &amp; Firm Control</a><a class="" href="{{ cs_backless }}">The Backless Bodysuit</a><a class="" href="{{ cs_highback }}">The High-Back Bodysuit</a><a class="" href="{{ cs_size_guide }}">Size guide</a><a class="" href="{{ cs_backless }}{% if cs_backless contains '?' %}&amp;{% else %}?{% endif %}pack=2">Build a bundle</a><a class="" href="{{ cs_index }}#studio">Explore in 3D</a></div><div><h3>Help</h3><a class="" href="{{ cs_contact }}">Contact us</a><a class="" href="{{ cs_shipping }}">Shipping</a><a class="" href="{{ cs_shipping }}#returns">Returns &amp; exchanges</a><a class="" href="{{ cs_backless }}#faq">FAQs</a></div><div><h3>About</h3><a class="" href="{{ cs_story }}">Our story</a><a class="" href="{{ cs_creators }}">Creators &amp; affiliates</a></div><div><h3>Legal</h3><a class="" href="{{ cs_privacy }}">Privacy Policy</a><a class="" href="{{ cs_terms }}">Terms of Service</a><a class="" href="{{ cs_shipping }}">Shipping &amp; Returns</a><a class="" href="{{ cs_cookies }}">Cookies</a>{% if pages["legal-notice"] != blank %}<a href="{{ cs_legal_notice }}">Legal notice</a>{% endif %}</div></div>
+<div class="payment">Secure payment by Stripe <span><svg width="42" height="26" viewBox="0 0 42 26" role="img" aria-label="Visa"><rect width="42" height="26" rx="4" fill="white"/><text x="5" y="18" font-family="Arial,sans-serif" font-weight="900" font-style="italic" font-size="13" fill="#192a80">VISA</text></svg>
+<svg width="42" height="26" role="img" aria-label="Mastercard"><rect width="42" height="26" rx="4" fill="white"/><circle cx="16" cy="13" r="9" fill="#ed001b"/><circle cx="26" cy="13" r="9" fill="#f79e1b"/><path d="M21 5.51a9 9 0 0 0 0 14.98 9 9 0 0 0 0-14.98" fill="#ff5f00"/></svg>
+<svg width="42" height="26" role="img" aria-label="American Express"><rect width="42" height="26" rx="4" fill="#1966AD"/><text x="3" y="17" font-family="Arial,sans-serif" font-size="12" font-weight="900" fill="white">AMEX</text></svg></span> <small>Planned at launch · Checkout is closed</small></div>
+<div class="legal"><span>© {{ 'now' | date: '%Y' }} CurveSonnet. All rights reserved.</span><span>CurveSonnet — entreprise individuelle (sole proprietor), SIRET 843 539 115 00033, 24 rue de Champagne, 29200 Brest, France</span><span>{% if settings.prelaunch %}Private store preview · No orders accepted.{% endif %}</span></div></div></footer>
+<dialog class="drawer" id="navigation" aria-labelledby="navigation-title"><div class="row"><h2 id="navigation-title">Menu</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><button class="under" data-open="search-panel"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.25 5.25L22 22"/></svg> Search the store</button><nav><a class="" href="{{ cs_index }}#collection">All bodysuits</a><a class="" href="{{ collections[mid-thigh-bodysuits].url }}">Mid-Thigh Bodysuits</a><a class="" href="{{ collections[thong-bodysuits].url }}">Thong Bodysuits</a><a class="" href="{{ collections[brief-boyshort-bodysuits].url }}">Brief &amp; Boyshort Bodysuits</a><a class="" href="{{ collections[backless-high-back-bodysuits].url }}">Backless &amp; High-Back Bodysuits</a><a class="" href="{{ collections[fajas-firm-control].url }}">Fajas &amp; Firm Control</a><a class="" href="{{ cs_backless }}">The Backless Bodysuit</a><a class="" href="{{ cs_highback }}">The High-Back Bodysuit</a><a class="" href="{{ cs_size_guide }}">Size guide</a><a class="" href="{{ cs_backless }}{% if cs_backless contains '?' %}&amp;{% else %}?{% endif %}pack=2">Build a bundle</a><a class="" href="{{ cs_index }}#studio">Explore in 3D</a><a class="" href="{{ cs_story }}">Our story</a><a class="" href="{{ cs_creators }}">Creators &amp; affiliates</a><a class="" href="{{ cs_contact }}">Contact us</a><a class="" href="{{ cs_shipping }}">Shipping</a><a class="" href="{{ cs_shipping }}#returns">Returns &amp; exchanges</a><a class="" href="{{ cs_backless }}#faq">FAQs</a></nav></dialog><dialog class="drawer" id="saved" aria-labelledby="saved-title"><div class="row"><h2 id="saved-title">Saved styles</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div id="wishlist"></div></dialog><dialog class="drawer" id="cart" aria-labelledby="cart-title"><div class="row"><h2 id="cart-title">Your bag</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><div id="items"></div></dialog><dialog class="drawer" id="search-panel" aria-labelledby="search-panel-title"><div class="row"><h2 id="search-panel-title">Search</h2><button class="tool" aria-label="Close" data-close><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div><label class="search-input"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.25 5.25L22 22"/></svg><input type="search" autocomplete="off" id="query" aria-label="Search styles and help" placeholder="Search styles, shades or help"></label>
+  <div id="results" aria-live="polite"></div></dialog>
+{% unless template.name == 'password' or template.name == 'gift_card' %}{% render 'cs-popup' %}{% endunless %}
+</body></html>

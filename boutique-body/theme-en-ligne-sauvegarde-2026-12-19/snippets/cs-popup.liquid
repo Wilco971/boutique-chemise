@@ -1,0 +1,42 @@
+{% comment %} CurveSonnet launch popup — SKIMS-style email capture (mechanism copied, CurveSonnet identity). Native Shopify customer form: the signup creates a real customer contact tagged newsletter + preference. Memory (localStorage cs.pop.v1): never re-shows after close or successful signup. {% endcomment %}
+{% capture cs_pop_terms %}{% if pages['terms-of-service'].url != blank %}{{ pages['terms-of-service'].url }}{% else %}{{ routes.root_url }}?view=terms{% endif %}{% endcapture %}
+{% capture cs_pop_privacy %}{% if pages['privacy-policy'].url != blank %}{{ pages['privacy-policy'].url }}{% else %}{{ routes.root_url }}?view=privacy{% endif %}{% endcapture %}
+{% assign cs_pop_product = all_products['backless-sculpt-bodysuit'] %}
+<dialog class="cs-pop" id="cs-pop" aria-labelledby="cs-pop-title">
+  <div class="cs-pop__media">
+    {% if cs_pop_product.featured_image != blank %}<img src="{{ cs_pop_product.featured_image | image_url: width: 1000 }}" alt="{{ cs_pop_product.title | escape }}" width="1000" height="1250" loading="lazy">{% endif %}
+    <button class="cs-pop__close" type="button" data-close data-cs-pop-dismiss aria-label="Close popup"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+  </div>
+  <div class="cs-pop__body">
+    <img class="cs-pop__logo" src="{{ 'logo-light.svg' | asset_url }}" alt="CurveSonnet" width="1210" height="190">
+    <div data-cs-pop-view="form">
+      <h2 class="cs-pop__title" id="cs-pop-title">Never miss a drop</h2>
+      <p class="cs-pop__sub">Join the list for launch updates, early access to new shades and restocks — and take 10% off your first order.</p>
+      {% form 'customer', id: 'cs-pop-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter, pref-both" data-cs-pop-tags>
+        <fieldset class="cs-pop__prefs">
+          <legend>Select your preference</legend>
+          <div class="cs-pop__prefrow">
+            <label><input type="radio" name="cs-pref" value="pref-new-arrivals"> New arrivals</label>
+            <label><input type="radio" name="cs-pref" value="pref-restocks"> Restock alerts</label>
+            <label><input type="radio" name="cs-pref" value="pref-both" checked> Both</label>
+          </div>
+        </fieldset>
+        <div class="cs-pop__row">
+          <label class="cs-pop__sr" for="cs-pop-email">Email address</label>
+          <input id="cs-pop-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Email address">
+          <button class="cs-pop__submit" type="submit">Get on the list</button>
+        </div>
+        {% if form.posted_successfully? %}<span data-cs-pop-posted hidden></span>{% endif %}
+        {% if form.errors %}<p class="cs-pop__error" role="alert">That email could not be added — please check it and try again.</p>{% endif %}
+      {% endform %}
+      <button class="cs-pop__no" type="button" data-cs-pop-dismiss>No thanks</button>
+      <p class="cs-pop__legal">By submitting your email address, you agree to receive marketing emails from CurveSonnet at the submitted email address. You can unsubscribe at any time using the link in any email. By submitting, you also agree to our <a href="{{ cs_pop_terms }}">Terms</a> and <a href="{{ cs_pop_privacy }}">Privacy Policy</a>.</p>
+    </div>
+    <div data-cs-pop-view="thanks" hidden>
+      <h2 class="cs-pop__title">You are on the list</h2>
+      <p class="cs-pop__sub">Welcome to CurveSonnet. Take 10% off your first order with code <b>WELCOME10</b> — and watch your inbox for launch updates and early access.</p>
+      <button class="cs-pop__no" type="button" data-cs-pop-dismiss>Continue shopping</button>
+    </div>
+  </div>
+</dialog>

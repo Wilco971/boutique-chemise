@@ -1,0 +1,15 @@
+{% case page.handle %}
+{% when 'size-guide' %}{% render 'cs-size-guide' %}
+{% when 'story' %}{% render 'cs-story' %}
+{% when 'creators' %}{% render 'cs-creators' %}
+{% when 'contact' %}{% render 'cs-contact' %}
+{% when 'privacy-policy' %}{% if page.content != blank %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>{% else %}{% render 'cs-privacy' %}{% endif %}
+{% when 'terms-of-service' %}{% if page.content != blank %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>{% else %}{% render 'cs-terms' %}{% endif %}
+{% when 'shipping-and-returns' %}{% if page.content != blank %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>{% else %}{% render 'cs-shipping' %}{% endif %}
+{% when 'cookie-policy' %}{% if page.content != blank %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>{% else %}{% render 'cs-cookies' %}{% endif %}
+{% when 'legal-notice' %}{% if page.content != blank %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>{% else %}{% render 'cs-legal-notice' %}{% endif %}
+{% else %}<article class="block narrow prose"><h1>{{ page.title | escape }}</h1>{{ page.content }}</article>
+{% endcase %}
+{% schema %}
+{"name":"Page","settings":[]}
+{% endschema %}

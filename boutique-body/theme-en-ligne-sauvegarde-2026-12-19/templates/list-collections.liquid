@@ -1,0 +1,6 @@
+<div class="block wrap"><h1>Collections</h1>
+
+  {% paginate collections by 24 %}<div class="grid">{% for entry in collections %}<a href="{{ entry.url }}">
+  {% if entry.featured_image %}{{ entry.featured_image | image_url: width: 600 | image_tag }}{% endif %}<h2>{{ entry.title | escape }}</h2></a>
+  {% else %}<a class="under" href="{{ routes.root_url }}#collection">See both styles</a>{% endfor %}</div>
+  {{ paginate | default_pagination }}{% endpaginate %}</div>
