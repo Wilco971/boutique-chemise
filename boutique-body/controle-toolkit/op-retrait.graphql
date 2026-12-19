@@ -1,6 +1,0 @@
-mutation Retrait($themeId: ID!, $files: [String!]!) {
-  themeFilesDelete(themeId: $themeId, files: $files) {
-    deletedThemeFiles { filename }
-    userErrors { field message code filename }
-  }
-}
