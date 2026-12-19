@@ -87,7 +87,7 @@
  "reviews": {
   "title": "Reviews",
   "none": "No reviews yet",
-  "none_text": "CurveSonnet is brand new, so there is nothing to show here yet. Reviews will come from customers with a verified order, good or bad.",
+  "none_text": "CurveSonnet is brand new, so there is nothing to show here yet. Once you have worn yours, tell us what you think, good or bad.",
   "count": {
    "one": "{{ count }} review",
    "other": "{{ count }} reviews"
