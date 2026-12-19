@@ -54,7 +54,11 @@
   "add": "Add to bag",
   "details": "Details and fabric",
   "photos": "Photos",
-  "pair": "Goes with it"
+  "pair": "Goes with it",
+  "out": "Sold out in this size",
+  "back": "We can email you when it is back.",
+  "back_link": "Leave your address",
+  "sold": "Sold out"
  },
  "views": {
   "front": "front",

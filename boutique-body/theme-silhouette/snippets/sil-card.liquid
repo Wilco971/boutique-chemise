@@ -7,7 +7,7 @@
 {%- capture nom -%}{%- render 'sil-name', product: product -%}{%- endcapture -%}
 {%- case mk -%}{%- when 'midthigh', 'strong', 'highback', 'firm', 'fullbody' -%}{%- assign cut = 'thigh' -%}{%- when 'thong', 'plunge', 'backless' -%}{%- assign cut = 'thong' -%}{%- when 'brief' -%}{%- assign cut = 'brief' -%}{%- when 'boyshort' -%}{%- assign cut = 'boyshort' -%}{%- else -%}{%- assign cut = 'waist' -%}{%- endcase -%}
 {%- assign nb = 1 -%}{%- if product.title contains 'Pair of 2' -%}{%- assign nb = 2 -%}{%- elsif product.title contains 'Trio of 3' -%}{%- assign nb = 3 -%}{%- endif -%}
-<article class="card{% if nb > 1 %} card--n{% endif %}" data-card data-cut="{{ cut }}" data-sizes="|{% for v in os.values %}{{ v | handleize }}|{% endfor %}" data-shades="|{% for v in oc.values %}{{ v | handleize }}|{% endfor %}" data-price="{{ product.price }}">
+<article class="card{% if nb > 1 %} card--n{% endif %}" data-card data-cut="{{ cut }}" data-sizes="|{% if os %}{% assign szi = os.position | minus: 1 %}{% for v in product.variants %}{% if v.available %}{{ v.options[szi] | handleize }}|{% endif %}{% endfor %}{% endif %}" data-shades="|{% for v in oc.values %}{{ v | handleize }}|{% endfor %}" data-price="{{ product.price }}">
   <a class="card__m" href="{{ product.url }}" aria-label="{{ product.title | escape }}" data-turn="{% if mk != blank and nb == 1 %}{{ 'cs-turn-' | append: mk | append: '.webp' | asset_url }}{% endif %}" style="view-transition-name:p-{{ product.handle }}{{ vt }}">
     {%- if mk != blank -%}
       {%- assign f = 'cs-' | append: mk | append: '-' | append: def -%}
@@ -15,7 +15,7 @@
       <img class="card__b" src="{{ f | append: '-back.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy" decoding="async">
       {%- if nb > 1 -%}<span class="card__n card__n--{{ nb }}" aria-hidden="true">{%- for k in (1..nb) -%}<img src="{{ 'cs-cut-' | append: mk | append: '.webp' | asset_url }}" alt="" width="800" height="1000" loading="lazy">{%- endfor -%}</span>{%- endif -%}
       <span class="card__t" aria-hidden="true"></span>
-      <span class="tag3d">{% render 'sil-icon', i: 'turn' %}3D</span>
+      <span class="tag3d">{% render 'sil-icon', i: 'turn' %}3D</span>{%- unless product.available -%}<span class="sold">{{ 'product.sold' | t }}</span>{%- endunless -%}
     {%- elsif product.featured_image -%}
       <img class="card__a ph" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}" width="900" height="1125" loading="lazy" decoding="async">
     {%- endif -%}
