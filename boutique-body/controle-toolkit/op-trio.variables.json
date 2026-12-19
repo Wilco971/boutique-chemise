@@ -1,0 +1,57 @@
+{
+ "remise": {
+  "title": "Trio — 3 for $94.99",
+  "startsAt": "DATE_À_CHOISIR",
+  "context": {
+   "all": "ALL"
+  },
+  "combinesWith": {
+   "orderDiscounts": false,
+   "productDiscounts": false,
+   "shippingDiscounts": false
+  },
+  "customerBuys": {
+   "value": {
+    "quantity": "2"
+   },
+   "items": {
+    "products": {
+     "productsToAdd": [
+      "gid://shopify/Product/16500783087941",
+      "gid://shopify/Product/16500783350085",
+      "gid://shopify/Product/16501569093957",
+      "gid://shopify/Product/16501569323333",
+      "gid://shopify/Product/16501569454405",
+      "gid://shopify/Product/16505966592325",
+      "gid://shopify/Product/16505966723397",
+      "gid://shopify/Product/16505966920005"
+     ]
+    }
+   }
+  },
+  "customerGets": {
+   "value": {
+    "discountOnQuantity": {
+     "quantity": "1",
+     "effect": {
+      "amount": "24.98"
+     }
+    }
+   },
+   "items": {
+    "products": {
+     "productsToAdd": [
+      "gid://shopify/Product/16500783087941",
+      "gid://shopify/Product/16500783350085",
+      "gid://shopify/Product/16501569093957",
+      "gid://shopify/Product/16501569323333",
+      "gid://shopify/Product/16501569454405",
+      "gid://shopify/Product/16505966592325",
+      "gid://shopify/Product/16505966723397",
+      "gid://shopify/Product/16505966920005"
+     ]
+    }
+   }
+  }
+ }
+}

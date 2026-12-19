@@ -1,0 +1,6 @@
+mutation Trio($remise: DiscountAutomaticBxgyInput!) {
+  discountAutomaticBxgyCreate(automaticBxgyDiscount: $remise) {
+    automaticDiscountNode { id automaticDiscount { ... on DiscountAutomaticBxgy { title status startsAt endsAt summary } } }
+    userErrors { field message code }
+  }
+}
