@@ -101,3 +101,28 @@ En dehors de ces deux éléments, **rien dans le kit ne peut modifier une boutiq
 ## Verdict
 
 **Sûr sous conditions.** Éditeur officiel vérifié, licence MIT réelle, code cohérent avec sa documentation, aucun comportement caché relevé. Les conditions : opt-out de télémétrie posé avant usage (sinon le code validé et les prompts partent chez Shopify), exclusion du script d'import mock.shop et du skill UCP, et discipline stricte sur `store execute` (jamais d'écriture sur le thème publié). Le bénéfice pour CurveSonnet est réel : documentation Shopify à jour et validation automatique du Liquid/GraphQL pour Claude, donc moins d'erreurs à rattraper au contrôle qualité.
+
+## 8. Installation préparée (19/12/2026, après levée explicite du blocage par Wilco)
+
+Suite à l'accord explicite de Wilco du 19/12/2026 (~16 h 47, heure de Paris) levant le blocage signalé en tête de rapport, la préparation a été terminée, dans l'ordre prévu par la procédure du §6. **Aucun script du dépôt n'a été exécuté à aucun moment.**
+
+**1. Opt-out de télémétrie — créé AVANT tout le reste.**
+- Fichier vide `~/.config/shopify-ai-toolkit/opt-out` créé le 19/12/2026 et vérifié présent (0 octet). La télémétrie décrite au §4 est donc désactivée de façon monotone avant toute première utilisation.
+
+**2. Paquet prêt à l'emploi — constitué et vérifié.**
+- Emplacement : `~/workspace/skills-audit/shopify-ai-toolkit-pret/shopify/` (structure d'origine du skill conservée).
+- Contenu : **168 fichiers, ~11 Mo**, copie conforme du skill unifié `shopify` v1.21.6 du dépôt audité, à une seule exception (voir exclusions). Répartition : racine du skill 3 fichiers (SKILL.md, package.json, featured-collection.liquid), `assets/` 102 (schémas embarqués et gabarits Flow), `scripts/` 34 (validateurs, recherche doc, journalisation — sans le script exclu), `references/` 23, `locales/` 2, `blocks/` 1, `config/` 1, `data/` 1, `sections/` 1.
+- Contrôles effectués : comparaison récursive avec l'original (la seule différence est le script exclu), contrôle d'identité par comparaison directe sur des fichiers échantillons (SKILL.md, scripts/validate.mjs, scripts/search_docs.mjs : identiques), recherche des exclus dans tout le paquet (aucun trouvé).
+
+**3. Exclusions — confirmées absentes du paquet.**
+- Skill `ucp` : non copié (hors périmètre, achats chez des marchands tiers).
+- Dossier `deprecated/` (21 anciens skills granulaires) : non copié.
+- `import_mock_shop_catalog.mjs` : il se trouvait **dans** le périmètre du skill copié, à l'emplacement d'origine `skills/shopify/scripts/import_mock_shop_catalog.mjs` du dépôt en quarantaine ; il a été **retiré du paquet** et n'y figure pas. Il reste présent uniquement dans le clone d'audit, à ne jamais lancer (voir §5).
+
+**4. Procédure restante — côté Claude Code, à transmettre telle quelle.**
+1. Vérifier que le fichier `~/.config/shopify-ai-toolkit/opt-out` existe toujours avant le premier usage (déjà créé, voir ci-dessus).
+2. Installer le plugin officiel depuis le marketplace `claude-plugins-official` dans Claude Code (voie officielle du README, mises à jour automatiques) — ou, en installation « skills à la carte », n'installer que le dossier `shopify` du paquet préparé (`~/workspace/skills-audit/shopify-ai-toolkit-pret/shopify/`). **Ne pas installer le skill `ucp`.**
+3. Appliquer les garde-fous du §7 dès le premier usage : jamais d'authentification du CLI Shopify sur CurveSonnet dans ce cadre, jamais `import_mock_shop_catalog.mjs`, écritures uniquement sur des thèmes de développement, confirmation explicite de Wilco avant toute commande `shopify store execute --allow-mutations`.
+4. Premier usage recommandé : validation Liquid/GraphQL du thème CurveSonnet en construction (thème de développement uniquement), avec contrôle du résultat par Jean.
+
+**État final : paquet prêt, opt-out en place, aucune connexion à la boutique, aucune mutation, aucun déploiement. Reste uniquement l'installation du plugin dans Claude Code (étape 2 ci-dessus), à faire par Wilco ou avec son accord au moment du premier usage.**
