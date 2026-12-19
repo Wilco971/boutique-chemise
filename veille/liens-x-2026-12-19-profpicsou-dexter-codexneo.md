@@ -15,6 +15,13 @@ Post : https://x.com/0xdxtrx/status/2133923505636847695 (18/12, 53K vues)
 - Le post cite le vrai contenu utile : **cours complet de Rhino @0xRhinoX, « How to Make Anything in 3D With Claude and Blender »** — https://x.com/0xRhinoX/status/2126313938870522306 : installation **Blender MCP** (github.com/ahujasid/blender-mcp), Claude décrit → écrit le code Python → Blender construit → Claude vérifie le rendu et corrige ; 7 types de travaux (pièces, bâtiments, personnages via Tripo/Hunyuan3D, matériaux/photo produit, animation, exports jeux/web/3D print).
 → **Application directe** : ressource de référence pour la mission CurveSonnet 3D de Claude (Blender) et pour le QC modèle par modèle de Jean.
 
+## 4. @OriSilver — Tutoriel UGC IA hyper-réaliste avec Muse Video 2 (via Maxfusion)
+Post : https://x.com/orisilver/status/2133708028155199697 — Article : https://x.com/OriSilver/status/2133657009555644710 (17/12)
+- Workflow en 4 étapes : (1) un seul angle clair par vidéo ; (2) générer l'image du personnage (Flux Kontext Pro, Nano Banana Pro ou GPT Images) avec un prompt détaillé — âge, cheveux, peau, tenue, décor, angle caméra, lumière, style « shot on iPhone, candid UGC » ; écarter peau trop lisse, mains bizarres, look studio ; (3) image → vidéo Muse Video 2 : le prompt vidéo doit préciser **qui parle, le texte exact dit, les mouvements, l'expression du visage, l'angle caméra et le décor** ; ratio 9:16 TikTok/Reels, 5 ou 10 s ; (4) publier et tester plusieurs angles/hooks — l'avantage revendiqué : tester 10 angles dans le temps d'un tournage réel.
+- Conseils finaux : script court et naturel, langage de tous les jours (pas de ton pub), lumière/décor cohérents avec le produit, bon ratio dès la génération.
+- ⚠️ Contexte promo : l'article pousse **Maxfusion AI** (agrégateur : Muse Video 2, Sora 2, Veo 3.1, Kling 2.5… ; Starter 29 $/mois, Pro 49 $/mois, essai gratuit sans carte selon leur page) avec lien de réduction affilié. **Aucune inscription faite** (dépense = accord de Wilco).
+→ **Application Figélia** : la structure de prompt image→vidéo est réutilisable telle quelle dans la chaîne Figélia (après la fiche 6 vues : la fiche fournit le personnage, ce gabarit fournit la scène parlée). Maxfusion = option à comparer plus tard avec l'existant (Higgsfield 146 crédits), pas un achat.
+
 ## 3. @codexneo4 — « GPT-6.3 Astra Ultra illimité via Dot » — À ÉCARTER
 Post : https://x.com/codexneo4/status/2133760161487388813 (199K vues)
 - Affirme : forfait 20 $, sous-agents Astra Ultra via « Dot », 6 sous-agents simultanés, « 0 token ».
