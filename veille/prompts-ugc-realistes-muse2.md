@@ -33,3 +33,8 @@ Méthode accroches : 1 vidéo maîtresse validée → 10 variantes en ne changea
 - Relire frame par frame : mains cohérentes, regard vivant, produit fidèle à la photo, logo intact.
 - Écouter la voix en entier : intonations, hésitations, pas de dérive du personnage entre plans (limite connue du modèle).
 - 720p natif assumé ; ne jamais livrer une génération floue ou déformée — régénérer.
+
+## Module « caméra téléphone » — @otoide_a, 19/12/2026
+À coller tel quel dans le prompt (bloc le plus enregistré du moment, 1 865 signets) :
+« Unedited vertical iPhone front camera selfie video, one continuous handheld take, no cuts, filmed by the person herself. Real phone look: front camera wide angle, bright areas like the sky or windows blown out white, her face slightly underexposed then auto exposure brightening as she moves, slight digital noise, autofocus hunting, the phone wobbling in her hand, motion blur when the phone moves, no stabilization, no cinematic grading, ordinary not beautiful. Audio: phone microphone, real background sound, no music. »
+Principe : le réalisme vient des défauts du téléphone demandés explicitement (surexposition, autofocus qui cherche, tremblement, bruit), pas de la perfection de l'image.
