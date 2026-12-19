@@ -41,11 +41,12 @@ $$('[data-strip]').forEach(b => { const t = $('#' + b.dataset.strip); $$('button
 /* hero: the body follows the scroll and the pointer */
 { const h = $('.hero'); if (h) {
   const box = $('.hero__c', h), words = $$('.hero__w span', h), acts = $$('.act', h), bar = $('.hero__b', h), pin = $('.hero__p', h), sw = $$('.sw', h), nm = $('.hero__n', h); let api, p = 0, mx = 0, my = 0, sx = 0, sy = 0, raf = 0, hand = false;
-  const small = () => innerWidth < 750, prog = () => clamp(-h.getBoundingClientRect().top / (h.offsetHeight - innerHeight));
+  const small = () => innerWidth < 750 || (innerWidth < 1000 && innerHeight > innerWidth), prog = () => clamp(-h.getBoundingClientRect().top / (h.offsetHeight - innerHeight));
   // azimuth, height, distance, target, horizontal shift of the frame
-  const path = () => small() ? [[0, -24, 4, 3.75, [0, .02, 0]], [.2, -52, 4, 2.5, [0, .16, 0]], [.46, -176, 4, 2.7, [0, .06, 0]], [.62, -192, 6, 2.2, [0, .02, -.05]], [.82, -372, 6, 1.7, [0, .33, .05]], [1, -384, 4, 3.7, [0, .02, 0]]]
+  const wide = () => Math.max(1, .62 / Math.max(.4, innerWidth / innerHeight)), full = () => .53 / (.141 - .3526 * 96 / innerHeight) / wide();
+  const path = () => small() ? [[0, -24, 4, full(), [0, .02, 0]], [.2, -52, 4, 2.5, [0, .16, 0]], [.46, -176, 4, 2.7, [0, .06, 0]], [.62, -192, 6, 2.2, [0, .02, -.05]], [.82, -372, 6, 1.7, [0, .33, .05]], [1, -384, 4, full(), [0, .02, 0]]]
     : [[0, -24, 4, 3.45, [0, .115, 0]], [.2, -50, 4, 2.3, [0, .20, 0]], [.46, -176, 4, 2.35, [0, .10, 0]], [.60, -196, 6, 1.75, [0, .02, -.05]], [.79, -372, 6, 1.45, [-.16, .34, .05]], [.86, -376, 6, 1.45, [-.16, .34, .05]], [1, -384, 4, 3.4, [0, .115, 0]]];
-  const cam = q => { const K = path(); let i = 0; while (i < K.length - 2 && q > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], e = smooth(0, 1, (q - a[0]) / (b[0] - a[0])), D = Math.PI / 180, n = j => a[j] + (b[j] - a[j]) * e; return {az: n(1) * D, el: n(2) * D, d: n(3) * (small() ? Math.max(1, .62 / Math.max(.4, innerWidth / innerHeight)) : 1), T: api.mix({T: api.at('front').T.set(...a[4]), az: 0, el: 0, d: 0}, {T: api.at('front').T.set(...b[4]), az: 0, el: 0, d: 0}, e).T}; };
+  const cam = q => { const K = path(); let i = 0; while (i < K.length - 2 && q > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], e = smooth(0, 1, (q - a[0]) / (b[0] - a[0])), D = Math.PI / 180, n = j => a[j] + (b[j] - a[j]) * e; return {az: n(1) * D, el: n(2) * D, d: n(3) * (small() ? wide() : 1), T: api.mix({T: api.at('front').T.set(...a[4]), az: 0, el: 0, d: 0}, {T: api.at('front').T.set(...b[4]), az: 0, el: 0, d: 0}, e).T}; };
   const W = [[-.1, .22, .30], [.30, .40, .64], [.60, .72, .9]], paint = () => {
     raf = 0; p = prog(); bar?.style.setProperty('--p', p); const seg = [[-1, 0, .13, .22], [.28, .37, .50, .58], [.69, .77, .86, .92], [.94, .985, 2, 3]];
     acts.forEach((a, i) => { const s = seg[i], o = Math.min(smooth(s[0], s[1], p), 1 - smooth(s[2], s[3], p)); a.style.setProperty('--o', o); a.classList.toggle('in', o > .6); a.inert = o < .3; });
