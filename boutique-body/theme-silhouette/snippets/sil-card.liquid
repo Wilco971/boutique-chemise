@@ -24,6 +24,7 @@
   <div class="card__i">
     <h3><a href="{{ product.url }}">{{ nom }}</a></h3>
     {% render 'sil-price', now: product.price, cap: product.compare_at_price %}
+<!-- Start of Judge.me code --><span class='jdgm-widget jdgm-preview-badge' data-id='{{ product.id }}'>{{ product.metafields.judgeme.badge }}</span><!-- End of Judge.me code -->
     {%- if oc -%}<ul class="dots" aria-label="{{ oc.values.size }} {{ 'product.shades' | t }}">{%- for v in oc.values -%}<li><button type="button" title="{{ v }}" aria-label="{{ v }}" data-dot="{% if mk != blank %}{{ 'cs-' | append: mk | append: '-' | append: v | append: '' | handleize | append: '-front.webp' | asset_url }}{% endif %}" data-url="{{ product.url }}" data-shade="{{ v | handleize }}"><i style="--c:{% render 'sil-shade', name: v, mod: mk %}"></i></button></li>{%- endfor -%}</ul>{%- endif -%}
   </div>
 </article>

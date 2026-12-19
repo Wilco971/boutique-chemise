@@ -1,105 +1,138 @@
 {
- "sections": {
-  "main": {
-   "type": "sil-product",
-   "settings": {},
-   "blocks": {
-    "more1": {
-     "type": "more",
-     "settings": {
-      "t": "Shipping and returns",
-      "p": "<p>Orders leave within 1 to 3 business days with a tracking link. Shipping cost is shown at checkout before you pay.</p><p>You have 60 days from your order for a free size exchange, or for a refund under the conditions of our <a href=\"/pages/shipping-and-returns\">policy</a>.</p>"
-     }
+  "sections": {
+    "main": {
+      "type": "sil-product",
+      "blocks": {
+        "more1": {
+          "type": "more",
+          "settings": {
+            "t": "Shipping and returns",
+            "p": "<p>Orders leave within 1 to 3 business days with a tracking link. Shipping cost is shown at checkout before you pay.</p><p>You have 60 days from your order for a free size exchange, or for a refund under the conditions of our <a href=\"/pages/shipping-and-returns\">policy</a>.</p>"
+          }
+        },
+        "more2": {
+          "type": "more",
+          "settings": {
+            "t": "How to try it on",
+            "p": "<p>Put it on over your underwear and keep the tags and the protective liner in place. Step in, pull it up to the waist, settle the hips, then the straps. Sit down and check the back before you decide.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "more1",
+        "more2"
+      ],
+      "settings": {
+        "photos": 6,
+        "first": "1",
+        "e2": "$35.00",
+        "e3": "$31.67",
+        "t1": "Try it on at home",
+        "t2": "60 days to exchange, free",
+        "t3": "Tracked U.S. shipping"
+      }
     },
-    "more2": {
-     "type": "more",
-     "settings": {
-      "t": "How to try it on",
-      "p": "<p>Put it on over your underwear and keep the tags and the protective liner in place. Step in, pull it up to the waist, settle the hips, then the straps. Sit down and check the back before you decide.</p>"
-     }
+    "close": {
+      "type": "sil-closeups",
+      "settings": {}
+    },
+    "pairs": {
+      "type": "sil-pairs",
+      "settings": {
+        "t": "Make it a set",
+        "p": "Any two seamless bodysuits are $69.99. Mix the cuts, keep your size.",
+        "collection": "curvesonnet",
+        "max": 4
+      }
+    },
+    "faq": {
+      "type": "sil-faq",
+      "blocks": {
+        "q1": {
+          "type": "q",
+          "settings": {
+            "q": "How do I choose my size?",
+            "a": "<p>Measure your waist and your hips, then match them to the table. Between two sizes, take the larger one. The size finder on every product page does it for you.</p>"
+          }
+        },
+        "q2": {
+          "type": "q",
+          "settings": {
+            "q": "What if it does not fit?",
+            "a": "<p>You have 60 days from the date of your order to exchange it for another size. The exchange is free, return shipping included.</p>"
+          }
+        },
+        "q3": {
+          "type": "q",
+          "settings": {
+            "q": "Can I try it on at home?",
+            "a": "<p>Yes. Try it over your own underwear and keep the tags and the protective liner on until you are sure.</p>"
+          }
+        },
+        "q4": {
+          "type": "q",
+          "settings": {
+            "q": "Do I need a bra with it?",
+            "a": "<p>Most styles have cups or a fitted bust. The High-Back, the Fajas Firm Control and the Waist Cincher leave the bust free, so wear them with your own bra.</p>"
+          }
+        },
+        "q5": {
+          "type": "q",
+          "settings": {
+            "q": "Will shapewear change my body?",
+            "a": "<p>No. It smooths and supports while you wear it. It does not change your weight or your shape once it is off.</p>"
+          }
+        },
+        "q6": {
+          "type": "q",
+          "settings": {
+            "q": "Are the 3D views the real product?",
+            "a": "<p>Each one is rebuilt from our product photos: the cut, the seams, the closures and the shades. Small folds may look different on you. Photos of the garment follow on every product page.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "t": "Before you order",
+        "p": ""
+      }
+    },
+    "reviews": {
+      "type": "sil-reviews",
+      "settings": {},
+      "blocks": {
+        "judge_me_reviews_preview_badge_XdTTy8": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
+        },
+        "judge_me_reviews_review_widget_8geyyi": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_preview_badge_XdTTy8",
+        "judge_me_reviews_review_widget_8geyyi"
+      ]
     }
-   },
-   "block_order": [
-    "more1",
-    "more2"
-   ]
   },
-  "close": {
-   "type": "sil-closeups",
-   "settings": {}
-  },
-  "pairs": {
-   "type": "sil-pairs",
-   "settings": {}
-  },
-  "faq": {
-   "type": "sil-faq",
-   "settings": {
-    "t": "Before you order"
-   },
-   "blocks": {
-    "q1": {
-     "type": "q",
-     "settings": {
-      "q": "How do I choose my size?",
-      "a": "<p>Measure your waist and your hips, then match them to the table. Between two sizes, take the larger one. The size finder on every product page does it for you.</p>"
-     }
-    },
-    "q2": {
-     "type": "q",
-     "settings": {
-      "q": "What if it does not fit?",
-      "a": "<p>You have 60 days from the date of your order to exchange it for another size. The exchange is free, return shipping included.</p>"
-     }
-    },
-    "q3": {
-     "type": "q",
-     "settings": {
-      "q": "Can I try it on at home?",
-      "a": "<p>Yes. Try it over your own underwear and keep the tags and the protective liner on until you are sure.</p>"
-     }
-    },
-    "q4": {
-     "type": "q",
-     "settings": {
-      "q": "Do I need a bra with it?",
-      "a": "<p>Most styles have cups or a fitted bust. The High-Back, the Fajas Firm Control and the Waist Cincher leave the bust free, so wear them with your own bra.</p>"
-     }
-    },
-    "q5": {
-     "type": "q",
-     "settings": {
-      "q": "Will shapewear change my body?",
-      "a": "<p>No. It smooths and supports while you wear it. It does not change your weight or your shape once it is off.</p>"
-     }
-    },
-    "q6": {
-     "type": "q",
-     "settings": {
-      "q": "Are the 3D views the real product?",
-      "a": "<p>Each one is rebuilt from our product photos: the cut, the seams, the closures and the shades. Small folds may look different on you. Photos of the garment follow on every product page.</p>"
-     }
-    }
-   },
-   "block_order": [
-    "q1",
-    "q2",
-    "q3",
-    "q4",
-    "q5",
-    "q6"
-   ]
-  },
-  "reviews": {
-   "type": "sil-reviews",
-   "settings": {}
-  }
- },
- "order": [
-  "main",
-  "close",
-  "pairs",
-  "faq",
-  "reviews"
- ]
+  "order": [
+    "main",
+    "close",
+    "pairs",
+    "faq",
+    "reviews"
+  ]
 }
