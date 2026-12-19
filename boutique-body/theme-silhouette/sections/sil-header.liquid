@@ -9,7 +9,7 @@
         {%- for b in section.blocks -%}{%- if b.type == 'link' and b.settings.label != blank -%}<a href="{{ b.settings.url }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}
       </nav>
     </div>
-    <a class="hd__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{{ 'sil-logo.svg' | inline_asset_content }}</a>
+    <a class="hd__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{% render 'sil-logo' %}</a>
     <div class="hd__r">
       <button class="ic" type="button" data-open="search" aria-label="{{ 'nav.search' | t }}">{% render 'sil-icon', i: 'search' %}</button>
       <a class="ic only-d" href="{{ routes.account_url }}" aria-label="{{ 'nav.account' | t }}"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.600-4.500 3.600-6.500 7.500-6.500s6.900 2 7.500 6.500"/></svg></a>
