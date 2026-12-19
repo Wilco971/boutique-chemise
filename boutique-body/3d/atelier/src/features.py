@@ -25,7 +25,7 @@ def atlas_uv(G):
         for _ in range(5): nb=np.asarray(Q@k.astype(float)).ravel(); k=k|(pres&(nb>=2))
         for _ in range(3): nb=np.asarray(Q@k.astype(float)).ravel(); k=k&~(pres&(nb<=.5))
         G['ilot']=k; print('gousset :',int(k.sum()),'triangles, passes',it+1)
-    k=G['ilot']; R,T=G['R'],G['T']; uv[k]=np.stack([.050+R[T[k]][:,:,0]*.40,.945+R[T[k]][:,:,1]*.40],2); return uv
+    k=G['ilot']; R,T=G['R'],G['T']; uv[k]=np.stack([G.get('ilot_x',.050)+R[T[k]][:,:,0]*.40,.945+R[T[k]][:,:,1]*.40],2); return uv
 def sm(a,b,x): t=np.clip((x-a)/(b-a),0,1); return t*t*(3-2*t)
 def noise(W,H,cell,seed,ax=1.,ay=1.):
     r=np.random.default_rng(seed); a=r.normal(size=(max(int(H/cell/ay)+3,4),max(int(W/cell/ax)+3,4))).astype(np.float32); n=cv2.resize(a,(W,H),interpolation=cv2.INTER_CUBIC); return n/n.std()

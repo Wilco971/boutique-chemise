@@ -1,0 +1,4 @@
+<section class="s w" id="faq"><div class="faq"><div><h2 class="rv">{{ section.settings.t }}</h2>{% if section.settings.p != blank %}<p style="margin-top:16px;max-width:34ch">{{ section.settings.p }}</p>{% endif %}</div><div>{%- for b in section.blocks -%}<details class="q" name="faq-{{ section.id }}" {{ b.shopify_attributes }}><summary>{{ b.settings.q }}{% render 'sil-icon', i: 'plus' %}</summary><div>{{ b.settings.a }}</div></details>{%- endfor -%}</div></div></section>
+{% schema %}
+{"name":"Questions","settings":[{"type":"text","id":"t","label":"Title","default":"Questions, answered"},{"type":"textarea","id":"p","label":"Text"}],"blocks":[{"type":"q","name":"Question","settings":[{"type":"text","id":"q","label":"Question"},{"type":"richtext","id":"a","label":"Answer"}]}],"presets":[{"name":"Questions"}]}
+{% endschema %}

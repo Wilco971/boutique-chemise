@@ -1,0 +1,177 @@
+{
+ "type": "footer",
+ "name": "Footer",
+ "sections": {
+  "join": {
+   "type": "sil-join",
+   "settings": {}
+  },
+  "footer": {
+   "type": "sil-footer",
+   "blocks": {
+    "f0": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "All shapewear",
+      "url": "/collections/curvesonnet"
+     }
+    },
+    "f1": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "Mid-thigh",
+      "url": "/collections/mid-thigh-bodysuits"
+     }
+    },
+    "f2": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "Thong",
+      "url": "/collections/thong-bodysuits"
+     }
+    },
+    "f3": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "Brief & boyshort",
+      "url": "/collections/brief-boyshort-bodysuits"
+     }
+    },
+    "f4": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "Backless & high-back",
+      "url": "/collections/backless-high-back-bodysuits"
+     }
+    },
+    "f5": {
+     "type": "link",
+     "settings": {
+      "col": "shop",
+      "label": "Fajas & waist",
+      "url": "/collections/fajas-firm-control"
+     }
+    },
+    "f6": {
+     "type": "link",
+     "settings": {
+      "col": "help",
+      "label": "Size guide",
+      "url": "/pages/size-guide"
+     }
+    },
+    "f7": {
+     "type": "link",
+     "settings": {
+      "col": "help",
+      "label": "Shipping & returns",
+      "url": "/pages/shipping-and-returns"
+     }
+    },
+    "f8": {
+     "type": "link",
+     "settings": {
+      "col": "help",
+      "label": "Contact us",
+      "url": "/pages/contact"
+     }
+    },
+    "f9": {
+     "type": "link",
+     "settings": {
+      "col": "about",
+      "label": "Our story",
+      "url": "/pages/story"
+     }
+    },
+    "f10": {
+     "type": "link",
+     "settings": {
+      "col": "about",
+      "label": "3D studio",
+      "url": "/?view=studio"
+     }
+    },
+    "f11": {
+     "type": "link",
+     "settings": {
+      "col": "about",
+      "label": "Creators",
+      "url": "/pages/creators"
+     }
+    },
+    "f12": {
+     "type": "link",
+     "settings": {
+      "col": "legal",
+      "label": "Terms of service",
+      "url": "/pages/terms-of-service"
+     }
+    },
+    "f13": {
+     "type": "link",
+     "settings": {
+      "col": "legal",
+      "label": "Privacy policy",
+      "url": "/pages/privacy-policy"
+     }
+    },
+    "f14": {
+     "type": "link",
+     "settings": {
+      "col": "legal",
+      "label": "Cookie policy",
+      "url": "/pages/cookie-policy"
+     }
+    },
+    "f15": {
+     "type": "link",
+     "settings": {
+      "col": "legal",
+      "label": "Legal notice",
+      "url": "/pages/legal-notice"
+     }
+    },
+    "f16": {
+     "type": "link",
+     "settings": {
+      "col": "legal",
+      "label": "Your privacy choices",
+      "url": "/pages/data-sharing-opt-out"
+     }
+    }
+   },
+   "block_order": [
+    "f0",
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6",
+    "f7",
+    "f8",
+    "f9",
+    "f10",
+    "f11",
+    "f12",
+    "f13",
+    "f14",
+    "f15",
+    "f16"
+   ],
+   "settings": {
+    "cta_u": "/pages/size-guide"
+   }
+  }
+ },
+ "order": [
+  "join",
+  "footer"
+ ]
+}

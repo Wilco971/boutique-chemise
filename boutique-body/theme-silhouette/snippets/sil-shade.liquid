@@ -1,0 +1,18 @@
+{%- comment -%} Colour name -> swatch background. mod: model key, for shades that differ from one knit to another {%- endcomment -%}
+{%- assign n = name | handleize -%}
+{%- case n -%}
+{%- when 'black' -%}#1D1B1D
+{%- when 'cocoa' -%}#5B3A33
+{%- when 'jasper' -%}#855F50
+{%- when 'khaki' -%}{%- if mod == 'plunge' -%}#B98F7C{%- elsif mod == 'strong' -%}#BE9484{%- elsif mod == 'boyshort' -%}#C39E88{%- else -%}#C9A58C{%- endif -%}
+{%- when 'red' -%}#B3122B
+{%- when 'white' -%}#F4F1EC
+{%- when 'clay' -%}#DCB38E
+{%- when 'espresso' -%}#42241D
+{%- when 'cappuccino' -%}#AC7350
+{%- when 'coffee' -%}#74452F
+{%- when 'skin' -%}{%- if mod == 'cincher' -%}#B68D7F{%- elsif mod == 'fullbody' -%}#D3B59B{%- else -%}#C6A387{%- endif -%}
+{%- when 'brown-leopard' -%}radial-gradient(circle at 30% 35%,#251813 0 14%,#0000 15%),radial-gradient(circle at 68% 28%,#251813 0 12%,#0000 13%),radial-gradient(circle at 55% 68%,#251813 0 15%,#0000 16%),radial-gradient(circle at 20% 75%,#251813 0 10%,#0000 11%),#80604A
+{%- when 'pink-leopard' -%}radial-gradient(circle at 30% 35%,#97403A 0 14%,#0000 15%),radial-gradient(circle at 68% 28%,#97403A 0 12%,#0000 13%),radial-gradient(circle at 55% 68%,#97403A 0 15%,#0000 16%),radial-gradient(circle at 20% 75%,#97403A 0 10%,#0000 11%),#EBD6E6
+{%- else -%}#BD8869
+{%- endcase -%}

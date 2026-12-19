@@ -56,7 +56,7 @@ def bump(nt,h,dist,nrm=None,strength=1.):
     return b.outputs[0]
 def mat(name):
     m=bpy.data.materials.new(name); m.use_nodes=True; nt=m.node_tree; return m,nt,nt.nodes['Principled BSDF']
-def fabric(c,G,knit_amp=.085):
+def fabric(c,G,knit_amp=.085,tex='maille16.png',tuile=(150.,.00624)):
     m,nt,b=mat('Maille'); L=nt.links; rl=img(nt,TX+'relief16.png',uv='Patron'); z=img(nt,TX+'zones.png',uv='Patron',interp='Linear'); sp=N_(nt,'ShaderNodeSeparateColor'); L.new(z.outputs[0],sp.inputs[0]); sh,dk,ls=sp.outputs
     lo,hi=G['vrange']; hv=hi-lo+2*features.PAD; uv=N_(nt,'ShaderNodeUVMap'); uv.uv_map='Patron'
     st=N_(nt,'ShaderNodeTexNoise'); mp=N_(nt,'ShaderNodeVectorMath',operation='MULTIPLY'); L.new(uv.outputs[0],mp.inputs[0]); mp.inputs[1].default_value=(620,9,1); L.new(mp.outputs[0],st.inputs['Vector']); st.inputs['Detail'].default_value=2
@@ -65,7 +65,7 @@ def fabric(c,G,knit_amp=.085):
     col=mix(nt,math(nt,'MULTIPLY',sh,c.get('voile',1.)),c['plein'],c['leger']); g=math(nt,'ADD',1.,math(nt,'MULTIPLY',rac,math(nt,'ADD',math(nt,'MULTIPLY',math(nt,'SUBTRACT',st.outputs[0],.5),c['stries']),math(nt,'MULTIPLY',math(nt,'SUBTRACT',br.outputs[0],.5),math(nt,'MULTIPLY',c['stries']*1.1,math(nt,'ADD',.25,sh))))))
     g=math(nt,'MULTIPLY',g,math(nt,'SUBTRACT',1.,math(nt,'MULTIPLY',dk,.42))); cc_=N_(nt,'ShaderNodeCombineColor'); [L.new(g,cc_.inputs[i]) for i in range(3)]; L.new(mix(nt,1.,col,cc_.outputs[0],'MULTIPLY'),b.inputs['Base Color'])
     L.new(math(nt,'SUBTRACT',c['rug'],math(nt,'MULTIPLY',ls,.05)),b.inputs['Roughness']); b.inputs['Specular IOR Level'].default_value=c['spec']; b.inputs['Sheen Weight'].default_value=c['velours']; b.inputs['Sheen Roughness'].default_value=.38; b.inputs['Sheen Tint'].default_value=(*c['velours_teinte'],1)
-    kn=img(nt,TX+'maille16.png',uv='Patron',scale=(1200/8,hv/.00078/8),interp='Linear'); n1=bump(nt,kn.outputs[0],knit_amp*MM); n2=bump(nt,rl.outputs[0],2*MM,n1); L.new(n2,b.inputs['Normal']); return m
+    kn=img(nt,TX+tex,uv='Patron',scale=(tuile[0],hv/tuile[1]),interp='Linear'); n1=bump(nt,kn.outputs[0],knit_amp*MM); n2=bump(nt,rl.outputs[0],2*MM,n1); L.new(n2,b.inputs['Normal']); return m
 def trim(name,c,tex,sc,amp,rough,sheen,spec,noise=True):
     m,nt,b=mat(name); L=nt.links; b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec; b.inputs['Sheen Weight'].default_value=sheen; b.inputs['Sheen Roughness'].default_value=.35; b.inputs['Sheen Tint'].default_value=(*[min(1,x*2+.15) for x in c],1)
     t=img(nt,TX+tex,uv='UVMap',scale=sc,interp='Linear'); L.new(bump(nt,t.outputs[0],amp*MM),b.inputs['Normal']); return m

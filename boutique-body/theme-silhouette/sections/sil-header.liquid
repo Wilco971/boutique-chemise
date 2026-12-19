@@ -1,0 +1,38 @@
+{%- assign col = collections[section.settings.collection] -%}{%- if col == blank -%}{%- assign col = collections['all'] -%}{%- endif -%}
+{%- if section.settings.m1 != blank -%}<div class="anno" role="region" aria-label="Store information"><p>{{ section.settings.m1 }}</p>{% if section.settings.m2 != blank %}<p>{{ section.settings.m2 }}</p>{% endif %}{% if section.settings.m3 != blank %}<p>{{ section.settings.m3 }}</p>{% endif %}</div>{%- endif -%}
+<div class="hdw{% unless template.name == 'index' %} solid{% endunless %}">
+  <header class="hd">
+    <div class="hd__l">
+      <button class="ic burger" type="button" data-open="menu" aria-label="{{ 'nav.menu' | t }}">{% render 'sil-icon', i: 'menu' %}</button>
+      <nav class="hd__n" aria-label="Main">
+        <button type="button" data-mega aria-expanded="false" aria-controls="mega">{{ 'nav.shop' | t }}{% render 'sil-icon', i: 'down' %}</button>
+        {%- for b in section.blocks -%}{%- if b.type == 'link' and b.settings.label != blank -%}<a href="{{ b.settings.url }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}
+      </nav>
+    </div>
+    <a class="hd__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">{{ 'sil-logo.svg' | inline_asset_content }}</a>
+    <div class="hd__r">
+      <button class="ic" type="button" data-open="search" aria-label="{{ 'nav.search' | t }}">{% render 'sil-icon', i: 'search' %}</button>
+      <a class="ic only-d" href="{{ routes.account_url }}" aria-label="{{ 'nav.account' | t }}"><svg class="i" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.600-4.500 3.600-6.500 7.500-6.500s6.900 2 7.500 6.500"/></svg></a>
+      <button class="ic" type="button" data-open="bag" aria-label="{{ 'nav.bag' | t }}">{% render 'sil-icon', i: 'bag' %}<b data-count-bag>{% if cart.item_count > 0 %}{{ cart.item_count }}{% endif %}</b></button>
+    </div>
+    <div class="mega" id="mega"><div><div class="mega__g">
+      <div class="mega__c">{%- for b in section.blocks -%}{%- if b.type == 'cut' and b.settings.label != blank -%}<a href="{{ b.settings.url }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}</div>
+      <div class="mega__m">{%- for p in col.products limit: 11 -%}{%- capture mk -%}{%- render 'sil-model', handle: p.handle -%}{%- endcapture -%}{%- if mk != blank -%}<a href="{{ p.url }}"><img src="{{ 'cs-' | append: mk | append: '-black-front.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">{% render 'sil-name', product: p %}</a>{%- endif -%}{%- endfor -%}</div>
+    </div></div></div>
+  </header>
+</div>
+<dialog class="pan pan--l" id="menu" aria-label="{{ 'nav.menu' | t }}"><div class="mn">
+  <div class="mn__h"><b>{{ 'nav.shop' | t }}</b><button class="ic" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'sil-icon', i: 'close' %}</button></div>
+  <div class="mn__b">
+    <div class="mn__s">{%- for p in col.products limit: 11 -%}{%- capture mk -%}{%- render 'sil-model', handle: p.handle -%}{%- endcapture -%}{%- if mk != blank -%}<a href="{{ p.url }}"><img src="{{ 'cs-' | append: mk | append: '-black-front.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">{% render 'sil-name', product: p %}</a>{%- endif -%}{%- endfor -%}</div>
+    {%- for b in section.blocks -%}{%- if b.type == 'cut' and b.settings.label != blank -%}<a href="{{ b.settings.url }}">{{ b.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}
+    <div class="mn__f">{%- for b in section.blocks -%}{%- if b.type == 'link' and b.settings.label != blank -%}<a href="{{ b.settings.url }}">{{ b.settings.label | escape }}</a>{%- endif -%}{%- endfor -%}<a href="{{ routes.account_url }}">{{ 'nav.account' | t }}</a></div>
+  </div></div>
+</dialog>
+<dialog class="srch" id="search" aria-label="{{ 'nav.search' | t }}">
+  <form action="{{ routes.search_url }}" role="search">{% render 'sil-icon', i: 'search' %}<label class="sr" for="sq">{{ 'nav.search' | t }}</label><input id="sq" name="q" type="search" placeholder="{{ 'nav.search_hint' | t }}" autocomplete="off" enterkeyhint="search"><input type="hidden" name="type" value="product"><button class="ic" type="button" data-close aria-label="{{ 'general.close' | t }}">{% render 'sil-icon', i: 'close' %}</button></form>
+  <div class="srch__r">{%- for p in col.products limit: 14 -%}{%- capture mk -%}{%- render 'sil-model', handle: p.handle -%}{%- endcapture -%}{%- capture def -%}{%- render 'sil-default-shade', mod: mk -%}{%- endcapture -%}<a href="{{ p.url }}" data-k="{{ p.title | downcase | escape }} {% for o in p.options_with_values %}{{ o.values | join: ' ' | downcase | escape }} {% endfor %}">{%- if mk != blank -%}<img src="{{ 'cs-' | append: mk | append: '-' | append: def | append: '-front.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">{%- endif -%}<b>{% render 'sil-name', product: p %}</b><br>{{ p.price | money }}</a>{%- endfor -%}<p class="srch__n" hidden>{{ 'search.none' | t }}</p></div>
+</dialog>
+{% schema %}
+{"name":"Header","tag":"div","settings":[{"type":"text","id":"m1","label":"Message 1","default":"Free U.S. shipping on orders of $69.99 or more"},{"type":"text","id":"m2","label":"Message 2","default":"60-Day Fit Guarantee: free size exchanges"},{"type":"text","id":"m3","label":"Message 3","default":"Two for $69.99, any cut, any shade"},{"type":"text","id":"collection","label":"Collection shown in the menu (handle)","default":"curvesonnet"}],"blocks":[{"type":"link","name":"Link","settings":[{"type":"text","id":"label","label":"Label"},{"type":"url","id":"url","label":"Link"}]},{"type":"cut","name":"Category","settings":[{"type":"text","id":"label","label":"Label"},{"type":"url","id":"url","label":"Link"}]}],"enabled_on":{"groups":["header"]}}
+{% endschema %}

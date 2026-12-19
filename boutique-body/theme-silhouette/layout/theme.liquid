@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ page_title | escape }}{% unless page_title contains shop.name %} · {{ shop.name }}{% endunless %}</title>
+{% if page_description != blank %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+<link rel="canonical" href="{{ canonical_url }}">
+{% if settings.noindex %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta name="theme-color" content="#E7DFD5">
+<meta property="og:site_name" content="{{ shop.name | escape }}"><meta property="og:title" content="{{ page_title | escape }}"><meta property="og:url" content="{{ canonical_url }}"><meta property="og:type" content="{% if product %}product{% else %}website{% endif %}">
+{%- capture og -%}{%- if product -%}{%- capture mk -%}{%- render 'sil-model', handle: product.handle -%}{%- endcapture -%}{%- if mk != blank -%}cs-{{ mk }}-{{ product.options_by_name['Color'].values.first | default: 'Black' | handleize }}-angle.webp{%- endif -%}{%- endif -%}{%- endcapture -%}
+<meta property="og:image" content="https:{% if og != blank %}{{ og | asset_url }}{% else %}{{ 'cs-midthigh-cocoa-angle.webp' | asset_url }}{% endif %}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ 'sil-favicon.svg' | asset_url }}" type="image/svg+xml">
+{{ 'sil-playfair.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+{{ 'sil-instrument.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+<style>
+@font-face{font-family:Playfair;src:url({{ 'sil-playfair.woff2' | asset_url }}) format('woff2');font-display:swap}
+@font-face{font-family:Playfair;font-style:italic;src:url({{ 'sil-playfair-italic.woff2' | asset_url }}) format('woff2');font-display:swap}
+@font-face{font-family:Instrument;src:url({{ 'sil-instrument.woff2' | asset_url }}) format('woff2');font-weight:400 700;font-display:swap}
+:root{--studio:{{ settings.c_studio }};--cream:{{ settings.c_cream }};--ivory:{{ settings.c_ivory }};--brown:{{ settings.c_brown }};--ink:{{ settings.c_ink }};--tan:{{ settings.c_tan }};--black:{{ settings.c_black }}}
+</style>
+{{ 'sil.css' | asset_url | stylesheet_tag: preload: true }}
+<script>document.documentElement.className='js';window.SIL={routes:{root:{{ routes.root_url | json }},cart:{{ routes.cart_url | json }},add:{{ routes.cart_add_url | json }},change:{{ routes.cart_change_url | json }},search:{{ routes.predictive_search_url | json }}},prelaunch:{{ settings.prelaunch | json }},free:{{ settings.free_ship | times: 100 | round | json }},three:{{ 'sil-three.js' | asset_url | json }},viewer:{{ 'sil-viewer.js' | asset_url | json }},draco:{{ 'draco_decoder.js' | asset_url | json }},a:{{ 'sil.css' | asset_url | json }}}</script>
+<script type="importmap">{"imports":{"sil-three":{{ 'sil-three.js' | asset_url | json }},"sil-viewer":{{ 'sil-viewer.js' | asset_url | json }}}}</script>
+{{ content_for_header }}
+</head>
+<body class="t-{{ template.name | handleize }}{% if template.suffix %} t-{{ template.name | handleize }}-{{ template.suffix | handleize }}{% endif %}">
+<a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+{% sections 'header-group' %}
+<main id="main" tabindex="-1">{{ content_for_layout }}</main>
+{% sections 'footer-group' %}
+{% section 'sil-drawer' %}
+<div class="sr" role="status" aria-live="polite" id="say"></div>
+<script type="module" src="{{ 'sil.js' | asset_url }}"></script>
+</body>
+</html>

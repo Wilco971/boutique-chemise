@@ -1,0 +1,26 @@
+{%- comment -%} Product card. product, first (eager image), shade (preferred colour handle), n (index) {%- endcomment -%}
+{%- capture mk -%}{%- render 'sil-model', handle: product.handle -%}{%- endcapture -%}
+{%- assign oc = null -%}{%- assign os = null -%}
+{%- for o in product.options_with_values -%}{%- if o.name contains 'Color' -%}{%- assign oc = o -%}{%- elsif o.name contains 'Size' -%}{%- assign os = o -%}{%- endif -%}{%- endfor -%}
+{%- capture def -%}{%- render 'sil-default-shade', mod: mk -%}{%- endcapture -%}
+{%- if shade != blank -%}{%- assign def = shade -%}{%- endif -%}
+{%- capture nom -%}{%- render 'sil-name', product: product -%}{%- endcapture -%}
+<article class="card" data-card data-sizes="|{% for v in os.values %}{{ v | handleize }}|{% endfor %}" data-shades="|{% for v in oc.values %}{{ v | handleize }}|{% endfor %}" data-price="{{ product.price }}">
+  <a class="card__m" href="{{ product.url }}" aria-label="{{ product.title | escape }}" data-turn="{% if mk != blank %}{{ 'cs-turn-' | append: mk | append: '.webp' | asset_url }}{% endif %}" style="view-transition-name:p-{{ product.handle }}{{ vt }}">
+    {%- if mk != blank -%}
+      {%- assign f = 'cs-' | append: mk | append: '-' | append: def -%}
+      <img class="card__a" src="{{ f | append: '-front.webp' | asset_url }}" alt="{{ product.title | escape }}, {{ def | replace: '-', ' ' | capitalize }}, front" width="1200" height="1500" {% if first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+      <img class="card__b" src="{{ f | append: '-back.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+      <span class="card__t" aria-hidden="true"></span>
+      <span class="tag3d">{% render 'sil-icon', i: 'turn' %}3D</span>
+    {%- elsif product.featured_image -%}
+      <img class="card__a ph" src="{{ product.featured_image | image_url: width: 900 }}" alt="{{ product.title | escape }}" width="900" height="1125" loading="lazy" decoding="async">
+    {%- endif -%}
+  </a>
+  <button class="card__h" type="button" aria-pressed="false" data-save="{{ product.handle }}" aria-label="{{ 'product.save' | t }}: {{ product.title | escape }}">{% render 'sil-icon', i: 'heart' %}</button>
+  <div class="card__i">
+    <h3><a href="{{ product.url }}">{{ nom }}</a></h3>
+    {% render 'sil-price', now: product.price, cap: product.compare_at_price %}
+    {%- if oc -%}<ul class="dots" aria-label="{{ oc.values.size }} {{ 'product.shades' | t }}">{%- for v in oc.values -%}<li><button type="button" title="{{ v }}" aria-label="{{ v }}" data-dot="{% if mk != blank %}{{ 'cs-' | append: mk | append: '-' | append: v | append: '' | handleize | append: '-front.webp' | asset_url }}{% endif %}" data-url="{{ product.url }}" data-shade="{{ v | handleize }}"><i style="--c:{% render 'sil-shade', name: v, mod: mk %}"></i></button></li>{%- endfor -%}</ul>{%- endif -%}
+  </div>
+</article>

@@ -1,0 +1,1 @@
+<span class="price">{%- if cap and cap > now -%}<s><span class="sr">{{ 'product.was' | t }} </span>{{ cap | money }}</s> <b><span class="sr">{{ 'product.now' | t }} </span>{{ now | money }}</b>{%- else -%}<b>{{ now | money }}</b>{%- endif -%}</span>

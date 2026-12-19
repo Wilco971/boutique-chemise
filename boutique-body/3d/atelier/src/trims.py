@@ -133,7 +133,7 @@ def arche(G,S,step):
         return out
     P=jambe(-1)[::-1]+A0+jambe(1)
     P=resample(np.array(P),step); P=smooth(P,.006,step,it=3); P=resample(P,step); P,_=S.near(P); P=smooth(P,.004,step,it=2); A,b,nn,tt=band(S,P,mm(ARCHE_W if WEB else ARCHE),False,1.,step=step); return grid_mesh(A)
-def build(G,bodyS,step=.0015):
+def build(G,bodyS,step=.0015,jambe=None,avec_arche=True,bretelles=True):
     S=Surf(G['X'],G['T']); C=curves(G,S,step); out={}; info={'C':C}
     # biais
     L=[]; st=[]
@@ -147,9 +147,10 @@ def build(G,bodyS,step=.0015):
     out['biais']=merge(L); info['biais']=st
     L=[]
     for k in('ourA','ourB'):
-        sg=outward(S,G,C[k],True); A,b,n,t=band(S,C[k],mm(OURLET_W if WEB else OURLET),True,sg,step=step); L.append(grid_mesh(A,True)); info[k]=(A,b,n,t)
+        sg=outward(S,G,C[k],True); A,b,n,t=band(S,C[k],mm(jambe if jambe else (OURLET_W if WEB else OURLET)),True,sg,step=step); L.append(grid_mesh(A,True)); info[k]=(A,b,n,t)
     out['ourlets']=merge(L)
-    out['arche']=arche(G,S,step)
+    if avec_arche: out['arche']=arche(G,S,step)
+    if not bretelles: info['bretelles']={}; return out,info,S
     # bretelles
     W=.0145; strap=[];metal=[];tabs=[]; stl=[]
     for A_,b_,n_,t_ in ([] if WEB else info['biais']):

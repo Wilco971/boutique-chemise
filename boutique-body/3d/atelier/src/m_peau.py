@@ -1,0 +1,6 @@
+"""Couleur de peau du corps entier, cuite une fois pour tous les GLB (sans ombre)."""
+import sys,time; sys.path.insert(0,'/home/claude/w3d/src')
+import numpy as np, bpy, bl, scene, shape, cc, m_base as mb
+t=time.time(); s=bl.reset(); M=shape.M; B=mb.base(); F=M.F; arm=np.load('/home/claude/w3d/out/arm.npy'); hip=B.V0[M.meta['joints']['foot.L____head']].mean(0)[2]; c=B.V0[F].mean(1); k=(c[:,2]>hip+.02)&(c[:,2]<B.zst+.205); S,FL,FT,UV=cc.subdiv(F[k],len(B.V0),2,M.FT[k],M.UV); P=S@B.VP; u=np.unique(FL); inv=np.zeros(len(P),int); inv[u]=np.arange(len(u))
+o=bl.mesh('Corps',P[u],inv[FL],mat=scene.skin({}),uv=UV,FT=FT); m=o.data.materials[0]; nt=m.node_tree; b=nt.nodes['Principled BSDF']; e=nt.nodes.new('ShaderNodeEmission'); nt.links.new(b.inputs['Base Color'].links[0].from_socket,e.inputs[0]); out=[n for n in nt.nodes if n.type=='OUTPUT_MATERIAL'][0]; nt.links.new(e.outputs[0],out.inputs[0])
+im=bpy.data.images.new('peau',2048,2048,float_buffer=False); im.colorspace_settings.name='sRGB'; n=nt.nodes.new('ShaderNodeTexImage'); n.image=im; nt.nodes.active=n; bpy.context.view_layer.objects.active=o; o.select_set(True); s.render.bake.margin=14; s.cycles.samples=4; bpy.ops.object.bake(type='EMIT'); im.filepath_raw='/home/claude/w3d/tex/peau_entiere.png'; im.file_format='PNG'; im.save(); print('peau entière',round(time.time()-t),'s')

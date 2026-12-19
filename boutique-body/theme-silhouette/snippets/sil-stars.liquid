@@ -1,0 +1,3 @@
+{%- comment -%} Real reviews only: rating and count come from the review app. With none, the stars stay empty. {%- endcomment -%}
+{%- assign n = product.metafields.reviews.rating_count.value | default: 0 | plus: 0 -%}{%- assign r = product.metafields.reviews.rating.value.rating | default: product.metafields.reviews.rating.value | default: 0 | plus: 0 -%}
+<a class="st" href="#reviews"><span aria-hidden="true">{%- for k in (1..5) -%}{%- if n > 0 and r >= k -%}{%- render 'sil-icon', i: 'star', class: 'f' -%}{%- else -%}{%- render 'sil-icon', i: 'star' -%}{%- endif -%}{%- endfor -%}</span><span>{% if n > 0 %}{{ r }} · {{ 'reviews.count' | t: count: n }}{% else %}{{ 'reviews.none' | t }}{% endif %}</span></a>

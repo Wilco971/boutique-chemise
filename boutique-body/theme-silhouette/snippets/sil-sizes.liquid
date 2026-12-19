@@ -1,0 +1,8 @@
+{%- comment -%} Size finder and table. Numbers come from the published size guide. {%- endcomment -%}
+{%- assign rows = 'XS;31.5–33.5;24–26;34.5–36.5|S;33.5–35.5;26–28;36.5–38.5|M;35.5–38.5;28–31.5;38.5–41.5|L;38.5–41.5;31.5–34.5;41.5–44.5|XL;41.5–44.5;34.5–37.5;44.5–47.5|2XL;44.5–47.5;37.5–41;47.5–50.5|3XL;47.5–50.5;41–44.5;50.5–54|4XL;50.5–54;44.5–48;54–57.5|5XL;54–57.5;48–51.5;57.5–61' | split: '|' -%}
+<div class="fit__g" data-fit>
+  <div><div class="fit__r" aria-live="polite">L</div><p class="fit__o"></p>
+    <div class="rg"><div><label for="wa{{ id }}">{{ 'size.waist' | t }}<output data-w></output></label><input id="wa{{ id }}" name="waist" type="range" min="24" max="54" step="0.5" value="33"></div><div><label for="hi{{ id }}">{{ 'size.hips' | t }}<output data-h></output></label><input id="hi{{ id }}" name="hip" type="range" min="34.5" max="63" step="0.5" value="43"></div></div></div>
+  <div><div style="display:flex;justify-content:space-between;align-items:center;gap:16px"><h3>{{ 'size.table' | t }}</h3><div class="units" role="group" aria-label="{{ 'size.units' | t }}"><button type="button" data-unit="in" aria-pressed="true">in</button><button type="button" data-unit="cm" aria-pressed="false">cm</button></div></div>
+    <table class="tb"><thead><tr><th scope="col">{{ 'size.size' | t }}</th><th scope="col">{{ 'size.bust' | t }}</th><th scope="col">{{ 'size.waist' | t }}</th><th scope="col">{{ 'size.hips' | t }}</th></tr></thead><tbody>{%- for r in rows -%}{%- assign c = r | split: ';' -%}<tr data-s="{{ c[0] }}"><th scope="row">{{ c[0] }}</th><td data-in="{{ c[1] }}">{{ c[1] }}</td><td data-in="{{ c[2] }}">{{ c[2] }}</td><td data-in="{{ c[3] }}">{{ c[3] }}</td></tr>{%- endfor -%}</tbody></table></div>
+</div>
