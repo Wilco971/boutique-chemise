@@ -1,0 +1,5 @@
+import sys,json; sys.path.insert(0,'/home/claude/w3d/src'); import numpy as np, m_base as mb
+B=mb.base(); B.large(True); L={'mac-seat':('midthigh','Cocoa','ar',.07,.78,(.55,1,.05),.42,1),'mac-hooks':('firm','Black','av',0,.62,(-.5,-1,.05),.26,1),'mac-lace':('fullbody','Skin','av',.085,1.30,(-.3,-1,.0),.26,1),'mac-arches':('highback','Cappuccino','av',.04,.68,(-.2,-1,.05),.30,1),'mac-zip':('cincher','Coffee','av',0,.60,(-.45,-1,.1),.26,1),'mac-strap':('strong','Cocoa','ar',.095,.17,(.35,1,.2),.24,1),'ed-firm':('firm','Black','av',0,.50,(-.6,-1,.02),.62,1.25),'ed-print':('plunge','Brown Leopard','av',0,.44,(.50,-1,.03),.60,1.25)}
+R={}
+for n,(m,c,k,x,t,d,o,ra) in L.items(): q=B.pt((k,abs(x),t),1); P=B.P[np.argmin(np.linalg.norm(B.R-q,axis=1))]; d=np.array(d)/np.linalg.norm(d); R[n]=dict(m=m,c=c,T=[float(P[0]),float(P[2]),float(-P[1])],az=float(np.arctan2(d[0],-d[1])),el=float(np.arcsin(d[2])),o=o,ra=ra)
+json.dump(R,open('/home/claude/w3d/out/points_macros.json','w')); print(R['mac-seat'])
