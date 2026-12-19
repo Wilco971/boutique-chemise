@@ -3,7 +3,7 @@
 {%- assign sz = '' -%}{%- assign co = '' -%}{%- for o in l.options_with_values -%}{%- if o.name contains 'Color' -%}{%- assign co = o.value -%}{%- elsif o.name contains 'Size' -%}{%- assign sz = o.value -%}{%- endif -%}{%- endfor -%}
 <div class="li" data-key="{{ l.key }}">
   <a href="{{ l.url }}" tabindex="-1" aria-hidden="true">{%- if mk != blank -%}<img src="{{ 'cs-' | append: mk | append: '-' | append: co | handleize | append: '-front.webp' | asset_url }}" alt="" width="1200" height="1500" loading="lazy">{%- elsif l.image -%}<img src="{{ l.image | image_url: width: 240 }}" alt="" width="240" height="300" loading="lazy">{%- endif -%}</a>
-  <div><h3><a href="{{ l.url }}">{% render 'sil-name', product: l.product %}</a></h3><p>{{ co }}{% if sz != blank and co != blank %}, {% endif %}{{ sz }}</p>
+  <div><{{ lv | default: 'h3' }} class="h3"><a href="{{ l.url }}">{% render 'sil-name', product: l.product %}</a></{{ lv | default: 'h3' }}><p>{{ co }}{% if sz != blank and co != blank %}, {% endif %}{{ sz }}</p>
     <div class="qt"><button type="button" data-qty="{{ l.quantity | minus: 1 }}" aria-label="{% if l.quantity == 1 %}{{ 'bag.remove' | t }}{% else %}{{ 'bag.less' | t }}{% endif %}: {{ l.product.title | escape }}">{% if l.quantity == 1 %}{% render 'sil-icon', i: 'close' %}{% else %}{% render 'sil-icon', i: 'minus' %}{% endif %}</button><span>{{ l.quantity }}</span><button type="button" data-qty="{{ l.quantity | plus: 1 }}" aria-label="{{ 'bag.more' | t }}: {{ l.product.title | escape }}">{% render 'sil-icon', i: 'plus' %}</button></div>
     {%- for d in l.line_level_discount_allocations -%}<p style="margin-top:6px;font-weight:600;color:var(--brown)">{{ d.discount_application.title }} (−{{ d.amount | money }})</p>{%- endfor -%}
   </div>

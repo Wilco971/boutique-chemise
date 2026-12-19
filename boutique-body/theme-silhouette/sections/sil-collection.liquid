@@ -12,7 +12,7 @@
   <div class="fb__r"><span>{{ 'filters.shade' | t }}</span>{%- assign sl = shades | split: ';' -%}{%- for s in sl -%}{%- if s != blank -%}<button class="sw" type="button" data-f="shade" data-v="{{ s | handleize }}" title="{{ s }}" aria-label="{{ s }}" aria-pressed="false"><i style="--c:{% render 'sil-shade', name: s %}"></i></button>{%- endif -%}{%- endfor -%}</div>
   <button class="lk" type="button" data-clear hidden>{{ 'filters.clear' | t }}</button><output data-count aria-live="polite">{{ 'filters.count' | t: count: collection.products_count }}</output>
 </div>
-<section class="w" style="padding-block:clamp(20px,2.4vw,36px) var(--y)"><div class="gr" data-grid>
+<section class="w" style="padding-block:clamp(20px,2.4vw,36px) var(--y)"><h2 class="sr">{{ 'filters.styles' | t }}</h2><div class="gr" data-grid>
 {%- paginate collection.products by 48 -%}{%- assign k = 0 -%}{%- for p in collection.products -%}{%- if forloop.first -%}{%- render 'sil-card', product: p, first: true -%}{%- else -%}{%- render 'sil-card', product: p -%}{%- endif -%}{%- assign k = k | plus: 1 -%}
 {%- for b in section.blocks -%}{%- if b.settings.after == k and collection.products_count > 6 -%}<a class="ed{% if b.settings.one %} ed--1{% endif %}" href="{{ b.settings.url }}" {{ b.shopify_attributes }}>{%- if b.settings.image -%}{%- assign im = b.settings.image | image_url: width: 1600 -%}{%- else -%}{%- assign im = b.settings.asset | asset_url -%}{%- endif -%}<img src="{{ im }}" alt="" width="1200" height="1200" loading="lazy"><div><h3>{{ b.settings.t }}</h3><p>{{ b.settings.p }}</p></div></a>{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endpaginate -%}
 <p class="none" hidden>{{ 'filters.none' | t }}</p></div></section>

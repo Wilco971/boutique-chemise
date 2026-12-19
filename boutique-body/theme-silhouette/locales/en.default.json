@@ -98,6 +98,7 @@
   "shade": "Shade",
   "cut": "Cut",
   "clear": "Clear",
+  "styles": "Styles",
   "none": "Nothing in this combination yet. Try another size or shade.",
   "count": {
    "one": "{{ count }} style",
@@ -287,5 +288,12 @@
   "cincher_2": "Front zipper",
   "cincher_3": "Detachable straps",
   "cincher_4": "Sizes 3XS to 5XL"
+ },
+ "lock": {
+  "title": "{{ shop }} opens soon",
+  "enter": "Enter with a password",
+  "password": "Store password",
+  "go": "Enter",
+  "wrong": "That password does not match. Try again."
  }
 }

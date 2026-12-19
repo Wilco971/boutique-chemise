@@ -74,6 +74,9 @@ const mount = async (box, o = {}) => { const bar = $('.v3__l', box); const {stud
 const LABEL = {front: 'Front', angle: 'Angle', side: 'Side', back: 'Back', neckline: 'Neckline', strap: 'Strap', seat: 'Seat', hem: 'Hem', waist: 'Waist', hip: 'Hip', upperback: 'Upper back', closure: 'Closure', lace: 'Lace', arches: 'Knit', cup: 'Cup'};
 const buttons = (nav, api, keys) => { nav.innerHTML = ['angle', 'front', 'side', 'back', ...keys].map(k => `<button type="button" data-view="${k}" aria-pressed="${k === 'angle'}">${LABEL[k]}</button>`).join(''); nav.hidden = false; nav.onclick = e => { const b = e.target.closest('button'); if (!b) return; api.view(b.dataset.view); $$('button', nav).forEach(x => x.setAttribute('aria-pressed', x === b)); b.scrollIntoView({block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth'}); }; };
 
+/* opening page: the body turns on its own until someone takes it */
+{ const b = $('.lock .hero__c'); if (b && gl && !calm) idle(async () => { try { const {api} = await mount(b, {clear: true, zoom: false}), c = api.at('front'); c.az = -24 * Math.PI / 180; c.el = 4 * Math.PI / 180; c.d = 3.45; c.T.set(0, .115, 0); api.put(c); api.controls.autoRotateSpeed = 2.2; window.__lock = api; setTimeout(() => api.spin(true), 900); } catch (e) { console.warn(e); } }); }
+
 /* product */
 { const pd = $('.pd'); if (pd) {
   const D = JSON.parse($('#pd-data').textContent), box = $('.v3', pd), f = $('form[data-buy]', pd); let api, shade = D.shade, size = D.size;
