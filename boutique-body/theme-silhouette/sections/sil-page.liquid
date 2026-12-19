@@ -9,7 +9,7 @@
 {%- else -%}
 <div class="pg"{% unless help contains h %} style="grid-template-columns:minmax(0,760px);justify-content:center"{% endunless %}>
 {%- if help contains h -%}<nav aria-label="{{ 'pages.help' | t }}">{%- for x in help -%}{%- assign q = pages[x] -%}{%- if q.url != blank -%}<a href="{{ q.url }}"{% if x == h %} aria-current="page"{% endif %}>{{ q.title }}</a>{%- endif -%}{%- endfor -%}</nav>{%- endif -%}
-<article class="rte">{%- unless page.content contains '<h1' -%}<h1>{{ page.title }}</h1>{%- endunless -%}{{ page.content }}
+<article class="rte">{%- unless page.content contains '<h1' -%}<h1>{{ page.title }}</h1>{%- endunless -%}{{ page.content | replace: '<p>---</p>', '<hr>' }}
 {%- if h == 'contact' -%}<h2>{{ section.settings.form_t }}</h2>{%- form 'contact', class: 'fm' -%}{%- if form.posted_successfully? -%}<p role="status"><b>{{ 'contact.sent' | t }}</b></p>{%- endif -%}{%- if form.errors -%}<p role="alert">{{ 'contact.error' | t }}</p>{%- endif -%}<label>{{ 'contact.name' | t }}<input name="contact[name]" autocomplete="name"></label><label>{{ 'contact.email' | t }}<input type="email" name="contact[email]" required autocomplete="email"></label><label>{{ 'contact.order' | t }}<input name="contact[order]"></label><label>{{ 'contact.message' | t }}<textarea name="contact[body]" required></textarea></label><button class="btn" type="submit">{{ 'contact.send' | t }}</button>{%- endform -%}{%- endif -%}</article></div>
 {%- endif -%}
 {% schema %}
