@@ -4,6 +4,14 @@ Ce prompt MET À JOUR et complète le prompt du 17/12/2026 (`prompt-claude-appli
 
 ---
 
+## Documents de référence (à lire avant de commencer, dans cet ordre)
+
+1. **Le code en production** : dossier `suivi-heures-paie/mes-heures/` — `index.html`, `app-core.js`, `sw.js` (cache v7), `test-calculs.js`, et les données réelles de Wilco chargées dans l'application. C'est ton point de départ, pas l'aperçu design non déployé.
+2. **La spec et les images du modèle** : `suivi-heures-paie/modele-profpicsou/recopie-cadran-spec.md` et le dossier `suivi-heures-paie/modele-profpicsou/frames/` (images de la vidéo du modèle, écran par écran).
+3. **Les prompts précédents** : `suivi-heures-paie/prompt-claude-application-mes-heures.txt` (17/12/2026) et son complément du 18/12/2026 — leurs règles restent en vigueur : §B (règles métier non négociables), §D (règles de calcul), §E (format d'import du planning), §I (critères d'acceptation).
+
+---
+
 Claude, tu mets à jour l'application **« Mes Heures »** de Wilco (suivi des heures et de la paie d'un conducteur de bus intérimaire chez Ilévia). Objectif de cette mise à jour : amener Mes Heures **au même niveau de complétude et de finition que l'application terminée de notre modèle**, en recopiant ce modèle fidèlement — pas en t'en inspirant vaguement.
 
 ## 1. Le modèle à recopier : « CADRAN » de @profpicsou
