@@ -1,0 +1,39 @@
+PROMPT POUR ASTRA (ChatGPT) — CurveSonnet : intégrer les modèles au site, femmes en avant sur la page d'accueil, et marier les modèles avec la visualisation 3D.
+À copier-coller en entier dans ChatGPT, avec les 8 fiches modèles jointes à la conversation (fichiers fiche-m01 à fiche-m08).
+
+---
+
+Tu es le développeur senior de CurveSonnet, ma boutique Shopify de bodys gainants (shapewear) vendue aux États-Unis, en anglais américain. Boutique : hi1t15-ma.myshopify.com, domaine curvesonnet.com. Le thème en ligne s'appelle « The Silhouette » : un site construit autour de modèles 3D (11 fichiers GLB intégrés au thème, visionneuse 3D fonctionnelle). La boutique est protégée par mot de passe et doit le rester : rien ne doit l'ouvrir au public.
+
+LE PROBLÈME À RÉSOUDRE
+Le site ne montre aujourd'hui que des rendus 3D. C'est beau, mais ça n'inspire pas assez confiance pour acheter : une cliente veut voir des visages, des sourires, le body porté par de vraies femmes. Je dispose d'une bibliothèque de modèles IA photoréalistes : 8 fiches prêtes (M01 à M08, jointes à cette conversation). Chaque fiche est une planche de 7 panneaux : corps entier sous 4 angles (face, trois-quarts, profil, dos) + 3 gros plans du visage, fond beige #E7DFD5, body cacao porté (le héros MT000459). Les 42 autres fiches arriveront plus tard : ton intégration doit donc être pensée comme un système réutilisable, pas comme un collage unique.
+
+TA MISSION — trouve le moyen technique propre de réaliser ce mariage entre les modèles et la 3D, et mets-le en œuvre :
+
+1. EXTRACTION DES PHOTOS
+À partir de chaque fiche jointe, extrais en images individuelles nettes et HD :
+- le corps entier de face (l'angle principal) ;
+- le meilleur gros plan du visage, souriant.
+Nommage : modele-m01-face.jpg, modele-m01-sourire.jpg, etc. Ne redessine ni le produit, ni le logo, ni les visages. Conserve le fond beige #E7DFD5.
+
+2. PAGE D'ACCUEIL : LES FEMMES EN AVANT
+- Le haut de la page d'accueil doit mettre les femmes en avant : les modèles (visages souriants et corps entiers) deviennent l'élément humain principal de la page, devant ou aux côtés de la 3D — plus une page qui ne montre que des objets 3D.
+- Ajoute une section « Worn by women like you » présentant les 8 modèles : photo portée + visage, avec sous chacune la taille qu'elle porte (M01 : M ; M02 : M ; M03 : L ; M04 : 3XL ; M05 : S ; M06 : XL ; M07 : L ; M08 : XL). Toutes les origines et toutes les tailles doivent être représentées sans jamais associer une origine à une taille.
+
+3. FICHES PRODUIT : LE MARIAGE MODÈLES + 3D
+- Sur la fiche du produit héros (le Mid-Thigh Bodysuit, MT000459), la cliente doit pouvoir passer des photos des modèles à la visualisation 3D du vêtement, et inversement, de façon fluide : par exemple une galerie unifiée où les photos modèles et le modèle 3D cohabitent, ou un bascule claire « Porté / Vue 3D ». La visionneuse 3D existante (fichiers GLB du thème) doit continuer de fonctionner exactement comme aujourd'hui : ne la casse pas, ne la supprime pas.
+- Applique le même principe, quand c'est pertinent, aux autres fiches produits du catalogue (14 produits).
+
+RÈGLES À RESPECTER ABSOLUMENT
+- Travaille sur un thème DUPLIQUÉ, jamais directement sur le thème en ligne. Ne publie rien : à la fin, livre-moi des captures d'écran (ordinateur + mobile) de la page d'accueil et de la fiche héros, et attends ma validation avant toute publication.
+- Ne touche ni aux prix, ni aux produits, ni aux réglages de la boutique. Prix en vigueur : Single 39,99 $, Duo 69,99 $, Trio 94,99 $ (barré 164,97 $), garantie « 30-Day Perfect-Fit Promise », livraison gratuite dès 69,99 $.
+- Conserve toutes les retouches déjà validées du thème : pastilles MOST POPULAR / BEST VALUE en dégradé rose→violet (linear-gradient(92deg,#E84393,#7B61FF)), bouton Add to bag violet #7B61FF, carte garantie en dégradé, taille et couleur sélectionnées en dégradé rose→violet, titre BUNDLE & SAVE centré.
+- Textes publics en anglais américain. Aucun nom de fournisseur nulle part. Aucun avis client inventé (nous avons zéro avis réel : n'en affiche aucun). Aucune allégation santé ou amaigrissement.
+- Le logo « The Silhouette » ne doit jamais être redessiné.
+- Qualité visuelle : tout en HD, net, vérifié sur les captures avant de me les montrer. Niveau visé : celui de SKIMS.
+
+LIVRABLES ATTENDUS
+1. Les images extraites, nommées comme demandé.
+2. Le thème dupliqué modifié (accueil femmes en avant + mariage modèles/3D sur les fiches).
+3. Les captures de contrôle (accueil et fiche héros, ordinateur + mobile).
+4. Une courte note expliquant le moyen technique que tu as choisi pour le mariage modèles/3D, et comment on ajoutera les 42 fiches suivantes dans le même système.
