@@ -23,5 +23,17 @@ Créé le 2026-12-21 (premier passage de la veille GitHub quotidienne demandée 
 ## Shopify/Shopify-AI-Toolkit — outil Shopify officiel suivi
 - 2026-12-21 : 677 étoiles, 102 forks. Dernier commit 2026-12-17 (miroir depuis ai-toolkit-source). Audit déjà classé : `veille/audit-shopify-ai-toolkit-2026-12-19.md` sur GitHub. → Pas de nouvelle version depuis l'audit.
 
+## Passage du 2026-12-22
+- **affaan-m/ECC** : dernière release toujours **v2.2.3** (confirmée via get_latest_release). 326 518 étoiles (+585), 47 672 forks. Nouveaux commits du 2026-12-22 (correctifs Qwen frontmatter, notes de session des hooks) — pas de nouvelle version : rien à mettre à jour.
+- **msitarzewski/agency-agents** : 177 250 étoiles (+142), 28 999 forks. Commits du 2026-12-22 = documentation seulement (transparence des contributeurs, fork communautaire vietnamien). Rien d'actionnable.
+- **wshobson/agents** : 44 021 étoiles (+26), 4 650 forks. Nouveau commit 2026-12-21 20:42 UTC (correctif de guidance Temporal dans l'agent backend-development) — mineur, rien d'actionnable.
+- **anthropics/knowledge-work-plugins** : 38 536 étoiles (+31). Dernier commit toujours 2026-12-18 (pin security-guidance 2.0.27). Rien de nouveau.
+- **anthropics/claude-quickstarts** : 22 815 étoiles (+13). Dernier commit toujours 2026-12-17 (PR review crew, Agent SDK 0.2.192). Rien de nouveau.
+- **addyosmani/agent-skills** : toujours **0.6.20** (dernier commit 2026-12-19). 126 160 étoiles (+165). Rien de nouveau.
+- **Shopify/Shopify-AI-Toolkit** : dernier commit toujours 2026-12-17. Rien de nouveau.
+- **nexscope-ai/eCommerce-Skills / 40RTY-ai/shopify-admin-skills** (fichés le 21/12) : derniers commits 2026-12-04 et 2026-12-13 — pas d'évolution depuis la fiche.
+- Recherches nouveautés du 22/12 (GitHub, poussés récemment, seuils d'étoiles) : signature électronique/facturation, plans de maison 3D, éducation financière, avatars parlants → aucun résultat exploitable. Transport : motis-project/motis toujours le seul repère Vialtique (661 étoiles, déjà noté le 21/12).
+
 ## Nouveautés repérées (fiches dédiées)
 - 2026-12-21 : nexscope-ai/eCommerce-Skills et 40RTY-ai/shopify-admin-skills → fiche `veille-github-2026-12-21-skills-ecommerce-shopify.md`. Aucune installation (audit de sécurité + feu vert de Wilco requis).
+- 2026-12-22 : xixihhhh/clipforge (générateur open source photo produit → vidéo de vente, v0.13.0) → fiche `veille-github-2026-12-22-clipforge-video-produit.md`. Aucune installation (audit de sécurité + feu vert de Wilco requis ; ne pas passer par skills.sh, voir la fiche).
