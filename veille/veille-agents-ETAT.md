@@ -47,6 +47,30 @@ Candidats retenus (fiche `veille-agents-2026-12-24.md`) :
 - Tab · Sole-owner money buddy (John, Grok Bot 23/12) : suivi de dépenses, hors périmètre finances de Wilco.
 - Lot 22-23/12 BotShelf/GrokBotUseCases : Change Advisory Bot, DOGE, Lossless Handoff, Orchestrator Bot, LazyBooks Starter, Painter Bot — génériques ou déjà couverts (Lelu / agents maison).
 
+## Passage du 2026-12-25 (11 h 27) — fenêtre 24 → 25/12
+
+Sources réellement consultées :
+- BuyBotHub (relu 25/12) : 318 bots sur 7 jours, 37 le 25/12, 108 le 24/12.
+- BotShelf « New this week » : partages X des 24-25/12, fiches détaillées relues pour les retenus.
+- GrokBotUseCases : 1 089 au total, 109 ajoutés du 18 au 24/12. GrokBotWiki : 130 en décembre, vérifié le 25/12. GrokSearcher : toujours le lot du 21/12 (410).
+- Product Hunt 24/12 (HuntMonitor + récaps) : 21st n° 1 (218 points), n8n Werk n° 4, Railway Express n° 8.
+- GitHub : agent-seed relu en entier, grasp-agents (framework, écarté).
+- Un résultat de recherche n'a pas passé le contrôle de sécurité du navigateur : ni suivi ni utilisé.
+
+Candidats retenus (fiche `veille-agents-2026-12-25.md`) :
+1. Duo d'audit de flotte — Bot Grader (ZeroTemp/@zerotemp_ai) + Blast Radius Audit (Ryno/@RyanJLevy), Grok Bot 24/12, lecture seule : méthode à reconstruire chez nous (rôle d'auditeur de flotte), prestation d'audit à vendre.
+2. 21st (21st.dev) — couche « Taste » pour agents de code, relancé 23/12, n° 1 Product Hunt 24/12 ; gratuit (Starter) / Pro 15 $/mois ou 120 $/an par éditeur : à tester en gratuit après audit MCP ; principe références+raisons déjà adoptable.
+3. Site Persona Tester (Shayan) — Grok Bot 25/12, QA personas bureau/mobile, rapport priorisé + captures + export Playwright : méthode de recette à copier, pas d'installation.
+
+Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
+- jcurbelo/agent-seed : créé en mars 2026 (version publiée le 24/12 seulement), 9 étoiles, 5 commits ; architecture déjà la nôtre.
+- Video Edit Lab (@MercyDeGreat, 25/12, 7 signets) : promesse « 26 compétences » non étayée, aucun garde-fou publié — à surveiller seulement.
+- Business Bookkeeping (@djminkster, 25/12) : rapprochement Stripe/banque, description d'une ligne, aucun garde-fou — écarté.
+- Kranz (Michael, 25/12) et Bot Keeper (@Biggs237, 24/12) : cousins du candidat 1, couverts par lui.
+- Kick A$$ Bot Builder (Krste, partagé 23/12) : hors fenêtre du jour, redondant avec le candidat 1.
+- X Financial Scanner (25/12, lecture seule) : noté pour Premier Ordre, Data Intelligence couvre déjà.
+- Product Hunt 24/12 reste : n8n Werk, Railway Express, Floo Agent Computers — infrastructure.
+
 ## Passage du 2026-12-22 (suite)
 
 Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
