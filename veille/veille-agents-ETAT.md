@@ -71,6 +71,29 @@ Candidats retenus (fiche `veille-agents-2026-12-25.md`) :
 - X Financial Scanner (25/12, lecture seule) : noté pour Premier Ordre, Data Intelligence couvre déjà.
 - Product Hunt 24/12 reste : n8n Werk, Railway Express, Floo Agent Computers — infrastructure.
 
+## Passage du 2026-12-26 (11 h 27) — fenêtre 25 → 26/12
+
+Sources réellement consultées :
+- GrokBotUseCases Issue 10 (relu 26/12) : 109 templates du 19 au 25/12, total 1 109, marketplace stable à 97.
+- AllGrokBot (25/12, relu 26/12) : équipe X en 8 bots d'Anatoli Kopadze, bots dits vérifiés en ligne le 25/12.
+- BotShelf : fiches du 26/12 (Socratic Tutor by Jacob, X Growth Team Builder) et du 25/12 (Bot Watchdog).
+- Product Hunt 25/12 (HuntMonitor) : Pushary for Partners n° 1 (188 pts), LangChain raven-1 n° 5 (115 pts).
+- Pushary recoupé par AiPost 25/12 ; raven-1 recoupé par le rapport technique LangChain du 16/12 via plusieurs récaps 25-26/12.
+- GitHub : aucun nouvel agent métier sérieux dans la fenêtre.
+- Un résultat de recherche n'a pas passé le contrôle de sécurité du navigateur : ni suivi ni utilisé.
+
+Candidats retenus (fiche `veille-agents-2026-12-26.md`) :
+1. Pushary for Partners (RalphNex OÜ) — Product Hunt n° 1 le 25/12, approbation d'agents par push/appel, règles allow/deny/ask, journal append-only ; pas de gratuit, 9,99–99 $/mois et plus : principe à adopter, aucun essai sans audit + décision Wilco.
+2. Équipe X en 8 bots (Anatoli Kopadze, 25/12) — X Brief, Stalk Bot, Copy Humanizer, Clip Bot, last30days + Feedwise, X Posting Curator, X Growth Coach : plan d'équipe à recopier pour Premier Ordre, 2 livrables à ajouter à Aimant/Plume, aucune installation sur le compte de Wilco.
+3. LangChain raven-1 — modèle-juge de trajectoires d'agents, Product Hunt n° 5 le 25/12 (modèle en ligne le 16/12), preuves citées, 1,14 $ modélisé/1 000 trajectoires, gratuit LangSmith jusqu'au 31/12, hébergement US uniquement : à tester sur données anonymisées seulement, principe pour Jauge.
+
+Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
+- Asia Visual Arbitrage (Jonathan, 25/12) : arbitrage de formats visuels X CN/JP/KR, fiche d'une phrase, aucun garde-fou, prix inconnu — à surveiller.
+- Socratic Tutor (Jacob, BotShelf 26/12) : doublon de Socrate maison.
+- X Growth Team Builder (temetro, BotShelf 26/12) : couvert par le candidat 2.
+- Bot Watchdog (Gaurav Singh, 25/12) : cousin du duo Bot Grader/Blast Radius du 25/12, déjà décliné en Jauge.
+- Product Hunt 25/12 reste : Vercel Drives, Airgen, Bun 1.5, Neutrino-2 — infrastructure/modèles.
+
 ## Passage du 2026-12-22 (suite)
 
 Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
