@@ -82,6 +82,23 @@ Créé le 2026-12-21 (premier passage de la veille GitHub quotidienne demandée 
 - **motis-project/motis** (repère Vialtique, noté le 21/12) : 666 étoiles (+5) ; commits 26–27/12 actifs (option `--progress` à l'import #1774, exemple Docker, constructeur OSM) — maintenance saine, toujours le seul repère transport temps réel ; rien d'actionnable à ce stade.
 - Recherches nouveautés du 27/12 (GitHub, poussés après le 26/12, seuils d'étoiles ; Shopify, vidéo IA/UGC, signature/facturation, GTFS, plans 3D, éducation financière, avatars, skills d'agents, Remotion) : une trouvaille réelle non fichée → fiche dédiée ci-dessous. Écartés après vérification : google/skills (27 756 étoiles, officiel Google mais centré Google Cloud — commits du 27/12 = observabilité réseau GCP, pas d'usage direct pour nos business) ; scenario-labs/skills (6 132 étoiles, MIT, mais adossé au service payant Scenario et à ses crédits — pas d'installation sans décision de dépense) ; ZeroLu/awesome-seedance (2 949 étoiles, simple collection de prompts Seedance).
 
+## Passage du 2026-12-28
+- **affaan-m/ECC** : 330 655 étoiles (+685 vs 27/12), 48 146 forks. Commit du 2026-12-28 = bump de dépendance CI seulement (softprops/action-gh-release, #4578) ; dernier commit fonctionnel toujours 2026-12-23 ; version de référence toujours **2.2.3**. Rien à mettre à jour.
+- **msitarzewski/agency-agents** : 178 538 étoiles (+238), 29 197 forks. Commits 27–28/12 = merges documentation/licence (#1397, #1398, #1400). Rien d'actionnable.
+- **wshobson/agents** : 44 198 étoiles (+49). Dernier commit toujours 2026-12-25 (docs Cursor). Rien de nouveau.
+- **anthropics/knowledge-work-plugins** : 38 725 étoiles (+53). Dernier commit toujours 2026-12-18. Rien de nouveau.
+- **anthropics/claude-quickstarts** : 22 870 étoiles (+16). Dernier commit toujours 2026-12-17. Rien de nouveau.
+- **addyosmani/agent-skills** : toujours **0.6.21** (dernier commit toujours 2026-12-22). 127 081 étoiles (+156). Rien de nouveau.
+- **Shopify/Shopify-AI-Toolkit** : 680 étoiles (inchangé), dernier commit toujours 2026-12-17. Rien de nouveau.
+- **nexscope-ai/eCommerce-Skills** : dernier commit toujours 2026-12-04. Rien de nouveau.
+- **xixihhhh/clipforge** : **nouvelle version v0.16.0 le 2026-12-28** (04 h 13 UTC ; v0.15.1 le même jour à 01 h 24 avec clipforge-mcp v0.3.6 ; v0.14.0 au 27/12) — contrôles de l'audio parlé, révisions portables, titres partagés. 1 788 étoiles (+13). AGPL-3.0 inchangée. → fiche `veille-github-2026-12-28-clipforge-v016.md`.
+- **mutonby/openshorts** (fiché le 25/12) : 10 916 étoiles (+37). Rien d'actionnable relevé.
+- **Vincentwei1021/video-shotcraft** (fiché le 26/12) : dernier commit toujours 2026-12-24. Rien de nouveau.
+- **PopostAI/popost** (fiché le 26/12) : dernier commit toujours 2026-12-27 (docs) ; version toujours **4.6.34**. Rien de nouveau.
+- **JuneYaooo/rea-video** (fiché le 27/12) : 22 402 étoiles (+245). Toujours actif, rien de nouveau à ficher.
+- **motis-project/motis** (repère Vialtique) : dernier commit toujours 2026-12-27. Maintenance saine, rien d'actionnable.
+- Recherches nouveautés du 28/12 (GitHub, poussés après le 27/12, seuils d'étoiles ; Shopify, vidéo IA/UGC, skills d'agents, GTFS, plans 3D) : aucune trouvaille réelle non fichée. Écartés : tensorpass/aiconnect et rush86999/atom (Shopify, hors sujet direct), ZeroLu/awesome-seedance (déjà écarté le 27/12, simple collection de prompts).
+
 ## Nouveautés repérées le 2026-12-27 (fiche dédiée)
 - **JuneYaooo/rea-video** (22 157 étoiles, 3 093 forks, Apache-2.0, créé le 2026-10-29, très actif le 27/12) : décompose n'importe quelle vidéo plan par plan (filmé / IA / code) et dit comment la refaire, sortie au format ouvert VIDEO.md ; démo pub TikTok filmée vs remake IA avec un autre produit. L'étape d'analyse qui complète Popost et video-shotcraft pour Aimant → fiche `veille-github-2026-12-27-rea-video-analyse-remake.md`. Aucune installation (audit + feu vert ; l'auteur signale un faux jeton crypto à son nom, à ignorer).
 
