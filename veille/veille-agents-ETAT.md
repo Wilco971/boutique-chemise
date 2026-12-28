@@ -94,6 +94,47 @@ Candidats retenus (fiche `veille-agents-2026-12-26.md`) :
 - Bot Watchdog (Gaurav Singh, 25/12) : cousin du duo Bot Grader/Blast Radius du 25/12, déjà décliné en Jauge.
 - Product Hunt 25/12 reste : Vercel Drives, Airgen, Bun 1.5, Neutrino-2 — infrastructure/modèles.
 
+## Passage du 2026-12-27 (11 h 27) — fenêtre 26 → 27/12
+
+Sources réellement consultées :
+- AiSkill Market 27/12 (relu en entier) : bundle Templates (Cobus Greyling, 184★ MIT) + Profiles (HAEGONG, 73★ CC-BY-4.0) + Souhun (Lniosy, 195★ MIT) ; README GitHub grok-bot-templates recoupé (49/10/47/8, Bot Ready, v1.1.0).
+- GrokBotUseCases : 1 114 au total, 103 ajoutés 20-26/12 ; fiches Ear · Voice et Cashback Bot (26/12) relues.
+- GrokBotWiki : 130 en décembre, vérifié le 27/12. BotShelf : plus récents 26/12 déjà vus, Groky 27/12 matériel.
+- Product Hunt 26/12 (HuntMonitor + page officielle) : Flow Agent n° 1 (193 pts), recoupé blog Google 15/12.
+- GitHub : openstart/trellis/BuildWithAI (5-6★, écartés).
+
+Candidats retenus (fiche `veille-agents-2026-12-27.md`) :
+1. Trio Templates + Profiles + Souhun (synthèse 27/12) — score Bot Ready, autonomie L0-L3, séparation producteur/vérificateur, mémoire : méthode à adopter pour Jauge/chartes/Célia ; aucune installation, Souhun écarté (lit la session locale).
+2. Google Flow Agent — PH n° 1 le 26/12 (annonce Google 15/12), vidéo 60 s planifiée/montée en un chat, corrections par plan ; Ultra 99,99 $/mois early access : à surveiller (ouverture début 2027), patron à copier.
+3. Ear · Voice (Joseph, Grok Bot 26/12) — calibration de voix par paires A/B, 8 par lot : protocole à reconstruire pour Célia/Plume, bot non installable (aucun garde-fou ni prix publiés).
+
+Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
+- Cashback Bot (TonyGainzzz, 26/12) : portails US/UK, hors périmètre finances.
+- Second Brain for AI 4.2 (PH 26/12 n° 2) et Loglane (n° 4) : infrastructure mémoire/observabilité.
+- Google Stitch Skills (PH 26/12 n° 9) : doublon des skills Google auditées le 25/12.
+- Groky (Robert Kelly) : matériel ESP32. Family Archive / Boxing Day Survival Bot (BotShelf 26/12) : grand public/saisonnier.
+
+## Passage du 2026-12-28 (11 h 27) — fenêtre 27 → 28/12
+
+Sources réellement consultées :
+- GrokBotUseCases (mis à jour 27/12, relu 28/12) : 1 123 au total (+9), 95 ajoutés 21-27/12 ; les 12 plus récents relus — essentiellement des templates anciens nouvellement référencés.
+- GrokMarket (captures 28/12) : sièges Board Room de @wikiwayne ajoutés le 27/12 à cet annuaire — recoupés anciens (oct. 2026).
+- Interface Wire 28/12 (rapport 36Kr du 28/12, recoupé vc.ru + pages d'aide du 27/12) : Grok Build.
+- Product Hunt 27/12 (hunted.space) : Wrapped n° 1 (168), T3 Code n° 2 (146), Reverse API Engineer n° 5 (100).
+- Prizm School « What Dropped » du 28/12, relu en entier ; RAE recoupé notes de version GitHub v0.19.0 (23/12) + revue andrew.ooo vérifiée le 27/12 (13 482★) ; Cinematic Scroll recoupé GitHub (créé 25/12, MIT, v1.0.0).
+
+Candidats retenus (fiche `veille-agents-2026-12-28.md`) :
+1. Grok Bot → Grok Build (rapport 28/12) — 27 fonctions, brief texte → app hébergée (PostgreSQL, auth, aperçu + choix d'URL), contrôles pré-déploiement clés/.env/source maps, accès invités/équipe, public désactivé par défaut en Enterprise ; plans payants Grok Build, prix non publié, pouvoir bloquant des contrôles inconnu : à surveiller, 2 garde-fous à copier.
+2. Reverse API Engineer v0.19.0 (kalil0321, MIT, 13 482★ au 27/12) — PH n° 5 le 27/12 (la version date du 23/12) : site sans API → client typé (10 langages) + CLI + serveur MCP par site, lecture seule par défaut, runs isolés local-only avec scan de secrets : à adopter après audit, test encadré site public mode Playwright uniquement.
+3. Cinematic Scroll Websites (Motionsites-AI, MIT, créé 25/12, remonté le 28/12, 386★ selon Prizm) — skill Claude Code/Codex/Cursor, 10 designs scroll avec prompts complets : bibliothèque de modèles à lire en texte seul, installation après audit seulement ; pas sur Cute Beauty (pause ordonnée).
+
+Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
+- AI Board Room @wikiwayne (Chair/Finance/Skeptic/Operator/Mission/Counsel + The Algorithm) : publié oct. 2026, simple re-listing GrokMarket du 27/12.
+- Lot GrokBotUseCases du 27/12 : Software Factory (référencé dès 25/11), SceneEdit Video Studio (oct. 2026), Vault Tidy, Deputy, Escape Goat, Living Cookbook, Kids Homework Tutor, Receipt Pro, Numbers Bot — référencement d'annuaire, pas des créations.
+- T3 Code v0.1.18 (PH 27/12 n° 2) : infrastructure de pilotage d'agents de code, chiffres d'étoiles contradictoires entre sources.
+- Vidéo « What's new in Grok Bot » du 28/12 : récap des nouveautés 21-23/12 déjà connues.
+- Briefs Prizm 28/12 : ChatGPT for Marketing, LinkedIn Skills, garde-fous cryptanalyse Gemini ; PH 27/12 reste : Wrapped, Blood Browser, Tower of HN, KineForge Walker.
+
 ## Passage du 2026-12-22 (suite)
 
 Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
