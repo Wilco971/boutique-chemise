@@ -99,6 +99,23 @@ Créé le 2026-12-21 (premier passage de la veille GitHub quotidienne demandée 
 - **motis-project/motis** (repère Vialtique) : dernier commit toujours 2026-12-27. Maintenance saine, rien d'actionnable.
 - Recherches nouveautés du 28/12 (GitHub, poussés après le 27/12, seuils d'étoiles ; Shopify, vidéo IA/UGC, skills d'agents, GTFS, plans 3D) : aucune trouvaille réelle non fichée. Écartés : tensorpass/aiconnect et rush86999/atom (Shopify, hors sujet direct), ZeroLu/awesome-seedance (déjà écarté le 27/12, simple collection de prompts).
 
+## Passage du 2027-01-01 (fenêtre 28/12 → 01/01 ; pas de passage les 29–31/12)
+- **affaan-m/ECC** : toujours **2.2.3** (package.json revérifié). 332 841 étoiles (+2 186 vs 28/12), 48 416 forks. Commits 31/12–01/01 actifs (fournisseurs LLM, correctifs) sans nouvelle version. Rien à mettre à jour.
+- **msitarzewski/agency-agents** : 179 359 étoiles (+821), 29 307 forks. Commits 01/01 = nouvel agent AI Skill Protocol Engineer (#1405), correctifs Hermes. Rien d'actionnable.
+- **wshobson/agents** : 44 325 étoiles (+127) ; dernier commit toujours 2026-12-25.
+- **anthropics/knowledge-work-plugins** : 38 835 étoiles (+110) ; dernier commit toujours 2026-12-18.
+- **anthropics/claude-quickstarts** : 22 912 étoiles (+42) ; dernier commit toujours 2026-12-17.
+- **addyosmani/agent-skills** : **nouvelle version 0.6.22 le 2026-12-30** (vue précédente 0.6.21) — correctifs sécurité (contenu réel des uploads), cache et accessibilité. 127 755 étoiles (+674). → fiche `veille-github-2027-01-01-versions-depots-suivis.md`.
+- **Shopify/Shopify-AI-Toolkit** : 684 étoiles (+4) ; dernier commit toujours 2026-12-17.
+- **nexscope-ai/eCommerce-Skills** : 2 015 étoiles ; commits 31/12 = README seulement.
+- **xixihhhh/clipforge** : **v0.19.1 le 2026-12-31** (v0.18.0 le 30/12 avec Video QC Gate FFmpeg, v0.19.0 le 31/12 ; vue précédente v0.16.0). 1 800 étoiles (+12). → même fiche.
+- **mutonby/openshorts** : 11 030 étoiles (+114) ; commits = durcissement inscription du service hébergé. Rien d'actionnable.
+- **Vincentwei1021/video-shotcraft** : 30 197 étoiles (+898) ; dernier commit fonctionnel toujours 2026-12-24.
+- **PopostAI/popost** : **4.6.37 le 2026-12-30** (vue précédente 4.6.34). 14 145 étoiles (+2 252). Mineur. → même fiche.
+- **JuneYaooo/rea-video** : 23 351 étoiles (+949) ; correctifs 30/12 seulement.
+- **motis-project/motis** : 668 étoiles ; maintenance 31/12 (Docker Alpine 3.25). Rien d'actionnable.
+- Recherches nouveautés du 01/01 (poussés après le 28/12, seuils d'étoiles ; Shopify, vidéo IA/UGC, skills, GTFS, plans 3D, signature/facturation) : aucune trouvaille réelle non fichée.
+
 ## Nouveautés repérées le 2026-12-27 (fiche dédiée)
 - **JuneYaooo/rea-video** (22 157 étoiles, 3 093 forks, Apache-2.0, créé le 2026-10-29, très actif le 27/12) : décompose n'importe quelle vidéo plan par plan (filmé / IA / code) et dit comment la refaire, sortie au format ouvert VIDEO.md ; démo pub TikTok filmée vs remake IA avec un autre produit. L'étape d'analyse qui complète Popost et video-shotcraft pour Aimant → fiche `veille-github-2026-12-27-rea-video-analyse-remake.md`. Aucune installation (audit + feu vert ; l'auteur signale un faux jeton crypto à son nom, à ignorer).
 
