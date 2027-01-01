@@ -135,6 +135,29 @@ Candidats retenus (fiche `veille-agents-2026-12-28.md`) :
 - Vidéo « What's new in Grok Bot » du 28/12 : récap des nouveautés 21-23/12 déjà connues.
 - Briefs Prizm 28/12 : ChatGPT for Marketing, LinkedIn Skills, garde-fous cryptanalyse Gemini ; PH 27/12 reste : Wrapped, Blood Browser, Tower of HN, KineForge Walker.
 
+## Passage du 2027-01-01 (11 h 27) — fenêtre 31/12/2026
+
+Note : passages des 29-31/12 non fichés pendant la pause des routines (reprise le 31/12 à 11 h 27) ; cette fiche couvre en priorité le 31/12, sans rattrapage complet de l'intervalle.
+
+Sources réellement consultées :
+- GrokBotUseCases (mis à jour 31/12, relu 01/01) : 1 190 au total, 101 ajoutés du 25 au 31/12 ; les 12 plus récents (tous du 31/12) relus, fiches Trojan Guard / Skill Grader / Outreach Scout relues en entier.
+- AllGrokBot 31/12 (relu en entier) : équipe coordonnée de 10 bots de Kopadze, post X du 31/12.
+- BotShelf « New this week » : partages X du 31/12, recoupement.
+- Product Hunt 31/12 via récaps startupcorners des 31/12 et 01/01 : 0security, Firecrawl People Search, Left on README — infrastructure.
+- GitHub : Omega (10/12, hors fenêtre), AgentLoom (9★) — rien de sérieux daté du 31/12.
+
+Candidats retenus (fiche `veille-agents-2027-01-01.md`) :
+1. Équipe coordonnée de 10 bots (Anatoli Kopadze, 31/12) — Autopilot, Chief of Staff, YapBot, Night Researcher, Content Desk, Stalk Bot, Blind Auditor, Deal Hunter, Ghost, Coach : méthode à adopter (Blind Auditor aveugle sans droit d'édition + Coach hebdo une correction) pour l'usine/Jauge, aucune installation.
+2. Trojan Guard (Chris, Grok Bot 31/12) — audit paquets/code/skills avant installation, porte APPROVED tapée : principe à intégrer à la procédure d'audit maison, bot non installé (auditeur non audité, contrôles non publiés).
+3. Skill Grader (Shayan, Grok Bot 31/12) — note 0-100 A-F + fix list + doublons, lecture seule revendiquée : format à adopter pour Jauge, outil à auditer avant essai.
+
+Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
+- Outreach Scout (Track, 31/12) : cousin d'Atlas, couvert.
+- Invest Tracker (CosmosMapper, 31/12) : couvert par Data Intelligence.
+- Claude Code to Grok Build Migration Planner (Brian, 31/12) : plateforme non utilisée.
+- CHIEF / Bot Fleet Manager / Bot Factory (BotShelf 30-31/12) : cousins du candidat 1 et des écartés des 25-26/12.
+- Product Hunt 31/12 reste : 0security, Firecrawl People Search, Left on README, workflou, Gabriel Operator 4.0, Brandy Agents — infrastructure ou trop minces.
+
 ## Passage du 2026-12-22 (suite)
 
 Écartés ce jour (vus, à ne pas re-signaler comme neufs) :
