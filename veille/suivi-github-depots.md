@@ -116,6 +116,23 @@ Créé le 2026-12-21 (premier passage de la veille GitHub quotidienne demandée 
 - **motis-project/motis** : 668 étoiles ; maintenance 31/12 (Docker Alpine 3.25). Rien d'actionnable.
 - Recherches nouveautés du 01/01 (poussés après le 28/12, seuils d'étoiles ; Shopify, vidéo IA/UGC, skills, GTFS, plans 3D, signature/facturation) : aucune trouvaille réelle non fichée.
 
+## Passage du 2027-01-02
+- **affaan-m/ECC** : toujours **2.2.3** (package.json revérifié). 333 326 étoiles (+485 vs 01/01), 48 498 forks. Commits du 02/01 = correctifs hooks/sessions, pas de nouvelle version. Rien à mettre à jour.
+- **addyosmani/agent-skills** : toujours **0.6.22** (dernier commit toujours 30/12). 127 973 étoiles (+218).
+- **msitarzewski/agency-agents** : 179 575 étoiles (+216) ; commits 01/01 au soir = documentation contributeurs. Rien d'actionnable.
+- **wshobson/agents** : 44 352 étoiles (+27) ; dernier commit toujours 25/12.
+- **anthropics/knowledge-work-plugins** : 38 861 étoiles (+26) ; dernier commit toujours 18/12.
+- **anthropics/claude-quickstarts** : 22 916 étoiles (+4) ; dernier commit toujours 17/12.
+- **Shopify/Shopify-AI-Toolkit** : 684 étoiles (inchangé) ; dernier commit toujours 17/12.
+- **nexscope-ai/eCommerce-Skills** : 2 022 étoiles (+7). Rien de nouveau.
+- **xixihhhh/clipforge** : **v0.20.2 le 2027-01-02** (v0.20.0 et v0.20.1 le même jour ; vue précédente v0.19.1) — export bundle CutStudio en un clic, clipforge-mcp v0.6.2, correctif SSRF IPv6 inclus. 1 801 étoiles (+1). AGPL-3.0 inchangée. → fiche `veille-github-2027-01-02-clipforge-v0202.md`.
+- **mutonby/openshorts** : 11 062 étoiles (+32). Rien d'actionnable.
+- **Vincentwei1021/video-shotcraft** : 30 336 étoiles (+139). Pas de nouveau commit fonctionnel.
+- **PopostAI/popost** : toujours **4.6.37** (dernier commit 31/12). 14 447 étoiles (+302).
+- **JuneYaooo/rea-video** : 23 556 étoiles (+205). Rien de nouveau à ficher.
+- **motis-project/motis** : 669 étoiles (+1) ; maintenance 01–02/01, rien d'actionnable.
+- Recherches nouveautés du 02/01 (poussés après le 01/01, seuils d'étoiles ; Shopify, vidéo IA/UGC, skills, GTFS, plans 3D, signature/facturation) : aucune trouvaille réelle non fichée. Écarté : Mastershort/neonplan3d (Home Assistant, hors sujet Planézia).
+
 ## Nouveautés repérées le 2026-12-27 (fiche dédiée)
 - **JuneYaooo/rea-video** (22 157 étoiles, 3 093 forks, Apache-2.0, créé le 2026-10-29, très actif le 27/12) : décompose n'importe quelle vidéo plan par plan (filmé / IA / code) et dit comment la refaire, sortie au format ouvert VIDEO.md ; démo pub TikTok filmée vs remake IA avec un autre produit. L'étape d'analyse qui complète Popost et video-shotcraft pour Aimant → fiche `veille-github-2026-12-27-rea-video-analyse-remake.md`. Aucune installation (audit + feu vert ; l'auteur signale un faux jeton crypto à son nom, à ignorer).
 
